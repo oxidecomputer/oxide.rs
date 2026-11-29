@@ -23,10 +23,16 @@
       "type": "string"
     },
     "name": {
-      "type": "string"
+      "$ref": "#/definitions/Name"
     }
   },
   "definitions": {
+    "Name": {
+      "type": "string",
+      "maxLength": 63,
+      "minLength": 1,
+      "pattern": "^(?![0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$)^[a-z]([a-zA-Z0-9-]*[a-zA-Z0-9]+)?$"
+    },
     "ProjectCreateDefaults": {
       "description": "Default resources to create in a project\n\nEach field corresponds to one resource. Set a field to an object to create that resource. Omit it or pass `null` to skip it.",
       "type": "object",
@@ -72,6 +78,7 @@
       "description": "Default resources to create in a VPC",
       "oneOf": [
         {
+          "description": "Create all default resources",
           "type": "object",
           "required": [
             "type"
