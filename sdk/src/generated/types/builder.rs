@@ -19443,6 +19443,49 @@ impl ::std::convert::From<super::RackResultsPage> for RackResultsPage {
 }
 
 #[derive(Clone, Debug)]
+pub struct RackToAdopt {
+    rack_id: ::std::result::Result<super::RackUuid, ::std::string::String>,
+}
+
+impl ::std::default::Default for RackToAdopt {
+    fn default() -> Self {
+        Self {
+            rack_id: Err("no value supplied for rack_id".to_string()),
+        }
+    }
+}
+
+impl RackToAdopt {
+    pub fn rack_id<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::RackUuid>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.rack_id = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for rack_id: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<RackToAdopt> for super::RackToAdopt {
+    type Error = super::error::ConversionError;
+    fn try_from(value: RackToAdopt) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            rack_id: value.rack_id?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::RackToAdopt> for RackToAdopt {
+    fn from(value: super::RackToAdopt) -> Self {
+        Self {
+            rack_id: Ok(value.rack_id),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
 pub struct RelatedProblem {
     id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
     reason: ::std::result::Result<::std::string::String, ::std::string::String>,
