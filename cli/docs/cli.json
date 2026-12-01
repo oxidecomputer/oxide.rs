@@ -3180,6 +3180,10 @@
               "help": "Should this instance be started upon creation; true by default."
             },
             {
+              "long": "stop-timeout-seconds",
+              "help": "How long the guest is given to shut itself down before it is forcibly powered off, after an ACPI power button press.\n\nIf the timeout period is configured for zero seconds, the instance is stopped as if power was immediately pulled; no notification is sent to the guest.\n\nThis timeout period applies when the instance is non-forcefully stopped for any reason, including when waiting for a guest to stop as part of a call to the `instance_reboot` API. A stop or reboot request with `force: true` bypasses this timeout.\n\nIf not provided, the timeout period will be set to zero, meaning instance stop will be immediate with no notification."
+            },
+            {
               "long": "user-data",
               "help": "User data for instance initialization systems (such as cloud-init). Must be a Base64-encoded string, as specified in RFC 4648 § 4 (+ and / characters with padding). Maximum 32 KiB unencoded data."
             }
@@ -3827,7 +3831,7 @@
                 "true",
                 "false"
               ],
-              "help": "Whether to override the instance's configured Shutdown Policy, if any, and hard-cut the power of the VM guest for this stop or reboot request."
+              "help": "Whether to override the instance's configured shutdown timeout, if any, and instead hard-stop the instance as part of a stop or reboot request."
             },
             {
               "long": "instance",
@@ -3966,7 +3970,7 @@
                 "true",
                 "false"
               ],
-              "help": "Whether to override the instance's configured Shutdown Policy, if any, and hard-cut the power of the VM guest for this stop or reboot request."
+              "help": "Whether to override the instance's configured shutdown timeout, if any, and instead hard-stop the instance as part of a stop or reboot request."
             },
             {
               "long": "instance",
@@ -4045,6 +4049,10 @@
             {
               "long": "project",
               "help": "Name or ID of the project"
+            },
+            {
+              "long": "stop-timeout-seconds",
+              "help": "How long the guest is given to shut itself down before it is forcibly powered off, after an ACPI power button press.\n\nIf the timeout period is configured for zero seconds, the instance is stopped as if power was immediately pulled; no notification is sent to the guest.\n\nThis timeout period applies when the instance is non-forcefully stopped for any reason, including when waiting for a guest to stop as part of a call to the `instance_reboot` API. A stop or reboot request with `force: true` bypasses this timeout.\n\nThis timeout applies starting from the next instance stop after the update completes; if a shutdown is in progress when the instance is updated, that in-progress shutdown's timeout (if any) is not altered."
             }
           ]
         },

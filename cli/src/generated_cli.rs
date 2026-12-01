@@ -2787,6 +2787,24 @@ impl<T: CliConfig> Cli<T> {
                     .help("Should this instance be started upon creation; true by default."),
             )
             .arg(
+                ::clap::Arg::new("stop-timeout-seconds")
+                    .long("stop-timeout-seconds")
+                    .value_parser(::clap::value_parser!(types::StopTimeoutSeconds))
+                    .required(false)
+                    .help(
+                        "How long the guest is given to shut itself down before it is forcibly \
+                         powered off, after an ACPI power button press.\n\nIf the timeout period \
+                         is configured for zero seconds, the instance is stopped as if power was \
+                         immediately pulled; no notification is sent to the guest.\n\nThis \
+                         timeout period applies when the instance is non-forcefully stopped for \
+                         any reason, including when waiting for a guest to stop as part of a call \
+                         to the `instance_reboot` API. A stop or reboot request with `force: \
+                         true` bypasses this timeout.\n\nIf not provided, the timeout period will \
+                         be set to zero, meaning instance stop will be immediate with no \
+                         notification.",
+                    ),
+            )
+            .arg(
                 ::clap::Arg::new("user-data")
                     .long("user-data")
                     .value_parser(::clap::value_parser!(::std::string::String))
@@ -2937,10 +2955,29 @@ impl<T: CliConfig> Cli<T> {
                     .help("Name or ID of the project"),
             )
             .arg(
+                ::clap::Arg::new("stop-timeout-seconds")
+                    .long("stop-timeout-seconds")
+                    .value_parser(::clap::value_parser!(types::StopTimeoutSeconds))
+                    .required_unless_present("json-body")
+                    .help(
+                        "How long the guest is given to shut itself down before it is forcibly \
+                         powered off, after an ACPI power button press.\n\nIf the timeout period \
+                         is configured for zero seconds, the instance is stopped as if power was \
+                         immediately pulled; no notification is sent to the guest.\n\nThis \
+                         timeout period applies when the instance is non-forcefully stopped for \
+                         any reason, including when waiting for a guest to stop as part of a call \
+                         to the `instance_reboot` API. A stop or reboot request with `force: \
+                         true` bypasses this timeout.\n\nThis timeout applies starting from the \
+                         next instance stop after the update completes; if a shutdown is in \
+                         progress when the instance is updated, that in-progress shutdown's \
+                         timeout (if any) is not altered.",
+                    ),
+            )
+            .arg(
                 ::clap::Arg::new("json-body")
                     .long("json-body")
                     .value_name("JSON-FILE")
-                    .required(true)
+                    .required(false)
                     .value_parser(::clap::value_parser!(std::path::PathBuf))
                     .help("Path to a file that contains the full json body."),
             )
@@ -3420,8 +3457,8 @@ impl<T: CliConfig> Cli<T> {
                     .value_parser(::clap::value_parser!(bool))
                     .required(false)
                     .help(
-                        "Whether to override the instance's configured Shutdown Policy, if any, \
-                         and hard-cut the power of the VM guest for this stop or reboot request.",
+                        "Whether to override the instance's configured shutdown timeout, if any, \
+                         and instead hard-stop the instance as part of a stop or reboot request.",
                     ),
             )
             .arg(
@@ -3600,8 +3637,8 @@ impl<T: CliConfig> Cli<T> {
                     .value_parser(::clap::value_parser!(bool))
                     .required(false)
                     .help(
-                        "Whether to override the instance's configured Shutdown Policy, if any, \
-                         and hard-cut the power of the VM guest for this stop or reboot request.",
+                        "Whether to override the instance's configured shutdown timeout, if any, \
+                         and instead hard-stop the instance as part of a stop or reboot request.",
                     ),
             )
             .arg(
@@ -13997,6 +14034,10 @@ impl<T: CliConfig> Cli<T> {
             request = request.body_map(|body| body.start(value.clone()))
         }
 
+        if let Some(value) = matches.get_one::<types::StopTimeoutSeconds>("stop-timeout-seconds") {
+            request = request.body_map(|body| body.stop_timeout_seconds(value.clone()))
+        }
+
         if let Some(value) = matches.get_one::<::std::string::String>("user-data") {
             request = request.body_map(|body| body.user_data(value.clone()))
         }
@@ -14089,6 +14130,10 @@ impl<T: CliConfig> Cli<T> {
 
         if let Some(value) = matches.get_one::<types::NameOrId>("project") {
             request = request.project(value.clone());
+        }
+
+        if let Some(value) = matches.get_one::<types::StopTimeoutSeconds>("stop-timeout-seconds") {
+            request = request.body_map(|body| body.stop_timeout_seconds(value.clone()))
         }
 
         if matches.get_flag("json-body-schema") {

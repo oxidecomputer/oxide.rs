@@ -6,42 +6,6 @@ pub mod builder;
 pub mod defaults;
 /// Error types.
 pub mod error;
-/// ACPI power button timeout in seconds.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
-#[serde(transparent)]
-pub struct AcpiTimeoutSecs(pub ::std::num::NonZeroU64);
-impl ::std::ops::Deref for AcpiTimeoutSecs {
-    type Target = ::std::num::NonZeroU64;
-    fn deref(&self) -> &::std::num::NonZeroU64 {
-        &self.0
-    }
-}
-
-impl ::std::convert::From<AcpiTimeoutSecs> for ::std::num::NonZeroU64 {
-    fn from(value: AcpiTimeoutSecs) -> Self {
-        value.0
-    }
-}
-
-impl ::std::convert::From<::std::num::NonZeroU64> for AcpiTimeoutSecs {
-    fn from(value: ::std::num::NonZeroU64) -> Self {
-        Self(value)
-    }
-}
-
-impl ::std::fmt::Display for AcpiTimeoutSecs {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
-        self.0.fmt(f)
-    }
-}
-
-impl ::std::str::FromStr for AcpiTimeoutSecs {
-    type Err = <::std::num::NonZeroU64 as ::std::str::FromStr>::Err;
-    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
-        Ok(Self(value.parse()?))
-    }
-}
-
 /// An address tied to an address lot.
 #[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
 pub struct Address {
@@ -5402,10 +5366,18 @@ pub struct Instance {
     /// ID for the project containing this instance
     pub project_id: ::uuid::Uuid,
     pub run_state: InstanceState,
-    /// The method by which the instance will be powered down when transitioning
-    /// to the stopped state, either forcefully or by giving the guest an ACPI
-    /// power button signal first.
-    pub shutdown_policy: InstanceShutdownPolicy,
+    /// How long the guest is given to shut itself down before it is forcibly
+    /// powered off, after an ACPI power button press.
+    ///
+    /// If the timeout period is configured for zero seconds, the instance is
+    /// stopped as if power was immediately pulled; no notification is sent to
+    /// the guest.
+    ///
+    /// This timeout period applies when the instance is non-forcefully stopped
+    /// for any reason, including when waiting for a guest to stop as part of a
+    /// call to the `instance_reboot` API. A stop or reboot request with `force:
+    /// true` bypasses this timeout.
+    pub stop_timeout_seconds: StopTimeoutSeconds,
     /// Timestamp when this resource was created
     pub time_created: ::chrono::DateTime<::chrono::offset::Utc>,
     /// The timestamp of the most recent time this instance was automatically
@@ -5707,18 +5679,6 @@ pub struct InstanceCreate {
     /// The network interfaces to be created for this instance.
     #[serde(default = "defaults::instance_create_network_interfaces")]
     pub network_interfaces: InstanceNetworkInterfaceAttachment,
-    /// The method by which the instance should be stopped.
-    ///
-    /// This determines what action the control plane performs when stopping
-    /// this instance, either due to a request to the `instance_stop` or
-    /// `instance_reboot` API endpoints, or because the instance must be
-    /// restarted in order to update system software on the sled that was
-    /// hosting it.
-    ///
-    /// If not provided, the current default policy will be selected (hard power
-    /// off without an ACPI soft shutdown).
-    #[serde(default = "defaults::instance_create_shutdown_policy")]
-    pub shutdown_policy: InstanceShutdownPolicy,
     /// An allowlist of SSH public keys to be transferred to the instance via
     /// cloud-init during instance creation.
     ///
@@ -5730,6 +5690,22 @@ pub struct InstanceCreate {
     /// Should this instance be started upon creation; true by default.
     #[serde(default = "defaults::default_bool::<true>")]
     pub start: bool,
+    /// How long the guest is given to shut itself down before it is forcibly
+    /// powered off, after an ACPI power button press.
+    ///
+    /// If the timeout period is configured for zero seconds, the instance is
+    /// stopped as if power was immediately pulled; no notification is sent to
+    /// the guest.
+    ///
+    /// This timeout period applies when the instance is non-forcefully stopped
+    /// for any reason, including when waiting for a guest to stop as part of a
+    /// call to the `instance_reboot` API. A stop or reboot request with `force:
+    /// true` bypasses this timeout.
+    ///
+    /// If not provided, the timeout period will be set to zero, meaning
+    /// instance stop will be immediate with no notification.
+    #[serde(default = "defaults::instance_create_stop_timeout_seconds")]
+    pub stop_timeout_seconds: StopTimeoutSeconds,
     /// User data for instance initialization systems (such as cloud-init). Must
     /// be a Base64-encoded string, as specified in RFC 4648 § 4 (+ and /
     /// characters with padding). Maximum 32 KiB unencoded data.
@@ -5975,28 +5951,6 @@ impl InstanceSerialConsoleData {
     }
 }
 
-/// The method by which the instance will be powered down when transitioning to
-/// the stopped state or when rebooting: either forcefully or by giving the
-/// guest an ACPI power button signal first.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
-#[serde(tag = "action", content = "timeout_secs")]
-pub enum InstanceShutdownPolicy {
-    /// Instance's VM is forcefully terminated immediately.
-    #[serde(rename = "hard_off")]
-    HardOff,
-    /// Instance is sent PWRBTN_STS as described in ACPI chapter 4. If the VM
-    /// guest has not stopped itself with a power event within the given
-    /// timeout, it is *then* forcefully terminated.
-    #[serde(rename = "power_button")]
-    PowerButton(AcpiTimeoutSecs),
-}
-
-impl ::std::convert::From<AcpiTimeoutSecs> for InstanceShutdownPolicy {
-    fn from(value: AcpiTimeoutSecs) -> Self {
-        Self::PowerButton(value)
-    }
-}
-
 /// Running state of an Instance (primarily: booted or stopped)
 ///
 /// This typically reflects whether it's starting, running, stopping, or
@@ -6166,12 +6120,22 @@ pub struct InstanceUpdate {
     pub multicast_groups: ::std::option::Option<::std::vec::Vec<MulticastGroupJoinSpec>>,
     /// The number of vCPUs to be allocated to the instance
     pub ncpus: InstanceCpuCount,
-    /// The method by which the instance should be stopped. If `null`, the
-    /// instance's shutdown policy is reset to the default value. Changes to
-    /// soft-shutdown timeout do not affect instances that are already in the
-    /// process of shutting down until their next start.
-    #[serde(deserialize_with = "::std::option::Option::deserialize")]
-    pub shutdown_policy: ::std::option::Option<InstanceShutdownPolicy>,
+    /// How long the guest is given to shut itself down before it is forcibly
+    /// powered off, after an ACPI power button press.
+    ///
+    /// If the timeout period is configured for zero seconds, the instance is
+    /// stopped as if power was immediately pulled; no notification is sent to
+    /// the guest.
+    ///
+    /// This timeout period applies when the instance is non-forcefully stopped
+    /// for any reason, including when waiting for a guest to stop as part of a
+    /// call to the `instance_reboot` API. A stop or reboot request with `force:
+    /// true` bypasses this timeout.
+    ///
+    /// This timeout applies starting from the next instance stop after the
+    /// update completes; if a shutdown is in progress when the instance is
+    /// updated, that in-progress shutdown's timeout (if any) is not altered.
+    pub stop_timeout_seconds: StopTimeoutSeconds,
 }
 
 impl InstanceUpdate {
@@ -11509,6 +11473,47 @@ pub struct SshKeyResultsPage {
 impl SshKeyResultsPage {
     pub fn builder() -> builder::SshKeyResultsPage {
         Default::default()
+    }
+}
+
+/// How long the guest is given to shut itself down before it is forcibly
+/// powered off, after an ACPI power button press.
+///
+/// A timeout period of zero seconds results in no power button signal, instead
+/// stopping the instance immediately. This is analogous to simply pulling power
+/// from the instance; no notification is sent to the guest.
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[serde(transparent)]
+pub struct StopTimeoutSeconds(pub u64);
+impl ::std::ops::Deref for StopTimeoutSeconds {
+    type Target = u64;
+    fn deref(&self) -> &u64 {
+        &self.0
+    }
+}
+
+impl ::std::convert::From<StopTimeoutSeconds> for u64 {
+    fn from(value: StopTimeoutSeconds) -> Self {
+        value.0
+    }
+}
+
+impl ::std::convert::From<u64> for StopTimeoutSeconds {
+    fn from(value: u64) -> Self {
+        Self(value)
+    }
+}
+
+impl ::std::fmt::Display for StopTimeoutSeconds {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
+impl ::std::str::FromStr for StopTimeoutSeconds {
+    type Err = <u64 as ::std::str::FromStr>::Err;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.parse()?))
     }
 }
 
