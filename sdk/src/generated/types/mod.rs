@@ -8266,6 +8266,118 @@ pub enum NetworkInterfaceKind {
     Probe(::uuid::Uuid),
 }
 
+/// Summary of what the system is doing, intended for operators
+///
+/// This is a best-effort debugging aid that may be incomplete or even
+/// misleading. (It should not be incorrect. However, the system is often
+/// waiting for multiple things to happen and the one reported here may not
+/// always be the most salient.)
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+pub struct OperatorNotes {
+    /// What the system is doing at a high level
+    pub status: OperatorStatus,
+    /// Human-readable summary of what the system is doing
+    pub status_summary: ::std::string::String,
+    /// Additional details about `status` that may refer to undocumented system
+    /// internals
+    ///
+    /// This information is not expected to be useful for most operators aside
+    /// from passing it along to Oxide support, but it may be useful for those
+    /// familiar with system internals.
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub status_support_details: ::std::option::Option<::std::string::String>,
+    /// Time when these notes were last updated
+    ///
+    /// The system updates these notes periodically, even when nothing has
+    /// changed. By contrast, `time_last_step_planned` in `UpdateStatus` only
+    /// changes when the system decides to take a new step.
+    pub time_updated: ::chrono::DateTime<::chrono::offset::Utc>,
+}
+
+impl OperatorNotes {
+    pub fn builder() -> builder::OperatorNotes {
+        Default::default()
+    }
+}
+
+/// What the system is doing at a high level, as summarized for operators
+///
+/// The `status_summary` and `status_support_details` fields of `OperatorNotes`
+/// describe the status in more detail.
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
+pub enum OperatorStatus {
+    /// The system is at rest because no changes are required
+    #[serde(rename = "at_rest")]
+    AtRest,
+    /// The system is busy with reconfigurations that don't have a more specific
+    /// description
+    #[serde(rename = "busy")]
+    Busy,
+    /// The system is waiting for resolution after having detected MUPdates
+    #[serde(rename = "waiting_for_mupdate_resolution")]
+    WaitingForMupdateResolution,
+    /// The system is working on an automated software update
+    #[serde(rename = "waiting_for_update")]
+    WaitingForUpdate,
+    /// Unable to determine the current status
+    #[serde(rename = "unknown")]
+    Unknown,
+}
+
+impl ::std::fmt::Display for OperatorStatus {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::AtRest => f.write_str("at_rest"),
+            Self::Busy => f.write_str("busy"),
+            Self::WaitingForMupdateResolution => f.write_str("waiting_for_mupdate_resolution"),
+            Self::WaitingForUpdate => f.write_str("waiting_for_update"),
+            Self::Unknown => f.write_str("unknown"),
+        }
+    }
+}
+
+impl ::std::str::FromStr for OperatorStatus {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "at_rest" => Ok(Self::AtRest),
+            "busy" => Ok(Self::Busy),
+            "waiting_for_mupdate_resolution" => Ok(Self::WaitingForMupdateResolution),
+            "waiting_for_update" => Ok(Self::WaitingForUpdate),
+            "unknown" => Ok(Self::Unknown),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+
+impl ::std::convert::TryFrom<&str> for OperatorStatus {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for OperatorStatus {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 /// The result of a successful OxQL query.
 #[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
 pub struct OxqlQueryResult {
@@ -13688,6 +13800,8 @@ pub struct UpdateStatus {
     /// field are not exhaustive, so this being `false` does not mean the entire
     /// system is completely healthy.
     pub contact_support: bool,
+    /// Summary of what system is doing related to updates and repairs
+    pub notes: OperatorNotes,
     /// Whether automatic update is suspended due to manual update activity
     ///
     /// After a manual support procedure that changes the system software,
@@ -13704,7 +13818,7 @@ pub struct UpdateStatus {
     ///
     /// Will only be null if a target release has never been set. In that case,
     /// the system is not automatically attempting to manage software versions.
-    #[serde(deserialize_with = "::std::option::Option::deserialize")]
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub target_release: ::std::option::Option<TargetRelease>,
     /// Time of most recent update planning activity
     ///

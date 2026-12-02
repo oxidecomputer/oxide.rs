@@ -16519,6 +16519,98 @@ impl ::std::convert::From<super::NetworkInterface> for NetworkInterface {
 }
 
 #[derive(Clone, Debug)]
+pub struct OperatorNotes {
+    status: ::std::result::Result<super::OperatorStatus, ::std::string::String>,
+    status_summary: ::std::result::Result<::std::string::String, ::std::string::String>,
+    status_support_details:
+        ::std::result::Result<::std::option::Option<::std::string::String>, ::std::string::String>,
+    time_updated:
+        ::std::result::Result<::chrono::DateTime<::chrono::offset::Utc>, ::std::string::String>,
+}
+
+impl ::std::default::Default for OperatorNotes {
+    fn default() -> Self {
+        Self {
+            status: Err("no value supplied for status".to_string()),
+            status_summary: Err("no value supplied for status_summary".to_string()),
+            status_support_details: Ok(Default::default()),
+            time_updated: Err("no value supplied for time_updated".to_string()),
+        }
+    }
+}
+
+impl OperatorNotes {
+    pub fn status<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::OperatorStatus>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.status = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for status: {e}"));
+        self
+    }
+
+    pub fn status_summary<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::string::String>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.status_summary = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for status_summary: {e}"));
+        self
+    }
+
+    pub fn status_support_details<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.status_support_details = value.try_into().map_err(|e| {
+            format!("error converting supplied value for status_support_details: {e}")
+        });
+        self
+    }
+
+    pub fn time_updated<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::chrono::DateTime<::chrono::offset::Utc>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.time_updated = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for time_updated: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<OperatorNotes> for super::OperatorNotes {
+    type Error = super::error::ConversionError;
+    fn try_from(
+        value: OperatorNotes,
+    ) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            status: value.status?,
+            status_summary: value.status_summary?,
+            status_support_details: value.status_support_details?,
+            time_updated: value.time_updated?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::OperatorNotes> for OperatorNotes {
+    fn from(value: super::OperatorNotes) -> Self {
+        Self {
+            status: Ok(value.status),
+            status_summary: Ok(value.status_summary),
+            status_support_details: Ok(value.status_support_details),
+            time_updated: Ok(value.time_updated),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
 pub struct OxqlQueryResult {
     tables: ::std::result::Result<::std::vec::Vec<super::OxqlTable>, ::std::string::String>,
 }
@@ -27970,6 +28062,7 @@ pub struct UpdateStatus {
         ::std::string::String,
     >,
     contact_support: ::std::result::Result<bool, ::std::string::String>,
+    notes: ::std::result::Result<super::OperatorNotes, ::std::string::String>,
     suspended: ::std::result::Result<bool, ::std::string::String>,
     target_release:
         ::std::result::Result<::std::option::Option<super::TargetRelease>, ::std::string::String>,
@@ -27984,8 +28077,9 @@ impl ::std::default::Default for UpdateStatus {
                                                 components_by_release_version"
                 .to_string()),
             contact_support: Err("no value supplied for contact_support".to_string()),
+            notes: Err("no value supplied for notes".to_string()),
             suspended: Err("no value supplied for suspended".to_string()),
-            target_release: Err("no value supplied for target_release".to_string()),
+            target_release: Ok(Default::default()),
             time_last_step_planned: Err("no value supplied for time_last_step_planned".to_string()),
         }
     }
@@ -28011,6 +28105,17 @@ impl UpdateStatus {
         self.contact_support = value
             .try_into()
             .map_err(|e| format!("error converting supplied value for contact_support: {e}"));
+        self
+    }
+
+    pub fn notes<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::OperatorNotes>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.notes = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for notes: {e}"));
         self
     }
 
@@ -28054,6 +28159,7 @@ impl ::std::convert::TryFrom<UpdateStatus> for super::UpdateStatus {
         Ok(Self {
             components_by_release_version: value.components_by_release_version?,
             contact_support: value.contact_support?,
+            notes: value.notes?,
             suspended: value.suspended?,
             target_release: value.target_release?,
             time_last_step_planned: value.time_last_step_planned?,
@@ -28066,6 +28172,7 @@ impl ::std::convert::From<super::UpdateStatus> for UpdateStatus {
         Self {
             components_by_release_version: Ok(value.components_by_release_version),
             contact_support: Ok(value.contact_support),
+            notes: Ok(value.notes),
             suspended: Ok(value.suspended),
             target_release: Ok(value.target_release),
             time_last_step_planned: Ok(value.time_last_step_planned),
