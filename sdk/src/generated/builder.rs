@@ -18127,6 +18127,86 @@ impl<'a> RackList<'a> {
     }
 }
 
+/// Builder for [`ClientSystemHardwareExt::rack_adopt`]
+///
+/// [`ClientSystemHardwareExt::rack_adopt`]: super::ClientSystemHardwareExt::rack_adopt
+#[derive(Debug, Clone)]
+pub struct RackAdopt<'a> {
+    client: &'a super::Client,
+    body: Result<types::builder::RackToAdopt, String>,
+}
+
+impl<'a> RackAdopt<'a> {
+    pub fn new(client: &'a super::Client) -> Self {
+        Self {
+            client: client,
+            body: Ok(::std::default::Default::default()),
+        }
+    }
+
+    pub fn body<V>(mut self, value: V) -> Self
+    where
+        V: std::convert::TryInto<types::RackToAdopt>,
+        <V as std::convert::TryInto<types::RackToAdopt>>::Error: std::fmt::Display,
+    {
+        self.body = value
+            .try_into()
+            .map(From::from)
+            .map_err(|s| format!("conversion to `RackToAdopt` for body failed: {}", s));
+        self
+    }
+
+    pub fn body_map<F>(mut self, f: F) -> Self
+    where
+        F: std::ops::FnOnce(types::builder::RackToAdopt) -> types::builder::RackToAdopt,
+    {
+        self.body = self.body.map(f);
+        self
+    }
+
+    /// Sends a `POST` request to `/v1/system/hardware/racks`
+    pub async fn send(self) -> Result<ResponseValue<types::Rack>, Error<types::Error>> {
+        let Self { client, body } = self;
+        let body = body
+            .and_then(|v| types::RackToAdopt::try_from(v).map_err(|e| e.to_string()))
+            .map_err(Error::InvalidRequest)?;
+        let url = format!("{}/v1/system/hardware/racks", client.baseurl,);
+        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+        header_map.append(
+            ::reqwest::header::HeaderName::from_static("api-version"),
+            ::reqwest::header::HeaderValue::from_static(super::Client::api_version()),
+        );
+        #[allow(unused_mut)]
+        let mut request = client
+            .client
+            .post(url)
+            .header(
+                ::reqwest::header::ACCEPT,
+                ::reqwest::header::HeaderValue::from_static("application/json"),
+            )
+            .json(&body)
+            .headers(header_map)
+            .build()?;
+        let info = OperationInfo {
+            operation_id: "rack_adopt",
+        };
+        client.pre(&mut request, &info).await?;
+        let result = client.exec(request, &info).await;
+        client.post(&result, &info).await?;
+        let response = result?;
+        match response.status().as_u16() {
+            201u16 => ResponseValue::from_response(response).await,
+            400u16..=499u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            500u16..=599u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            _ => Err(Error::UnexpectedResponse(response)),
+        }
+    }
+}
+
 /// Builder for [`ClientSystemHardwareExt::rack_view`]
 ///
 /// [`ClientSystemHardwareExt::rack_view`]: super::ClientSystemHardwareExt::rack_view
@@ -32600,6 +32680,211 @@ impl<'a> SiloUtilizationView<'a> {
             .build()?;
         let info = OperationInfo {
             operation_id: "silo_utilization_view",
+        };
+        client.pre(&mut request, &info).await?;
+        let result = client.exec(request, &info).await;
+        client.post(&result, &info).await?;
+        let response = result?;
+        match response.status().as_u16() {
+            200u16 => ResponseValue::from_response(response).await,
+            400u16..=499u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            500u16..=599u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            _ => Err(Error::UnexpectedResponse(response)),
+        }
+    }
+}
+
+/// Builder for [`ClientSystemWicketExt::wicket_ssh_auth_view`]
+///
+/// [`ClientSystemWicketExt::wicket_ssh_auth_view`]: super::ClientSystemWicketExt::wicket_ssh_auth_view
+#[derive(Debug, Clone)]
+pub struct WicketSshAuthView<'a> {
+    client: &'a super::Client,
+    generation: Result<Option<u64>, String>,
+}
+
+impl<'a> WicketSshAuthView<'a> {
+    pub fn new(client: &'a super::Client) -> Self {
+        Self {
+            client: client,
+            generation: Ok(None),
+        }
+    }
+
+    pub fn generation<V>(mut self, value: V) -> Self
+    where
+        V: std::convert::TryInto<u64>,
+    {
+        self.generation = value
+            .try_into()
+            .map(Some)
+            .map_err(|_| "conversion to `u64` for generation failed".to_string());
+        self
+    }
+
+    /// Sends a `GET` request to `/v1/system/wicket/ssh-auth`
+    pub async fn send(self) -> Result<ResponseValue<types::WicketSshAuth>, Error<types::Error>> {
+        let Self { client, generation } = self;
+        let generation = generation.map_err(Error::InvalidRequest)?;
+        let url = format!("{}/v1/system/wicket/ssh-auth", client.baseurl,);
+        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+        header_map.append(
+            ::reqwest::header::HeaderName::from_static("api-version"),
+            ::reqwest::header::HeaderValue::from_static(super::Client::api_version()),
+        );
+        #[allow(unused_mut)]
+        let mut request = client
+            .client
+            .get(url)
+            .header(
+                ::reqwest::header::ACCEPT,
+                ::reqwest::header::HeaderValue::from_static("application/json"),
+            )
+            .query(&QueryParam::new("generation", &generation))
+            .headers(header_map)
+            .build()?;
+        let info = OperationInfo {
+            operation_id: "wicket_ssh_auth_view",
+        };
+        client.pre(&mut request, &info).await?;
+        let result = client.exec(request, &info).await;
+        client.post(&result, &info).await?;
+        let response = result?;
+        match response.status().as_u16() {
+            200u16 => ResponseValue::from_response(response).await,
+            400u16..=499u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            500u16..=599u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            _ => Err(Error::UnexpectedResponse(response)),
+        }
+    }
+}
+
+/// Builder for [`ClientSystemWicketExt::wicket_ssh_auth_create`]
+///
+/// [`ClientSystemWicketExt::wicket_ssh_auth_create`]: super::ClientSystemWicketExt::wicket_ssh_auth_create
+#[derive(Debug, Clone)]
+pub struct WicketSshAuthCreate<'a> {
+    client: &'a super::Client,
+    body: Result<types::builder::WicketSshAuthCreate, String>,
+}
+
+impl<'a> WicketSshAuthCreate<'a> {
+    pub fn new(client: &'a super::Client) -> Self {
+        Self {
+            client: client,
+            body: Ok(::std::default::Default::default()),
+        }
+    }
+
+    pub fn body<V>(mut self, value: V) -> Self
+    where
+        V: std::convert::TryInto<types::WicketSshAuthCreate>,
+        <V as std::convert::TryInto<types::WicketSshAuthCreate>>::Error: std::fmt::Display,
+    {
+        self.body = value
+            .try_into()
+            .map(From::from)
+            .map_err(|s| format!("conversion to `WicketSshAuthCreate` for body failed: {}", s));
+        self
+    }
+
+    pub fn body_map<F>(mut self, f: F) -> Self
+    where
+        F: std::ops::FnOnce(
+            types::builder::WicketSshAuthCreate,
+        ) -> types::builder::WicketSshAuthCreate,
+    {
+        self.body = self.body.map(f);
+        self
+    }
+
+    /// Sends a `POST` request to `/v1/system/wicket/ssh-auth`
+    pub async fn send(self) -> Result<ResponseValue<types::WicketSshAuth>, Error<types::Error>> {
+        let Self { client, body } = self;
+        let body = body
+            .and_then(|v| types::WicketSshAuthCreate::try_from(v).map_err(|e| e.to_string()))
+            .map_err(Error::InvalidRequest)?;
+        let url = format!("{}/v1/system/wicket/ssh-auth", client.baseurl,);
+        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+        header_map.append(
+            ::reqwest::header::HeaderName::from_static("api-version"),
+            ::reqwest::header::HeaderValue::from_static(super::Client::api_version()),
+        );
+        #[allow(unused_mut)]
+        let mut request = client
+            .client
+            .post(url)
+            .header(
+                ::reqwest::header::ACCEPT,
+                ::reqwest::header::HeaderValue::from_static("application/json"),
+            )
+            .json(&body)
+            .headers(header_map)
+            .build()?;
+        let info = OperationInfo {
+            operation_id: "wicket_ssh_auth_create",
+        };
+        client.pre(&mut request, &info).await?;
+        let result = client.exec(request, &info).await;
+        client.post(&result, &info).await?;
+        let response = result?;
+        match response.status().as_u16() {
+            201u16 => ResponseValue::from_response(response).await,
+            400u16..=499u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            500u16..=599u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            _ => Err(Error::UnexpectedResponse(response)),
+        }
+    }
+}
+
+/// Builder for [`ClientSystemWicketExt::wicket_ssh_auth_status`]
+///
+/// [`ClientSystemWicketExt::wicket_ssh_auth_status`]: super::ClientSystemWicketExt::wicket_ssh_auth_status
+#[derive(Debug, Clone)]
+pub struct WicketSshAuthStatus<'a> {
+    client: &'a super::Client,
+}
+
+impl<'a> WicketSshAuthStatus<'a> {
+    pub fn new(client: &'a super::Client) -> Self {
+        Self { client: client }
+    }
+
+    /// Sends a `GET` request to `/v1/system/wicket/ssh-auth/status`
+    pub async fn send(
+        self,
+    ) -> Result<ResponseValue<types::WicketSshAuthStatus>, Error<types::Error>> {
+        let Self { client } = self;
+        let url = format!("{}/v1/system/wicket/ssh-auth/status", client.baseurl,);
+        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+        header_map.append(
+            ::reqwest::header::HeaderName::from_static("api-version"),
+            ::reqwest::header::HeaderValue::from_static(super::Client::api_version()),
+        );
+        #[allow(unused_mut)]
+        let mut request = client
+            .client
+            .get(url)
+            .header(
+                ::reqwest::header::ACCEPT,
+                ::reqwest::header::HeaderValue::from_static("application/json"),
+            )
+            .headers(header_map)
+            .build()?;
+        let info = OperationInfo {
+            operation_id: "wicket_ssh_auth_status",
         };
         client.pre(&mut request, &info).await?;
         let result = client.exec(request, &info).await;

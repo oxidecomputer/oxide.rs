@@ -318,6 +318,7 @@ oxide system hardware disk enable-adoption — Enable adoption of a physical dis
 oxide system hardware disk list — List physical disks
 oxide system hardware disk list-unadopted — List physical disks that have not yet been adopted for use
 oxide system hardware disk view — Get physical disk
+oxide system hardware rack adopt — Add an unadopted rack to the regional cluster
 oxide system hardware rack list — List racks
 oxide system hardware rack list-unadopted — List unadopted racks
 
@@ -475,6 +476,15 @@ oxide system update trust-root view — Fetch trusted root role
 oxide system version — Fetch version information
 
 Returns the latest API version this system supports and the release number of the system software serving the API. No authentication is required, so this endpoint can be called before logging in to find the right docs and CLI or SDK versions.
+oxide system wicket ssh-auth create — Add an SSH authentication setting for access to `wicket`
+
+This setting is applied system-wide to SSH connections to `wicket` via the technician port. Application of the requested setting happens asynchronously in the background. Use the `wicket` SSH auth status endpoint to view the setting in effect on all sleds.
+oxide system wicket ssh-auth status — View the status of `wicket` SSH authentication across the system
+
+When a new `wicket` SSH authentication setting is created, the Oxide control plane asynchronously distributes that setting to all sleds. This endpoint reports the progress of that distribution. When `effective_generation` matches `target_generation`, then the latest setting is in effect. The response also includes details about the progress of distribution to each sled in the system.
+oxide system wicket ssh-auth view — View the details of a `wicket` SSH setting
+
+This endpoint returns the most-recently-created setting by default. It can also return a setting specified by generation number; e.g., if the `wicket` SSH auth status endpoint indicates an older generation is still in effect.
 oxide user list — List users
 oxide user list-sessions — List user's console sessions
 oxide user list-tokens — List user's access tokens

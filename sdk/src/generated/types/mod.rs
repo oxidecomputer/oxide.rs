@@ -6,42 +6,6 @@ pub mod builder;
 pub mod defaults;
 /// Error types.
 pub mod error;
-/// ACPI power button timeout in seconds.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
-#[serde(transparent)]
-pub struct AcpiTimeoutSecs(pub ::std::num::NonZeroU64);
-impl ::std::ops::Deref for AcpiTimeoutSecs {
-    type Target = ::std::num::NonZeroU64;
-    fn deref(&self) -> &::std::num::NonZeroU64 {
-        &self.0
-    }
-}
-
-impl ::std::convert::From<AcpiTimeoutSecs> for ::std::num::NonZeroU64 {
-    fn from(value: AcpiTimeoutSecs) -> Self {
-        value.0
-    }
-}
-
-impl ::std::convert::From<::std::num::NonZeroU64> for AcpiTimeoutSecs {
-    fn from(value: ::std::num::NonZeroU64) -> Self {
-        Self(value)
-    }
-}
-
-impl ::std::fmt::Display for AcpiTimeoutSecs {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
-        self.0.fmt(f)
-    }
-}
-
-impl ::std::str::FromStr for AcpiTimeoutSecs {
-    type Err = <::std::num::NonZeroU64 as ::std::str::FromStr>::Err;
-    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
-        Ok(Self(value.parse()?))
-    }
-}
-
 /// An address tied to an address lot.
 #[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
 pub struct Address {
@@ -5402,10 +5366,18 @@ pub struct Instance {
     /// ID for the project containing this instance
     pub project_id: ::uuid::Uuid,
     pub run_state: InstanceState,
-    /// The method by which the instance will be powered down when transitioning
-    /// to the stopped state, either forcefully or by giving the guest an ACPI
-    /// power button signal first.
-    pub shutdown_policy: InstanceShutdownPolicy,
+    /// How long the guest is given to shut itself down before it is forcibly
+    /// powered off, after an ACPI power button press.
+    ///
+    /// If the timeout period is configured for zero seconds, the instance is
+    /// stopped as if power was immediately pulled; no notification is sent to
+    /// the guest.
+    ///
+    /// This timeout period applies when the instance is non-forcefully stopped
+    /// for any reason, including when waiting for a guest to stop as part of a
+    /// call to the `instance_reboot` API. A stop or reboot request with `force:
+    /// true` bypasses this timeout.
+    pub stop_timeout_seconds: StopTimeoutSeconds,
     /// Timestamp when this resource was created
     pub time_created: ::chrono::DateTime<::chrono::offset::Utc>,
     /// The timestamp of the most recent time this instance was automatically
@@ -5707,18 +5679,6 @@ pub struct InstanceCreate {
     /// The network interfaces to be created for this instance.
     #[serde(default = "defaults::instance_create_network_interfaces")]
     pub network_interfaces: InstanceNetworkInterfaceAttachment,
-    /// The method by which the instance should be stopped.
-    ///
-    /// This determines what action the control plane performs when stopping
-    /// this instance, either due to a request to the `instance_stop` or
-    /// `instance_reboot` API endpoints, or because the instance must be
-    /// restarted in order to update system software on the sled that was
-    /// hosting it.
-    ///
-    /// If not provided, the current default policy will be selected (hard power
-    /// off without an ACPI soft shutdown).
-    #[serde(default = "defaults::instance_create_shutdown_policy")]
-    pub shutdown_policy: InstanceShutdownPolicy,
     /// An allowlist of SSH public keys to be transferred to the instance via
     /// cloud-init during instance creation.
     ///
@@ -5730,6 +5690,22 @@ pub struct InstanceCreate {
     /// Should this instance be started upon creation; true by default.
     #[serde(default = "defaults::default_bool::<true>")]
     pub start: bool,
+    /// How long the guest is given to shut itself down before it is forcibly
+    /// powered off, after an ACPI power button press.
+    ///
+    /// If the timeout period is configured for zero seconds, the instance is
+    /// stopped as if power was immediately pulled; no notification is sent to
+    /// the guest.
+    ///
+    /// This timeout period applies when the instance is non-forcefully stopped
+    /// for any reason, including when waiting for a guest to stop as part of a
+    /// call to the `instance_reboot` API. A stop or reboot request with `force:
+    /// true` bypasses this timeout.
+    ///
+    /// If not provided, the timeout period will be set to zero, meaning
+    /// instance stop will be immediate with no notification.
+    #[serde(default = "defaults::instance_create_stop_timeout_seconds")]
+    pub stop_timeout_seconds: StopTimeoutSeconds,
     /// User data for instance initialization systems (such as cloud-init). Must
     /// be a Base64-encoded string, as specified in RFC 4648 § 4 (+ and /
     /// characters with padding). Maximum 32 KiB unencoded data.
@@ -5975,28 +5951,6 @@ impl InstanceSerialConsoleData {
     }
 }
 
-/// The method by which the instance will be powered down when transitioning to
-/// the stopped state or when rebooting: either forcefully or by giving the
-/// guest an ACPI power button signal first.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
-#[serde(tag = "action", content = "timeout_secs")]
-pub enum InstanceShutdownPolicy {
-    /// Instance's VM is forcefully terminated immediately.
-    #[serde(rename = "hard_off")]
-    HardOff,
-    /// Instance is sent PWRBTN_STS as described in ACPI chapter 4. If the VM
-    /// guest has not stopped itself with a power event within the given
-    /// timeout, it is *then* forcefully terminated.
-    #[serde(rename = "power_button")]
-    PowerButton(AcpiTimeoutSecs),
-}
-
-impl ::std::convert::From<AcpiTimeoutSecs> for InstanceShutdownPolicy {
-    fn from(value: AcpiTimeoutSecs) -> Self {
-        Self::PowerButton(value)
-    }
-}
-
 /// Running state of an Instance (primarily: booted or stopped)
 ///
 /// This typically reflects whether it's starting, running, stopping, or
@@ -6166,12 +6120,22 @@ pub struct InstanceUpdate {
     pub multicast_groups: ::std::option::Option<::std::vec::Vec<MulticastGroupJoinSpec>>,
     /// The number of vCPUs to be allocated to the instance
     pub ncpus: InstanceCpuCount,
-    /// The method by which the instance should be stopped. If `null`, the
-    /// instance's shutdown policy is reset to the default value. Changes to
-    /// soft-shutdown timeout do not affect instances that are already in the
-    /// process of shutting down until their next start.
-    #[serde(deserialize_with = "::std::option::Option::deserialize")]
-    pub shutdown_policy: ::std::option::Option<InstanceShutdownPolicy>,
+    /// How long the guest is given to shut itself down before it is forcibly
+    /// powered off, after an ACPI power button press.
+    ///
+    /// If the timeout period is configured for zero seconds, the instance is
+    /// stopped as if power was immediately pulled; no notification is sent to
+    /// the guest.
+    ///
+    /// This timeout period applies when the instance is non-forcefully stopped
+    /// for any reason, including when waiting for a guest to stop as part of a
+    /// call to the `instance_reboot` API. A stop or reboot request with `force:
+    /// true` bypasses this timeout.
+    ///
+    /// This timeout applies starting from the next instance stop after the
+    /// update completes; if a shutdown is in progress when the instance is
+    /// updated, that in-progress shutdown's timeout (if any) is not altered.
+    pub stop_timeout_seconds: StopTimeoutSeconds,
 }
 
 impl InstanceUpdate {
@@ -8302,6 +8266,118 @@ pub enum NetworkInterfaceKind {
     Probe(::uuid::Uuid),
 }
 
+/// Summary of what the system is doing, intended for operators
+///
+/// This is a best-effort debugging aid that may be incomplete or even
+/// misleading. (It should not be incorrect. However, the system is often
+/// waiting for multiple things to happen and the one reported here may not
+/// always be the most salient.)
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+pub struct OperatorNotes {
+    /// What the system is doing at a high level
+    pub status: OperatorStatus,
+    /// Human-readable summary of what the system is doing
+    pub status_summary: ::std::string::String,
+    /// Additional details about `status` that may refer to undocumented system
+    /// internals
+    ///
+    /// This information is not expected to be useful for most operators aside
+    /// from passing it along to Oxide support, but it may be useful for those
+    /// familiar with system internals.
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub status_support_details: ::std::option::Option<::std::string::String>,
+    /// Time when these notes were last updated
+    ///
+    /// The system updates these notes periodically, even when nothing has
+    /// changed. By contrast, `time_last_step_planned` in `UpdateStatus` only
+    /// changes when the system decides to take a new step.
+    pub time_updated: ::chrono::DateTime<::chrono::offset::Utc>,
+}
+
+impl OperatorNotes {
+    pub fn builder() -> builder::OperatorNotes {
+        Default::default()
+    }
+}
+
+/// What the system is doing at a high level, as summarized for operators
+///
+/// The `status_summary` and `status_support_details` fields of `OperatorNotes`
+/// describe the status in more detail.
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
+pub enum OperatorStatus {
+    /// The system is at rest because no changes are required
+    #[serde(rename = "at_rest")]
+    AtRest,
+    /// The system is busy with reconfigurations that don't have a more specific
+    /// description
+    #[serde(rename = "busy")]
+    Busy,
+    /// The system is waiting for resolution after having detected MUPdates
+    #[serde(rename = "waiting_for_mupdate_resolution")]
+    WaitingForMupdateResolution,
+    /// The system is working on an automated software update
+    #[serde(rename = "waiting_for_update")]
+    WaitingForUpdate,
+    /// Unable to determine the current status
+    #[serde(rename = "unknown")]
+    Unknown,
+}
+
+impl ::std::fmt::Display for OperatorStatus {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::AtRest => f.write_str("at_rest"),
+            Self::Busy => f.write_str("busy"),
+            Self::WaitingForMupdateResolution => f.write_str("waiting_for_mupdate_resolution"),
+            Self::WaitingForUpdate => f.write_str("waiting_for_update"),
+            Self::Unknown => f.write_str("unknown"),
+        }
+    }
+}
+
+impl ::std::str::FromStr for OperatorStatus {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "at_rest" => Ok(Self::AtRest),
+            "busy" => Ok(Self::Busy),
+            "waiting_for_mupdate_resolution" => Ok(Self::WaitingForMupdateResolution),
+            "waiting_for_update" => Ok(Self::WaitingForUpdate),
+            "unknown" => Ok(Self::Unknown),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+
+impl ::std::convert::TryFrom<&str> for OperatorStatus {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for OperatorStatus {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 /// The result of a successful OxQL query.
 #[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
 pub struct OxqlQueryResult {
@@ -9852,6 +9928,55 @@ pub struct RackResultsPage {
 impl RackResultsPage {
     pub fn builder() -> builder::RackResultsPage {
         Default::default()
+    }
+}
+
+/// Unadopted rack to add to the regional cluster.
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+pub struct RackToAdopt {
+    /// ID of the unadopted rack to add
+    pub rack_id: RackUuid,
+}
+
+impl RackToAdopt {
+    pub fn builder() -> builder::RackToAdopt {
+        Default::default()
+    }
+}
+
+/// `RackUuid`
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[serde(transparent)]
+pub struct RackUuid(pub ::uuid::Uuid);
+impl ::std::ops::Deref for RackUuid {
+    type Target = ::uuid::Uuid;
+    fn deref(&self) -> &::uuid::Uuid {
+        &self.0
+    }
+}
+
+impl ::std::convert::From<RackUuid> for ::uuid::Uuid {
+    fn from(value: RackUuid) -> Self {
+        value.0
+    }
+}
+
+impl ::std::convert::From<::uuid::Uuid> for RackUuid {
+    fn from(value: ::uuid::Uuid) -> Self {
+        Self(value)
+    }
+}
+
+impl ::std::fmt::Display for RackUuid {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
+impl ::std::str::FromStr for RackUuid {
+    type Err = <::uuid::Uuid as ::std::str::FromStr>::Err;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.parse()?))
     }
 }
 
@@ -11509,6 +11634,47 @@ pub struct SshKeyResultsPage {
 impl SshKeyResultsPage {
     pub fn builder() -> builder::SshKeyResultsPage {
         Default::default()
+    }
+}
+
+/// How long the guest is given to shut itself down before it is forcibly
+/// powered off, after an ACPI power button press.
+///
+/// A timeout period of zero seconds results in no power button signal, instead
+/// stopping the instance immediately. This is analogous to simply pulling power
+/// from the instance; no notification is sent to the guest.
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[serde(transparent)]
+pub struct StopTimeoutSeconds(pub u64);
+impl ::std::ops::Deref for StopTimeoutSeconds {
+    type Target = u64;
+    fn deref(&self) -> &u64 {
+        &self.0
+    }
+}
+
+impl ::std::convert::From<StopTimeoutSeconds> for u64 {
+    fn from(value: StopTimeoutSeconds) -> Self {
+        value.0
+    }
+}
+
+impl ::std::convert::From<u64> for StopTimeoutSeconds {
+    fn from(value: u64) -> Self {
+        Self(value)
+    }
+}
+
+impl ::std::fmt::Display for StopTimeoutSeconds {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
+impl ::std::str::FromStr for StopTimeoutSeconds {
+    type Err = <u64 as ::std::str::FromStr>::Err;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.parse()?))
     }
 }
 
@@ -13634,6 +13800,8 @@ pub struct UpdateStatus {
     /// field are not exhaustive, so this being `false` does not mean the entire
     /// system is completely healthy.
     pub contact_support: bool,
+    /// Summary of what system is doing related to updates and repairs
+    pub notes: OperatorNotes,
     /// Whether automatic update is suspended due to manual update activity
     ///
     /// After a manual support procedure that changes the system software,
@@ -13650,7 +13818,7 @@ pub struct UpdateStatus {
     ///
     /// Will only be null if a target release has never been set. In that case,
     /// the system is not automatically attempting to manage software versions.
-    #[serde(deserialize_with = "::std::option::Option::deserialize")]
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub target_release: ::std::option::Option<TargetRelease>,
     /// Time of most recent update planning activity
     ///
@@ -15095,6 +15263,199 @@ pub struct WebhookSecrets {
 
 impl WebhookSecrets {
     pub fn builder() -> builder::WebhookSecrets {
+        Default::default()
+    }
+}
+
+/// Description of a `wicket` SSH authentication setting
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+pub struct WicketSshAuth {
+    /// Human-readable free-form text for this setting
+    pub description: ::std::string::String,
+    /// Generation that uniquely identifies this setting
+    pub generation: u64,
+    /// The kind of authentication applied to SSH into `wicket`
+    pub kind: WicketSshAuthKind,
+    /// Time the setting was created
+    pub time_created: ::chrono::DateTime<::chrono::offset::Utc>,
+}
+
+impl WicketSshAuth {
+    pub fn builder() -> builder::WicketSshAuth {
+        Default::default()
+    }
+}
+
+/// Specification of how SSH access to `wicket` on the rack technician port is
+/// authenticated
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+pub struct WicketSshAuthCreate {
+    /// Human-readable free-form text for this setting
+    pub description: ::std::string::String,
+    /// The kind of authentication to be applied
+    pub kind: WicketSshAuthKind,
+}
+
+impl WicketSshAuthCreate {
+    pub fn builder() -> builder::WicketSshAuthCreate {
+        Default::default()
+    }
+}
+
+/// All supported kinds of `wicket` SSH authentication
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[serde(tag = "type")]
+pub enum WicketSshAuthKind {
+    /// `wicket` is accessible without any particular key
+    #[serde(rename = "unauthenticated")]
+    Unauthenticated,
+    /// `wicket` is only accessible to clients supplying one of the specified
+    /// SSH keys
+    #[serde(rename = "public_keys")]
+    PublicKeys {
+        /// Whether to allow the built-in Oxide support keys shipped with the
+        /// release to access `wicket`
+        ///
+        /// This setting only controls the support keys' access to `wicket`;
+        /// even if this is false, the support keys can still be used for
+        /// general support operations (support access is strictly more powerful
+        /// than access to `wicket`; we recommend leaving this set to `true`).
+        allow_support_keys: bool,
+        /// Set of operator-specified keys allowed to access `wicket`
+        ///
+        /// This set may be empty. If it is empty and `allow_support_keys` is
+        /// `false`, no SSH connections to `wicket` will succeed.
+        authorized_keys: ::std::vec::Vec<WicketSshKey>,
+    },
+}
+
+/// Overall status of `wicket` SSH authentication on this system
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+pub struct WicketSshAuthStatus {
+    /// Generation of the setting that is currently in effect
+    ///
+    /// This should generally match `target_generation`, except when a new
+    /// setting has recently been created and is still in the process of being
+    /// applied.
+    ///
+    /// Ignores any sleds that are powered-off otherwise unable to report their
+    /// status, so this may falsely report an effective generation based on only
+    /// the sleds that are currently available. In cases where a precise answer
+    /// is required, inspect the details of `sleds`, which includes the status
+    /// of each individual sled (including noting which sleds are currently
+    /// unknown).
+    pub effective_generation: u64,
+    /// Detailed status collected from each sled
+    pub sleds: ::std::vec::Vec<WicketSshAuthStatusSled>,
+    /// Generation of the setting that the control plane is trying to apply
+    ///
+    /// The setting identified by this generation may not yet be in effect; to
+    /// confirm the in-effect setting, compare this against the
+    /// `effective_generation` field.
+    pub target_generation: u64,
+    /// Time at which the status finished being collected from each sled
+    pub time_collection_done: ::chrono::DateTime<::chrono::offset::Utc>,
+    /// Time at which the status began being collected from each sled
+    pub time_collection_started: ::chrono::DateTime<::chrono::offset::Utc>,
+}
+
+impl WicketSshAuthStatus {
+    pub fn builder() -> builder::WicketSshAuthStatus {
+        Default::default()
+    }
+}
+
+/// Status of `wicket` SSH authentication for a single sled
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+pub struct WicketSshAuthStatusSled {
+    /// The generation that the control plane has configured for this sled
+    ///
+    /// This generation may be behind the target generation if the control plane
+    /// has not yet acted on a recently-created `wicket` SSH setting.
+    pub configured_generation: u64,
+    /// The status collected from the sled
+    pub latest: WicketSshAuthStatusSledLatest,
+    /// ID of this sled
+    pub sled_id: ::uuid::Uuid,
+}
+
+impl WicketSshAuthStatusSled {
+    pub fn builder() -> builder::WicketSshAuthStatusSled {
+        Default::default()
+    }
+}
+
+/// Status of `wicket` SSH authentication collected from a single sled
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[serde(tag = "status")]
+pub enum WicketSshAuthStatusSledLatest {
+    /// Status could not be collected from this sled
+    #[serde(rename = "unknown")]
+    Unknown,
+    /// Status collected from this sled
+    #[serde(rename = "known")]
+    Known {
+        /// The generation that this sled has written to its internal storage
+        ///
+        /// This generation will be applied to `wicket` if this sled were to
+        /// reboot while attached to a switch. It may be behind the
+        /// `configured_generation` of this sled if the control plane has not
+        /// yet distributed the configured generation.
+        ///
+        /// If not present, this sled has not yet persisted any configuration.
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        persisted_generation: ::std::option::Option<u64>,
+        /// Status of the switch zone on this sled
+        switch_zone_status: WicketSshAuthSwitchZoneStatus,
+    },
+}
+
+/// Status of `wicket`'s SSH auth settings in a sled's switch zone, if it has
+/// one
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[serde(tag = "status")]
+pub enum WicketSshAuthSwitchZoneStatus {
+    /// This sled has no active switch zone
+    #[serde(rename = "no_switch_zone")]
+    NoSwitchZone,
+    /// This sled has an active switch zone
+    #[serde(rename = "switch_zone")]
+    SwitchZone {
+        /// The current auth generation setting in effect in this sled's switch
+        /// zone
+        ///
+        /// This generation may be behind the `persisted_generation` generation
+        /// of this sled if the sled started the switch zone with an older
+        /// generation and has not yet successfully reconfigured it with the
+        /// newer generation.
+        effective_generation: u64,
+        /// If the most recent attempt to apply a new generation failed,
+        /// contains the error
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        last_error: ::std::option::Option<::std::string::String>,
+    },
+}
+
+/// A single SSH key that allows access to `wicket`
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+pub struct WicketSshKey {
+    /// Human-readable free-form text for this key
+    ///
+    /// This is separate from any comment embedded in the key itself (e.g., the
+    /// associated account name).
+    pub description: ::std::string::String,
+    /// The public key
+    ///
+    /// This is a single line of an OpenSSH `authorized_keys` file. Options are
+    /// not allowed. Supported key algorithms are: `ecdsa-sha2-nistp256`,
+    /// `ecdsa-sha2-nistp384`, `ecdsa-sha2-nistp521`,
+    /// `sk-ssh-ed25519@openssh.com`, `sk-ecdsa-sha2-nistp256@openssh.com`,
+    /// `ssh-ed25519`, `ssh-rsa`.
+    pub public_key: ::std::string::String,
+}
+
+impl WicketSshKey {
+    pub fn builder() -> builder::WicketSshKey {
         Default::default()
     }
 }

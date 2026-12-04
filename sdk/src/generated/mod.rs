@@ -44,6 +44,7 @@ pub mod prelude {
     pub use super::ClientSystemSubnetPoolsExt;
     pub use super::ClientSystemSupportBundlesExt;
     pub use super::ClientSystemUpdateExt;
+    pub use super::ClientSystemWicketExt;
     pub use super::ClientTokensExt;
     pub use super::ClientVpcsExt;
 }
@@ -53,7 +54,7 @@ pub mod prelude {
 ///
 /// API for interacting with the Oxide control plane
 ///
-/// Version: 2026112400.0.0
+/// Version: 2026120201.0.0
 pub struct Client {
     pub(crate) baseurl: String,
     pub(crate) client: reqwest::Client,
@@ -97,7 +98,7 @@ impl Client {
 
 impl ClientInfo<()> for Client {
     fn api_version() -> &'static str {
-        "2026112400.0.0"
+        "2026120201.0.0"
     }
 
     fn baseurl(&self) -> &str {
@@ -1976,8 +1977,8 @@ pub trait ClientInstancesExt {
     ///
     /// Arguments:
     /// - `instance`: Name or ID of the instance
-    /// - `force`: Whether to override the instance's configured Shutdown
-    ///   Policy, if any, and hard-cut the power of the VM guest for this stop
+    /// - `force`: Whether to override the instance's configured shutdown
+    ///   timeout, if any, and instead hard-stop the instance as part of a stop
     ///   or reboot request.
     /// - `project`: Name or ID of the project
     /// ```ignore
@@ -2087,8 +2088,8 @@ pub trait ClientInstancesExt {
     ///
     /// Arguments:
     /// - `instance`: Name or ID of the instance
-    /// - `force`: Whether to override the instance's configured Shutdown
-    ///   Policy, if any, and hard-cut the power of the VM guest for this stop
+    /// - `force`: Whether to override the instance's configured shutdown
+    ///   timeout, if any, and instead hard-stop the instance as part of a stop
     ///   or reboot request.
     /// - `project`: Name or ID of the project
     /// ```ignore
@@ -3599,6 +3600,17 @@ pub trait ClientSystemHardwareExt {
     ///    .await;
     /// ```
     fn rack_list(&self) -> builder::RackList<'_>;
+    /// Add an unadopted rack to the regional cluster
+    ///
+    /// Sends a `POST` request to `/v1/system/hardware/racks`
+    ///
+    /// ```ignore
+    /// let response = client.rack_adopt()
+    ///    .body(body)
+    ///    .send()
+    ///    .await;
+    /// ```
+    fn rack_adopt(&self) -> builder::RackAdopt<'_>;
     /// Fetch rack
     ///
     /// Sends a `GET` request to `/v1/system/hardware/racks/{rack_id}`
@@ -3881,6 +3893,10 @@ impl ClientSystemHardwareExt for Client {
 
     fn rack_list(&self) -> builder::RackList<'_> {
         builder::RackList::new(self)
+    }
+
+    fn rack_adopt(&self) -> builder::RackAdopt<'_> {
+        builder::RackAdopt::new(self)
     }
 
     fn rack_view(&self) -> builder::RackView<'_> {
@@ -6626,6 +6642,77 @@ impl ClientSystemUpdateExt for Client {
 
     fn system_update_trust_root_delete(&self) -> builder::SystemUpdateTrustRootDelete<'_> {
         builder::SystemUpdateTrustRootDelete::new(self)
+    }
+}
+
+/// Control and status of access to `wicket` on the technican port.
+pub trait ClientSystemWicketExt {
+    /// View the details of a `wicket` SSH setting
+    ///
+    /// This endpoint returns the most-recently-created setting by default. It
+    /// can also return a setting specified by generation number; e.g., if the
+    /// `wicket` SSH auth status endpoint indicates an older generation is still
+    /// in effect.
+    ///
+    /// Sends a `GET` request to `/v1/system/wicket/ssh-auth`
+    ///
+    /// Arguments:
+    /// - `generation`: Generation of the `wicket` SSH authentication setting
+    ///
+    /// If not provided, treated as a request for the latest setting.
+    /// ```ignore
+    /// let response = client.wicket_ssh_auth_view()
+    ///    .generation(generation)
+    ///    .send()
+    ///    .await;
+    /// ```
+    fn wicket_ssh_auth_view(&self) -> builder::WicketSshAuthView<'_>;
+    /// Add an SSH authentication setting for access to `wicket`
+    ///
+    /// This setting is applied system-wide to SSH connections to `wicket` via
+    /// the technician port. Application of the requested setting happens
+    /// asynchronously in the background. Use the `wicket` SSH auth status
+    /// endpoint to view the setting in effect on all sleds.
+    ///
+    /// Sends a `POST` request to `/v1/system/wicket/ssh-auth`
+    ///
+    /// ```ignore
+    /// let response = client.wicket_ssh_auth_create()
+    ///    .body(body)
+    ///    .send()
+    ///    .await;
+    /// ```
+    fn wicket_ssh_auth_create(&self) -> builder::WicketSshAuthCreate<'_>;
+    /// View the status of `wicket` SSH authentication across the system
+    ///
+    /// When a new `wicket` SSH authentication setting is created, the Oxide
+    /// control plane asynchronously distributes that setting to all sleds. This
+    /// endpoint reports the progress of that distribution. When
+    /// `effective_generation` matches `target_generation`, then the latest
+    /// setting is in effect. The response also includes details about the
+    /// progress of distribution to each sled in the system.
+    ///
+    /// Sends a `GET` request to `/v1/system/wicket/ssh-auth/status`
+    ///
+    /// ```ignore
+    /// let response = client.wicket_ssh_auth_status()
+    ///    .send()
+    ///    .await;
+    /// ```
+    fn wicket_ssh_auth_status(&self) -> builder::WicketSshAuthStatus<'_>;
+}
+
+impl ClientSystemWicketExt for Client {
+    fn wicket_ssh_auth_view(&self) -> builder::WicketSshAuthView<'_> {
+        builder::WicketSshAuthView::new(self)
+    }
+
+    fn wicket_ssh_auth_create(&self) -> builder::WicketSshAuthCreate<'_> {
+        builder::WicketSshAuthCreate::new(self)
+    }
+
+    fn wicket_ssh_auth_status(&self) -> builder::WicketSshAuthStatus<'_> {
+        builder::WicketSshAuthStatus::new(self)
     }
 }
 

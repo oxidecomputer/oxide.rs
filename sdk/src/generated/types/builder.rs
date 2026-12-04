@@ -11359,7 +11359,7 @@ pub struct Instance {
     ncpus: ::std::result::Result<super::InstanceCpuCount, ::std::string::String>,
     project_id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
     run_state: ::std::result::Result<super::InstanceState, ::std::string::String>,
-    shutdown_policy: ::std::result::Result<super::InstanceShutdownPolicy, ::std::string::String>,
+    stop_timeout_seconds: ::std::result::Result<super::StopTimeoutSeconds, ::std::string::String>,
     time_created:
         ::std::result::Result<::chrono::DateTime<::chrono::offset::Utc>, ::std::string::String>,
     time_last_auto_restarted: ::std::result::Result<
@@ -11389,7 +11389,7 @@ impl ::std::default::Default for Instance {
             ncpus: Err("no value supplied for ncpus".to_string()),
             project_id: Err("no value supplied for project_id".to_string()),
             run_state: Err("no value supplied for run_state".to_string()),
-            shutdown_policy: Err("no value supplied for shutdown_policy".to_string()),
+            stop_timeout_seconds: Err("no value supplied for stop_timeout_seconds".to_string()),
             time_created: Err("no value supplied for time_created".to_string()),
             time_last_auto_restarted: Ok(Default::default()),
             time_modified: Err("no value supplied for time_modified".to_string()),
@@ -11555,14 +11555,14 @@ impl Instance {
         self
     }
 
-    pub fn shutdown_policy<T>(mut self, value: T) -> Self
+    pub fn stop_timeout_seconds<T>(mut self, value: T) -> Self
     where
-        T: ::std::convert::TryInto<super::InstanceShutdownPolicy>,
+        T: ::std::convert::TryInto<super::StopTimeoutSeconds>,
         T::Error: ::std::fmt::Display,
     {
-        self.shutdown_policy = value
+        self.stop_timeout_seconds = value
             .try_into()
-            .map_err(|e| format!("error converting supplied value for shutdown_policy: {e}"));
+            .map_err(|e| format!("error converting supplied value for stop_timeout_seconds: {e}"));
         self
     }
 
@@ -11631,7 +11631,7 @@ impl ::std::convert::TryFrom<Instance> for super::Instance {
             ncpus: value.ncpus?,
             project_id: value.project_id?,
             run_state: value.run_state?,
-            shutdown_policy: value.shutdown_policy?,
+            stop_timeout_seconds: value.stop_timeout_seconds?,
             time_created: value.time_created?,
             time_last_auto_restarted: value.time_last_auto_restarted?,
             time_modified: value.time_modified?,
@@ -11657,7 +11657,7 @@ impl ::std::convert::From<super::Instance> for Instance {
             ncpus: Ok(value.ncpus),
             project_id: Ok(value.project_id),
             run_state: Ok(value.run_state),
-            shutdown_policy: Ok(value.shutdown_policy),
+            stop_timeout_seconds: Ok(value.stop_timeout_seconds),
             time_created: Ok(value.time_created),
             time_last_auto_restarted: Ok(value.time_last_auto_restarted),
             time_modified: Ok(value.time_modified),
@@ -11700,12 +11700,12 @@ pub struct InstanceCreate {
     ncpus: ::std::result::Result<super::InstanceCpuCount, ::std::string::String>,
     network_interfaces:
         ::std::result::Result<super::InstanceNetworkInterfaceAttachment, ::std::string::String>,
-    shutdown_policy: ::std::result::Result<super::InstanceShutdownPolicy, ::std::string::String>,
     ssh_public_keys: ::std::result::Result<
         ::std::option::Option<::std::vec::Vec<super::NameOrId>>,
         ::std::string::String,
     >,
     start: ::std::result::Result<bool, ::std::string::String>,
+    stop_timeout_seconds: ::std::result::Result<super::StopTimeoutSeconds, ::std::string::String>,
     user_data: ::std::result::Result<::std::string::String, ::std::string::String>,
 }
 
@@ -11726,9 +11726,9 @@ impl ::std::default::Default for InstanceCreate {
             name: Err("no value supplied for name".to_string()),
             ncpus: Err("no value supplied for ncpus".to_string()),
             network_interfaces: Ok(super::defaults::instance_create_network_interfaces()),
-            shutdown_policy: Ok(super::defaults::instance_create_shutdown_policy()),
             ssh_public_keys: Ok(Default::default()),
             start: Ok(super::defaults::default_bool::<true>()),
+            stop_timeout_seconds: Ok(super::defaults::instance_create_stop_timeout_seconds()),
             user_data: Ok(Default::default()),
         }
     }
@@ -11889,17 +11889,6 @@ impl InstanceCreate {
         self
     }
 
-    pub fn shutdown_policy<T>(mut self, value: T) -> Self
-    where
-        T: ::std::convert::TryInto<super::InstanceShutdownPolicy>,
-        T::Error: ::std::fmt::Display,
-    {
-        self.shutdown_policy = value
-            .try_into()
-            .map_err(|e| format!("error converting supplied value for shutdown_policy: {e}"));
-        self
-    }
-
     pub fn ssh_public_keys<T>(mut self, value: T) -> Self
     where
         T: ::std::convert::TryInto<::std::option::Option<::std::vec::Vec<super::NameOrId>>>,
@@ -11919,6 +11908,17 @@ impl InstanceCreate {
         self.start = value
             .try_into()
             .map_err(|e| format!("error converting supplied value for start: {e}"));
+        self
+    }
+
+    pub fn stop_timeout_seconds<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::StopTimeoutSeconds>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.stop_timeout_seconds = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for stop_timeout_seconds: {e}"));
         self
     }
 
@@ -11954,9 +11954,9 @@ impl ::std::convert::TryFrom<InstanceCreate> for super::InstanceCreate {
             name: value.name?,
             ncpus: value.ncpus?,
             network_interfaces: value.network_interfaces?,
-            shutdown_policy: value.shutdown_policy?,
             ssh_public_keys: value.ssh_public_keys?,
             start: value.start?,
+            stop_timeout_seconds: value.stop_timeout_seconds?,
             user_data: value.user_data?,
         })
     }
@@ -11979,9 +11979,9 @@ impl ::std::convert::From<super::InstanceCreate> for InstanceCreate {
             name: Ok(value.name),
             ncpus: Ok(value.ncpus),
             network_interfaces: Ok(value.network_interfaces),
-            shutdown_policy: Ok(value.shutdown_policy),
             ssh_public_keys: Ok(value.ssh_public_keys),
             start: Ok(value.start),
+            stop_timeout_seconds: Ok(value.stop_timeout_seconds),
             user_data: Ok(value.user_data),
         }
     }
@@ -12659,10 +12659,7 @@ pub struct InstanceUpdate {
         ::std::string::String,
     >,
     ncpus: ::std::result::Result<super::InstanceCpuCount, ::std::string::String>,
-    shutdown_policy: ::std::result::Result<
-        ::std::option::Option<super::InstanceShutdownPolicy>,
-        ::std::string::String,
-    >,
+    stop_timeout_seconds: ::std::result::Result<super::StopTimeoutSeconds, ::std::string::String>,
 }
 
 impl ::std::default::Default for InstanceUpdate {
@@ -12675,7 +12672,7 @@ impl ::std::default::Default for InstanceUpdate {
             memory: Err("no value supplied for memory".to_string()),
             multicast_groups: Ok(Default::default()),
             ncpus: Err("no value supplied for ncpus".to_string()),
-            shutdown_policy: Err("no value supplied for shutdown_policy".to_string()),
+            stop_timeout_seconds: Err("no value supplied for stop_timeout_seconds".to_string()),
         }
     }
 }
@@ -12760,14 +12757,14 @@ impl InstanceUpdate {
         self
     }
 
-    pub fn shutdown_policy<T>(mut self, value: T) -> Self
+    pub fn stop_timeout_seconds<T>(mut self, value: T) -> Self
     where
-        T: ::std::convert::TryInto<::std::option::Option<super::InstanceShutdownPolicy>>,
+        T: ::std::convert::TryInto<super::StopTimeoutSeconds>,
         T::Error: ::std::fmt::Display,
     {
-        self.shutdown_policy = value
+        self.stop_timeout_seconds = value
             .try_into()
-            .map_err(|e| format!("error converting supplied value for shutdown_policy: {e}"));
+            .map_err(|e| format!("error converting supplied value for stop_timeout_seconds: {e}"));
         self
     }
 }
@@ -12785,7 +12782,7 @@ impl ::std::convert::TryFrom<InstanceUpdate> for super::InstanceUpdate {
             memory: value.memory?,
             multicast_groups: value.multicast_groups?,
             ncpus: value.ncpus?,
-            shutdown_policy: value.shutdown_policy?,
+            stop_timeout_seconds: value.stop_timeout_seconds?,
         })
     }
 }
@@ -12800,7 +12797,7 @@ impl ::std::convert::From<super::InstanceUpdate> for InstanceUpdate {
             memory: Ok(value.memory),
             multicast_groups: Ok(value.multicast_groups),
             ncpus: Ok(value.ncpus),
-            shutdown_policy: Ok(value.shutdown_policy),
+            stop_timeout_seconds: Ok(value.stop_timeout_seconds),
         }
     }
 }
@@ -16522,6 +16519,98 @@ impl ::std::convert::From<super::NetworkInterface> for NetworkInterface {
 }
 
 #[derive(Clone, Debug)]
+pub struct OperatorNotes {
+    status: ::std::result::Result<super::OperatorStatus, ::std::string::String>,
+    status_summary: ::std::result::Result<::std::string::String, ::std::string::String>,
+    status_support_details:
+        ::std::result::Result<::std::option::Option<::std::string::String>, ::std::string::String>,
+    time_updated:
+        ::std::result::Result<::chrono::DateTime<::chrono::offset::Utc>, ::std::string::String>,
+}
+
+impl ::std::default::Default for OperatorNotes {
+    fn default() -> Self {
+        Self {
+            status: Err("no value supplied for status".to_string()),
+            status_summary: Err("no value supplied for status_summary".to_string()),
+            status_support_details: Ok(Default::default()),
+            time_updated: Err("no value supplied for time_updated".to_string()),
+        }
+    }
+}
+
+impl OperatorNotes {
+    pub fn status<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::OperatorStatus>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.status = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for status: {e}"));
+        self
+    }
+
+    pub fn status_summary<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::string::String>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.status_summary = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for status_summary: {e}"));
+        self
+    }
+
+    pub fn status_support_details<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.status_support_details = value.try_into().map_err(|e| {
+            format!("error converting supplied value for status_support_details: {e}")
+        });
+        self
+    }
+
+    pub fn time_updated<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::chrono::DateTime<::chrono::offset::Utc>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.time_updated = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for time_updated: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<OperatorNotes> for super::OperatorNotes {
+    type Error = super::error::ConversionError;
+    fn try_from(
+        value: OperatorNotes,
+    ) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            status: value.status?,
+            status_summary: value.status_summary?,
+            status_support_details: value.status_support_details?,
+            time_updated: value.time_updated?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::OperatorNotes> for OperatorNotes {
+    fn from(value: super::OperatorNotes) -> Self {
+        Self {
+            status: Ok(value.status),
+            status_summary: Ok(value.status_summary),
+            status_support_details: Ok(value.status_support_details),
+            time_updated: Ok(value.time_updated),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
 pub struct OxqlQueryResult {
     tables: ::std::result::Result<::std::vec::Vec<super::OxqlTable>, ::std::string::String>,
 }
@@ -19441,6 +19530,49 @@ impl ::std::convert::From<super::RackResultsPage> for RackResultsPage {
         Self {
             items: Ok(value.items),
             next_page: Ok(value.next_page),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct RackToAdopt {
+    rack_id: ::std::result::Result<super::RackUuid, ::std::string::String>,
+}
+
+impl ::std::default::Default for RackToAdopt {
+    fn default() -> Self {
+        Self {
+            rack_id: Err("no value supplied for rack_id".to_string()),
+        }
+    }
+}
+
+impl RackToAdopt {
+    pub fn rack_id<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::RackUuid>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.rack_id = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for rack_id: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<RackToAdopt> for super::RackToAdopt {
+    type Error = super::error::ConversionError;
+    fn try_from(value: RackToAdopt) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            rack_id: value.rack_id?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::RackToAdopt> for RackToAdopt {
+    fn from(value: super::RackToAdopt) -> Self {
+        Self {
+            rack_id: Ok(value.rack_id),
         }
     }
 }
@@ -27930,6 +28062,7 @@ pub struct UpdateStatus {
         ::std::string::String,
     >,
     contact_support: ::std::result::Result<bool, ::std::string::String>,
+    notes: ::std::result::Result<super::OperatorNotes, ::std::string::String>,
     suspended: ::std::result::Result<bool, ::std::string::String>,
     target_release:
         ::std::result::Result<::std::option::Option<super::TargetRelease>, ::std::string::String>,
@@ -27944,8 +28077,9 @@ impl ::std::default::Default for UpdateStatus {
                                                 components_by_release_version"
                 .to_string()),
             contact_support: Err("no value supplied for contact_support".to_string()),
+            notes: Err("no value supplied for notes".to_string()),
             suspended: Err("no value supplied for suspended".to_string()),
-            target_release: Err("no value supplied for target_release".to_string()),
+            target_release: Ok(Default::default()),
             time_last_step_planned: Err("no value supplied for time_last_step_planned".to_string()),
         }
     }
@@ -27971,6 +28105,17 @@ impl UpdateStatus {
         self.contact_support = value
             .try_into()
             .map_err(|e| format!("error converting supplied value for contact_support: {e}"));
+        self
+    }
+
+    pub fn notes<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::OperatorNotes>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.notes = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for notes: {e}"));
         self
     }
 
@@ -28014,6 +28159,7 @@ impl ::std::convert::TryFrom<UpdateStatus> for super::UpdateStatus {
         Ok(Self {
             components_by_release_version: value.components_by_release_version?,
             contact_support: value.contact_support?,
+            notes: value.notes?,
             suspended: value.suspended?,
             target_release: value.target_release?,
             time_last_step_planned: value.time_last_step_planned?,
@@ -28026,6 +28172,7 @@ impl ::std::convert::From<super::UpdateStatus> for UpdateStatus {
         Self {
             components_by_release_version: Ok(value.components_by_release_version),
             contact_support: Ok(value.contact_support),
+            notes: Ok(value.notes),
             suspended: Ok(value.suspended),
             target_release: Ok(value.target_release),
             time_last_step_planned: Ok(value.time_last_step_planned),
@@ -31234,6 +31381,402 @@ impl ::std::convert::From<super::WebhookSecrets> for WebhookSecrets {
     fn from(value: super::WebhookSecrets) -> Self {
         Self {
             secrets: Ok(value.secrets),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct WicketSshAuth {
+    description: ::std::result::Result<::std::string::String, ::std::string::String>,
+    generation: ::std::result::Result<u64, ::std::string::String>,
+    kind: ::std::result::Result<super::WicketSshAuthKind, ::std::string::String>,
+    time_created:
+        ::std::result::Result<::chrono::DateTime<::chrono::offset::Utc>, ::std::string::String>,
+}
+
+impl ::std::default::Default for WicketSshAuth {
+    fn default() -> Self {
+        Self {
+            description: Err("no value supplied for description".to_string()),
+            generation: Err("no value supplied for generation".to_string()),
+            kind: Err("no value supplied for kind".to_string()),
+            time_created: Err("no value supplied for time_created".to_string()),
+        }
+    }
+}
+
+impl WicketSshAuth {
+    pub fn description<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::string::String>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.description = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for description: {e}"));
+        self
+    }
+
+    pub fn generation<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<u64>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.generation = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for generation: {e}"));
+        self
+    }
+
+    pub fn kind<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::WicketSshAuthKind>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.kind = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for kind: {e}"));
+        self
+    }
+
+    pub fn time_created<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::chrono::DateTime<::chrono::offset::Utc>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.time_created = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for time_created: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<WicketSshAuth> for super::WicketSshAuth {
+    type Error = super::error::ConversionError;
+    fn try_from(
+        value: WicketSshAuth,
+    ) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            description: value.description?,
+            generation: value.generation?,
+            kind: value.kind?,
+            time_created: value.time_created?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::WicketSshAuth> for WicketSshAuth {
+    fn from(value: super::WicketSshAuth) -> Self {
+        Self {
+            description: Ok(value.description),
+            generation: Ok(value.generation),
+            kind: Ok(value.kind),
+            time_created: Ok(value.time_created),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct WicketSshAuthCreate {
+    description: ::std::result::Result<::std::string::String, ::std::string::String>,
+    kind: ::std::result::Result<super::WicketSshAuthKind, ::std::string::String>,
+}
+
+impl ::std::default::Default for WicketSshAuthCreate {
+    fn default() -> Self {
+        Self {
+            description: Err("no value supplied for description".to_string()),
+            kind: Err("no value supplied for kind".to_string()),
+        }
+    }
+}
+
+impl WicketSshAuthCreate {
+    pub fn description<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::string::String>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.description = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for description: {e}"));
+        self
+    }
+
+    pub fn kind<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::WicketSshAuthKind>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.kind = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for kind: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<WicketSshAuthCreate> for super::WicketSshAuthCreate {
+    type Error = super::error::ConversionError;
+    fn try_from(
+        value: WicketSshAuthCreate,
+    ) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            description: value.description?,
+            kind: value.kind?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::WicketSshAuthCreate> for WicketSshAuthCreate {
+    fn from(value: super::WicketSshAuthCreate) -> Self {
+        Self {
+            description: Ok(value.description),
+            kind: Ok(value.kind),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct WicketSshAuthStatus {
+    effective_generation: ::std::result::Result<u64, ::std::string::String>,
+    sleds: ::std::result::Result<
+        ::std::vec::Vec<super::WicketSshAuthStatusSled>,
+        ::std::string::String,
+    >,
+    target_generation: ::std::result::Result<u64, ::std::string::String>,
+    time_collection_done:
+        ::std::result::Result<::chrono::DateTime<::chrono::offset::Utc>, ::std::string::String>,
+    time_collection_started:
+        ::std::result::Result<::chrono::DateTime<::chrono::offset::Utc>, ::std::string::String>,
+}
+
+impl ::std::default::Default for WicketSshAuthStatus {
+    fn default() -> Self {
+        Self {
+            effective_generation: Err("no value supplied for effective_generation".to_string()),
+            sleds: Err("no value supplied for sleds".to_string()),
+            target_generation: Err("no value supplied for target_generation".to_string()),
+            time_collection_done: Err("no value supplied for time_collection_done".to_string()),
+            time_collection_started: Err(
+                "no value supplied for time_collection_started".to_string()
+            ),
+        }
+    }
+}
+
+impl WicketSshAuthStatus {
+    pub fn effective_generation<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<u64>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.effective_generation = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for effective_generation: {e}"));
+        self
+    }
+
+    pub fn sleds<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::vec::Vec<super::WicketSshAuthStatusSled>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.sleds = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for sleds: {e}"));
+        self
+    }
+
+    pub fn target_generation<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<u64>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.target_generation = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for target_generation: {e}"));
+        self
+    }
+
+    pub fn time_collection_done<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::chrono::DateTime<::chrono::offset::Utc>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.time_collection_done = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for time_collection_done: {e}"));
+        self
+    }
+
+    pub fn time_collection_started<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::chrono::DateTime<::chrono::offset::Utc>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.time_collection_started = value.try_into().map_err(|e| {
+            format!("error converting supplied value for time_collection_started: {e}")
+        });
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<WicketSshAuthStatus> for super::WicketSshAuthStatus {
+    type Error = super::error::ConversionError;
+    fn try_from(
+        value: WicketSshAuthStatus,
+    ) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            effective_generation: value.effective_generation?,
+            sleds: value.sleds?,
+            target_generation: value.target_generation?,
+            time_collection_done: value.time_collection_done?,
+            time_collection_started: value.time_collection_started?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::WicketSshAuthStatus> for WicketSshAuthStatus {
+    fn from(value: super::WicketSshAuthStatus) -> Self {
+        Self {
+            effective_generation: Ok(value.effective_generation),
+            sleds: Ok(value.sleds),
+            target_generation: Ok(value.target_generation),
+            time_collection_done: Ok(value.time_collection_done),
+            time_collection_started: Ok(value.time_collection_started),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct WicketSshAuthStatusSled {
+    configured_generation: ::std::result::Result<u64, ::std::string::String>,
+    latest: ::std::result::Result<super::WicketSshAuthStatusSledLatest, ::std::string::String>,
+    sled_id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
+}
+
+impl ::std::default::Default for WicketSshAuthStatusSled {
+    fn default() -> Self {
+        Self {
+            configured_generation: Err("no value supplied for configured_generation".to_string()),
+            latest: Err("no value supplied for latest".to_string()),
+            sled_id: Err("no value supplied for sled_id".to_string()),
+        }
+    }
+}
+
+impl WicketSshAuthStatusSled {
+    pub fn configured_generation<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<u64>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.configured_generation = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for configured_generation: {e}"));
+        self
+    }
+
+    pub fn latest<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::WicketSshAuthStatusSledLatest>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.latest = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for latest: {e}"));
+        self
+    }
+
+    pub fn sled_id<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::uuid::Uuid>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.sled_id = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for sled_id: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<WicketSshAuthStatusSled> for super::WicketSshAuthStatusSled {
+    type Error = super::error::ConversionError;
+    fn try_from(
+        value: WicketSshAuthStatusSled,
+    ) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            configured_generation: value.configured_generation?,
+            latest: value.latest?,
+            sled_id: value.sled_id?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::WicketSshAuthStatusSled> for WicketSshAuthStatusSled {
+    fn from(value: super::WicketSshAuthStatusSled) -> Self {
+        Self {
+            configured_generation: Ok(value.configured_generation),
+            latest: Ok(value.latest),
+            sled_id: Ok(value.sled_id),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct WicketSshKey {
+    description: ::std::result::Result<::std::string::String, ::std::string::String>,
+    public_key: ::std::result::Result<::std::string::String, ::std::string::String>,
+}
+
+impl ::std::default::Default for WicketSshKey {
+    fn default() -> Self {
+        Self {
+            description: Err("no value supplied for description".to_string()),
+            public_key: Err("no value supplied for public_key".to_string()),
+        }
+    }
+}
+
+impl WicketSshKey {
+    pub fn description<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::string::String>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.description = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for description: {e}"));
+        self
+    }
+
+    pub fn public_key<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::string::String>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.public_key = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for public_key: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<WicketSshKey> for super::WicketSshKey {
+    type Error = super::error::ConversionError;
+    fn try_from(value: WicketSshKey) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            description: value.description?,
+            public_key: value.public_key?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::WicketSshKey> for WicketSshKey {
+    fn from(value: super::WicketSshKey) -> Self {
+        Self {
+            description: Ok(value.description),
+            public_key: Ok(value.public_key),
         }
     }
 }

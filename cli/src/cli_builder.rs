@@ -707,10 +707,15 @@ fn xxx<'a>(command: CliCommand) -> Option<&'a str> {
         CliCommand::SystemUpdateRepositoryUpload => None, // Manually implemented
         CliCommand::SystemVersion => Some("system version"),
 
+        CliCommand::WicketSshAuthView => Some("system wicket ssh-auth view"),
+        CliCommand::WicketSshAuthCreate => Some("system wicket ssh-auth create"),
+        CliCommand::WicketSshAuthStatus => Some("system wicket ssh-auth status"),
+
         CliCommand::SwitchList => Some("system hardware switch list"),
         CliCommand::SwitchView => Some("system hardware switch view"),
         CliCommand::RackList => Some("system hardware rack list"),
         CliCommand::RackView => Some("system hardware rack view"),
+        CliCommand::RackAdopt => Some("system hardware rack adopt"),
         CliCommand::RackListUnadopted => Some("system hardware rack list-unadopted"),
         CliCommand::RackMembershipAddSleds => Some("system hardware rack membership add"),
         CliCommand::RackMembershipStatus => Some("system hardware rack membership status"),
