@@ -6213,6 +6213,30 @@
               ],
               "subcommands": [
                 {
+                  "name": "adopt",
+                  "about": "Add an unadopted rack to the regional cluster",
+                  "operation_id": "rack_adopt",
+                  "args": [
+                    {
+                      "long": "json-body",
+                      "help": "Path to a file that contains the full json body."
+                    },
+                    {
+                      "long": "json-body-schema",
+                      "help": "Print the schema for the JSON body and exit."
+                    },
+                    {
+                      "long": "profile",
+                      "help": "Configuration profile to use for commands",
+                      "global": true
+                    },
+                    {
+                      "long": "rack-id",
+                      "help": "ID of the unadopted rack to add"
+                    }
+                  ]
+                },
+                {
                   "name": "list",
                   "about": "List racks",
                   "operation_id": "rack_list",
@@ -9896,6 +9920,82 @@
               "long": "profile",
               "help": "Configuration profile to use for commands",
               "global": true
+            }
+          ]
+        },
+        {
+          "name": "wicket",
+          "args": [
+            {
+              "long": "profile",
+              "help": "Configuration profile to use for commands",
+              "global": true
+            }
+          ],
+          "subcommands": [
+            {
+              "name": "ssh-auth",
+              "args": [
+                {
+                  "long": "profile",
+                  "help": "Configuration profile to use for commands",
+                  "global": true
+                }
+              ],
+              "subcommands": [
+                {
+                  "name": "create",
+                  "about": "Add an SSH authentication setting for access to `wicket`\n\nThis setting is applied system-wide to SSH connections to `wicket` via the technician port. Application of the requested setting happens asynchronously in the background. Use the `wicket` SSH auth status endpoint to view the setting in effect on all sleds.",
+                  "operation_id": "wicket_ssh_auth_create",
+                  "args": [
+                    {
+                      "long": "description",
+                      "help": "Human-readable free-form text for this setting"
+                    },
+                    {
+                      "long": "json-body",
+                      "help": "Path to a file that contains the full json body."
+                    },
+                    {
+                      "long": "json-body-schema",
+                      "help": "Print the schema for the JSON body and exit."
+                    },
+                    {
+                      "long": "profile",
+                      "help": "Configuration profile to use for commands",
+                      "global": true
+                    }
+                  ]
+                },
+                {
+                  "name": "status",
+                  "about": "View the status of `wicket` SSH authentication across the system\n\nWhen a new `wicket` SSH authentication setting is created, the Oxide control plane asynchronously distributes that setting to all sleds. This endpoint reports the progress of that distribution. When `effective_generation` matches `target_generation`, then the latest setting is in effect. The response also includes details about the progress of distribution to each sled in the system.",
+                  "operation_id": "wicket_ssh_auth_status",
+                  "args": [
+                    {
+                      "long": "profile",
+                      "help": "Configuration profile to use for commands",
+                      "global": true
+                    }
+                  ]
+                },
+                {
+                  "name": "view",
+                  "about": "View the details of a `wicket` SSH setting\n\nThis endpoint returns the most-recently-created setting by default. It can also return a setting specified by generation number; e.g., if the `wicket` SSH auth status endpoint indicates an older generation is still in effect.",
+                  "operation_id": "wicket_ssh_auth_view",
+                  "args": [
+                    {
+                      "long": "generation",
+                      "help": "Generation of the `wicket` SSH authentication setting\n\nIf not provided, treated as a request for the latest setting."
+                    },
+                    {
+                      "long": "profile",
+                      "help": "Configuration profile to use for commands",
+                      "global": true
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
