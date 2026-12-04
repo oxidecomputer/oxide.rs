@@ -22017,6 +22017,186 @@ pub mod operations {
         }
     }
 
+    pub struct WicketSshAuthViewWhen(::httpmock::When);
+    impl WicketSshAuthViewWhen {
+        pub fn new(inner: ::httpmock::When) -> Self {
+            Self(
+                inner
+                    .method(::httpmock::Method::GET)
+                    .path_matches(regex::Regex::new("^/v1/system/wicket/ssh-auth$").unwrap()),
+            )
+        }
+
+        pub fn into_inner(self) -> ::httpmock::When {
+            self.0
+        }
+
+        pub fn generation<T>(self, value: T) -> Self
+        where
+            T: Into<Option<u64>>,
+        {
+            if let Some(value) = value.into() {
+                Self(self.0.query_param("generation", value.to_string()))
+            } else {
+                Self(self.0.query_param_missing("generation"))
+            }
+        }
+    }
+
+    pub struct WicketSshAuthViewThen(::httpmock::Then);
+    impl WicketSshAuthViewThen {
+        pub fn new(inner: ::httpmock::Then) -> Self {
+            Self(inner)
+        }
+
+        pub fn into_inner(self) -> ::httpmock::Then {
+            self.0
+        }
+
+        pub fn ok(self, value: &types::WicketSshAuth) -> Self {
+            Self(
+                self.0
+                    .status(200u16)
+                    .header("content-type", "application/json")
+                    .json_body_obj(value),
+            )
+        }
+
+        pub fn client_error(self, status: u16, value: &types::Error) -> Self {
+            assert_eq!(status / 100u16, 4u16);
+            Self(
+                self.0
+                    .status(status)
+                    .header("content-type", "application/json")
+                    .json_body_obj(value),
+            )
+        }
+
+        pub fn server_error(self, status: u16, value: &types::Error) -> Self {
+            assert_eq!(status / 100u16, 5u16);
+            Self(
+                self.0
+                    .status(status)
+                    .header("content-type", "application/json")
+                    .json_body_obj(value),
+            )
+        }
+    }
+
+    pub struct WicketSshAuthCreateWhen(::httpmock::When);
+    impl WicketSshAuthCreateWhen {
+        pub fn new(inner: ::httpmock::When) -> Self {
+            Self(
+                inner
+                    .method(::httpmock::Method::POST)
+                    .path_matches(regex::Regex::new("^/v1/system/wicket/ssh-auth$").unwrap()),
+            )
+        }
+
+        pub fn into_inner(self) -> ::httpmock::When {
+            self.0
+        }
+
+        pub fn body(self, value: &types::WicketSshAuthCreate) -> Self {
+            Self(self.0.json_body_obj(value))
+        }
+    }
+
+    pub struct WicketSshAuthCreateThen(::httpmock::Then);
+    impl WicketSshAuthCreateThen {
+        pub fn new(inner: ::httpmock::Then) -> Self {
+            Self(inner)
+        }
+
+        pub fn into_inner(self) -> ::httpmock::Then {
+            self.0
+        }
+
+        pub fn created(self, value: &types::WicketSshAuth) -> Self {
+            Self(
+                self.0
+                    .status(201u16)
+                    .header("content-type", "application/json")
+                    .json_body_obj(value),
+            )
+        }
+
+        pub fn client_error(self, status: u16, value: &types::Error) -> Self {
+            assert_eq!(status / 100u16, 4u16);
+            Self(
+                self.0
+                    .status(status)
+                    .header("content-type", "application/json")
+                    .json_body_obj(value),
+            )
+        }
+
+        pub fn server_error(self, status: u16, value: &types::Error) -> Self {
+            assert_eq!(status / 100u16, 5u16);
+            Self(
+                self.0
+                    .status(status)
+                    .header("content-type", "application/json")
+                    .json_body_obj(value),
+            )
+        }
+    }
+
+    pub struct WicketSshAuthStatusWhen(::httpmock::When);
+    impl WicketSshAuthStatusWhen {
+        pub fn new(inner: ::httpmock::When) -> Self {
+            Self(
+                inner.method(::httpmock::Method::GET).path_matches(
+                    regex::Regex::new("^/v1/system/wicket/ssh-auth/status$").unwrap(),
+                ),
+            )
+        }
+
+        pub fn into_inner(self) -> ::httpmock::When {
+            self.0
+        }
+    }
+
+    pub struct WicketSshAuthStatusThen(::httpmock::Then);
+    impl WicketSshAuthStatusThen {
+        pub fn new(inner: ::httpmock::Then) -> Self {
+            Self(inner)
+        }
+
+        pub fn into_inner(self) -> ::httpmock::Then {
+            self.0
+        }
+
+        pub fn ok(self, value: &types::WicketSshAuthStatus) -> Self {
+            Self(
+                self.0
+                    .status(200u16)
+                    .header("content-type", "application/json")
+                    .json_body_obj(value),
+            )
+        }
+
+        pub fn client_error(self, status: u16, value: &types::Error) -> Self {
+            assert_eq!(status / 100u16, 4u16);
+            Self(
+                self.0
+                    .status(status)
+                    .header("content-type", "application/json")
+                    .json_body_obj(value),
+            )
+        }
+
+        pub fn server_error(self, status: u16, value: &types::Error) -> Self {
+            assert_eq!(status / 100u16, 5u16);
+            Self(
+                self.0
+                    .status(status)
+                    .header("content-type", "application/json")
+                    .json_body_obj(value),
+            )
+        }
+    }
+
     pub struct TimeseriesQueryWhen(::httpmock::When);
     impl TimeseriesQueryWhen {
         pub fn new(inner: ::httpmock::When) -> Self {
@@ -26048,6 +26228,15 @@ pub trait MockServerExt {
     fn silo_utilization_view<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
     where
         F: FnOnce(operations::SiloUtilizationViewWhen, operations::SiloUtilizationViewThen);
+    fn wicket_ssh_auth_view<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
+    where
+        F: FnOnce(operations::WicketSshAuthViewWhen, operations::WicketSshAuthViewThen);
+    fn wicket_ssh_auth_create<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
+    where
+        F: FnOnce(operations::WicketSshAuthCreateWhen, operations::WicketSshAuthCreateThen);
+    fn wicket_ssh_auth_status<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
+    where
+        F: FnOnce(operations::WicketSshAuthStatusWhen, operations::WicketSshAuthStatusThen);
     fn timeseries_query<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
     where
         F: FnOnce(operations::TimeseriesQueryWhen, operations::TimeseriesQueryThen);
@@ -29989,6 +30178,42 @@ impl MockServerExt for ::httpmock::MockServer {
             config_fn(
                 operations::SiloUtilizationViewWhen::new(when),
                 operations::SiloUtilizationViewThen::new(then),
+            )
+        })
+    }
+
+    fn wicket_ssh_auth_view<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
+    where
+        F: FnOnce(operations::WicketSshAuthViewWhen, operations::WicketSshAuthViewThen),
+    {
+        self.mock(|when, then| {
+            config_fn(
+                operations::WicketSshAuthViewWhen::new(when),
+                operations::WicketSshAuthViewThen::new(then),
+            )
+        })
+    }
+
+    fn wicket_ssh_auth_create<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
+    where
+        F: FnOnce(operations::WicketSshAuthCreateWhen, operations::WicketSshAuthCreateThen),
+    {
+        self.mock(|when, then| {
+            config_fn(
+                operations::WicketSshAuthCreateWhen::new(when),
+                operations::WicketSshAuthCreateThen::new(then),
+            )
+        })
+    }
+
+    fn wicket_ssh_auth_status<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
+    where
+        F: FnOnce(operations::WicketSshAuthStatusWhen, operations::WicketSshAuthStatusThen),
+    {
+        self.mock(|when, then| {
+            config_fn(
+                operations::WicketSshAuthStatusWhen::new(when),
+                operations::WicketSshAuthStatusThen::new(then),
             )
         })
     }

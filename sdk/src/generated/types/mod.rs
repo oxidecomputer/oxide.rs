@@ -15266,3 +15266,196 @@ impl WebhookSecrets {
         Default::default()
     }
 }
+
+/// Description of a `wicket` SSH authentication setting
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+pub struct WicketSshAuth {
+    /// Human-readable free-form text for this setting
+    pub description: ::std::string::String,
+    /// Generation that uniquely identifies this setting
+    pub generation: u64,
+    /// The kind of authentication applied to SSH into `wicket`
+    pub kind: WicketSshAuthKind,
+    /// Time the setting was created
+    pub time_created: ::chrono::DateTime<::chrono::offset::Utc>,
+}
+
+impl WicketSshAuth {
+    pub fn builder() -> builder::WicketSshAuth {
+        Default::default()
+    }
+}
+
+/// Specification of how SSH access to `wicket` on the rack technician port is
+/// authenticated
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+pub struct WicketSshAuthCreate {
+    /// Human-readable free-form text for this setting
+    pub description: ::std::string::String,
+    /// The kind of authentication to be applied
+    pub kind: WicketSshAuthKind,
+}
+
+impl WicketSshAuthCreate {
+    pub fn builder() -> builder::WicketSshAuthCreate {
+        Default::default()
+    }
+}
+
+/// All supported kinds of `wicket` SSH authentication
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[serde(tag = "type")]
+pub enum WicketSshAuthKind {
+    /// `wicket` is accessible without any particular key
+    #[serde(rename = "unauthenticated")]
+    Unauthenticated,
+    /// `wicket` is only accessible to clients supplying one of the specified
+    /// SSH keys
+    #[serde(rename = "public_keys")]
+    PublicKeys {
+        /// Whether to allow the built-in Oxide support keys shipped with the
+        /// release to access `wicket`
+        ///
+        /// This setting only controls the support keys' access to `wicket`;
+        /// even if this is false, the support keys can still be used for
+        /// general support operations (support access is strictly more powerful
+        /// than access to `wicket`; we recommend leaving this set to `true`).
+        allow_support_keys: bool,
+        /// Set of operator-specified keys allowed to access `wicket`
+        ///
+        /// This set may be empty. If it is empty and `allow_support_keys` is
+        /// `false`, no SSH connections to `wicket` will succeed.
+        authorized_keys: ::std::vec::Vec<WicketSshKey>,
+    },
+}
+
+/// Overall status of `wicket` SSH authentication on this system
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+pub struct WicketSshAuthStatus {
+    /// Generation of the setting that is currently in effect
+    ///
+    /// This should generally match `target_generation`, except when a new
+    /// setting has recently been created and is still in the process of being
+    /// applied.
+    ///
+    /// Ignores any sleds that are powered-off otherwise unable to report their
+    /// status, so this may falsely report an effective generation based on only
+    /// the sleds that are currently available. In cases where a precise answer
+    /// is required, inspect the details of `sleds`, which includes the status
+    /// of each individual sled (including noting which sleds are currently
+    /// unknown).
+    pub effective_generation: u64,
+    /// Detailed status collected from each sled
+    pub sleds: ::std::vec::Vec<WicketSshAuthStatusSled>,
+    /// Generation of the setting that the control plane is trying to apply
+    ///
+    /// The setting identified by this generation may not yet be in effect; to
+    /// confirm the in-effect setting, compare this against the
+    /// `effective_generation` field.
+    pub target_generation: u64,
+    /// Time at which the status finished being collected from each sled
+    pub time_collection_done: ::chrono::DateTime<::chrono::offset::Utc>,
+    /// Time at which the status began being collected from each sled
+    pub time_collection_started: ::chrono::DateTime<::chrono::offset::Utc>,
+}
+
+impl WicketSshAuthStatus {
+    pub fn builder() -> builder::WicketSshAuthStatus {
+        Default::default()
+    }
+}
+
+/// Status of `wicket` SSH authentication for a single sled
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+pub struct WicketSshAuthStatusSled {
+    /// The generation that the control plane has configured for this sled
+    ///
+    /// This generation may be behind the target generation if the control plane
+    /// has not yet acted on a recently-created `wicket` SSH setting.
+    pub configured_generation: u64,
+    /// The status collected from the sled
+    pub latest: WicketSshAuthStatusSledLatest,
+    /// ID of this sled
+    pub sled_id: ::uuid::Uuid,
+}
+
+impl WicketSshAuthStatusSled {
+    pub fn builder() -> builder::WicketSshAuthStatusSled {
+        Default::default()
+    }
+}
+
+/// Status of `wicket` SSH authentication collected from a single sled
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[serde(tag = "status")]
+pub enum WicketSshAuthStatusSledLatest {
+    /// Status could not be collected from this sled
+    #[serde(rename = "unknown")]
+    Unknown,
+    /// Status collected from this sled
+    #[serde(rename = "known")]
+    Known {
+        /// The generation that this sled has written to its internal storage
+        ///
+        /// This generation will be applied to `wicket` if this sled were to
+        /// reboot while attached to a switch. It may be behind the
+        /// `configured_generation` of this sled if the control plane has not
+        /// yet distributed the configured generation.
+        ///
+        /// If not present, this sled has not yet persisted any configuration.
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        persisted_generation: ::std::option::Option<u64>,
+        /// Status of the switch zone on this sled
+        switch_zone_status: WicketSshAuthSwitchZoneStatus,
+    },
+}
+
+/// Status of `wicket`'s SSH auth settings in a sled's switch zone, if it has
+/// one
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[serde(tag = "status")]
+pub enum WicketSshAuthSwitchZoneStatus {
+    /// This sled has no active switch zone
+    #[serde(rename = "no_switch_zone")]
+    NoSwitchZone,
+    /// This sled has an active switch zone
+    #[serde(rename = "switch_zone")]
+    SwitchZone {
+        /// The current auth generation setting in effect in this sled's switch
+        /// zone
+        ///
+        /// This generation may be behind the `persisted_generation` generation
+        /// of this sled if the sled started the switch zone with an older
+        /// generation and has not yet successfully reconfigured it with the
+        /// newer generation.
+        effective_generation: u64,
+        /// If the most recent attempt to apply a new generation failed,
+        /// contains the error
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        last_error: ::std::option::Option<::std::string::String>,
+    },
+}
+
+/// A single SSH key that allows access to `wicket`
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+pub struct WicketSshKey {
+    /// Human-readable free-form text for this key
+    ///
+    /// This is separate from any comment embedded in the key itself (e.g., the
+    /// associated account name).
+    pub description: ::std::string::String,
+    /// The public key
+    ///
+    /// This is a single line of an OpenSSH `authorized_keys` file. Options are
+    /// not allowed. Supported key algorithms are: `ecdsa-sha2-nistp256`,
+    /// `ecdsa-sha2-nistp384`, `ecdsa-sha2-nistp521`,
+    /// `sk-ssh-ed25519@openssh.com`, `sk-ecdsa-sha2-nistp256@openssh.com`,
+    /// `ssh-ed25519`, `ssh-rsa`.
+    pub public_key: ::std::string::String,
+}
+
+impl WicketSshKey {
+    pub fn builder() -> builder::WicketSshKey {
+        Default::default()
+    }
+}

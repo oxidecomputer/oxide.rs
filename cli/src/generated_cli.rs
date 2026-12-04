@@ -382,6 +382,9 @@ impl<T: CliConfig> Cli<T> {
             CliCommand::UserBuiltinView => Self::cli_user_builtin_view(),
             CliCommand::SiloUtilizationList => Self::cli_silo_utilization_list(),
             CliCommand::SiloUtilizationView => Self::cli_silo_utilization_view(),
+            CliCommand::WicketSshAuthView => Self::cli_wicket_ssh_auth_view(),
+            CliCommand::WicketSshAuthCreate => Self::cli_wicket_ssh_auth_create(),
+            CliCommand::WicketSshAuthStatus => Self::cli_wicket_ssh_auth_status(),
             CliCommand::TimeseriesQuery => Self::cli_timeseries_query(),
             CliCommand::UserList => Self::cli_user_list(),
             CliCommand::UserView => Self::cli_user_view(),
@@ -9416,6 +9419,70 @@ impl<T: CliConfig> Cli<T> {
             .about("Fetch current utilization for given silo")
     }
 
+    pub fn cli_wicket_ssh_auth_view() -> ::clap::Command {
+        ::clap::Command::new("")
+            .arg(
+                ::clap::Arg::new("generation")
+                    .long("generation")
+                    .value_parser(::clap::value_parser!(u64))
+                    .required(false)
+                    .help(
+                        "Generation of the `wicket` SSH authentication setting\n\nIf not \
+                         provided, treated as a request for the latest setting.",
+                    ),
+            )
+            .about(
+                "View the details of a `wicket` SSH setting\n\nThis endpoint returns the \
+                 most-recently-created setting by default. It can also return a setting specified \
+                 by generation number; e.g., if the `wicket` SSH auth status endpoint indicates \
+                 an older generation is still in effect.",
+            )
+    }
+
+    pub fn cli_wicket_ssh_auth_create() -> ::clap::Command {
+        ::clap::Command::new("")
+            .arg(
+                ::clap::Arg::new("description")
+                    .long("description")
+                    .value_parser(::clap::value_parser!(::std::string::String))
+                    .required_unless_present("json-body")
+                    .help("Human-readable free-form text for this setting"),
+            )
+            .arg(
+                ::clap::Arg::new("json-body")
+                    .long("json-body")
+                    .value_name("JSON-FILE")
+                    .required(true)
+                    .value_parser(::clap::value_parser!(std::path::PathBuf))
+                    .help("Path to a file that contains the full json body."),
+            )
+            .arg(
+                ::clap::Arg::new("json-body-schema")
+                    .long("json-body-schema")
+                    .exclusive(true)
+                    .action(::clap::ArgAction::SetTrue)
+                    .help("Print the schema for the JSON body and exit."),
+            )
+            .about(
+                "Add an SSH authentication setting for access to `wicket`\n\nThis setting is \
+                 applied system-wide to SSH connections to `wicket` via the technician port. \
+                 Application of the requested setting happens asynchronously in the background. \
+                 Use the `wicket` SSH auth status endpoint to view the setting in effect on all \
+                 sleds.",
+            )
+    }
+
+    pub fn cli_wicket_ssh_auth_status() -> ::clap::Command {
+        ::clap::Command::new("").about(
+            "View the status of `wicket` SSH authentication across the system\n\nWhen a new \
+             `wicket` SSH authentication setting is created, the Oxide control plane \
+             asynchronously distributes that setting to all sleds. This endpoint reports the \
+             progress of that distribution. When `effective_generation` matches \
+             `target_generation`, then the latest setting is in effect. The response also \
+             includes details about the progress of distribution to each sled in the system.",
+        )
+    }
+
     pub fn cli_timeseries_query() -> ::clap::Command {
         ::clap::Command::new("")
             .arg(
@@ -11311,6 +11378,9 @@ impl<T: CliConfig> Cli<T> {
             CliCommand::UserBuiltinView => self.execute_user_builtin_view(matches).await,
             CliCommand::SiloUtilizationList => self.execute_silo_utilization_list(matches).await,
             CliCommand::SiloUtilizationView => self.execute_silo_utilization_view(matches).await,
+            CliCommand::WicketSshAuthView => self.execute_wicket_ssh_auth_view(matches).await,
+            CliCommand::WicketSshAuthCreate => self.execute_wicket_ssh_auth_create(matches).await,
+            CliCommand::WicketSshAuthStatus => self.execute_wicket_ssh_auth_status(matches).await,
             CliCommand::TimeseriesQuery => self.execute_timeseries_query(matches).await,
             CliCommand::UserList => self.execute_user_list(matches).await,
             CliCommand::UserView => self.execute_user_view(matches).await,
@@ -22083,6 +22153,87 @@ impl<T: CliConfig> Cli<T> {
         }
     }
 
+    pub async fn execute_wicket_ssh_auth_view(
+        &self,
+        matches: &::clap::ArgMatches,
+    ) -> anyhow::Result<()> {
+        let mut request = self.client.wicket_ssh_auth_view();
+        if let Some(value) = matches.get_one::<u64>("generation") {
+            request = request.generation(value.clone());
+        }
+
+        self.config
+            .execute_wicket_ssh_auth_view(matches, &mut request)?;
+        let result = request.send().await;
+        match result {
+            Ok(r) => {
+                self.config.success_item(&r);
+                Ok(())
+            }
+            Err(r) => {
+                self.config.error(&r);
+                Err(anyhow::Error::new(r))
+            }
+        }
+    }
+
+    pub async fn execute_wicket_ssh_auth_create(
+        &self,
+        matches: &::clap::ArgMatches,
+    ) -> anyhow::Result<()> {
+        let mut request = self.client.wicket_ssh_auth_create();
+        if let Some(value) = matches.get_one::<::std::string::String>("description") {
+            request = request.body_map(|body| body.description(value.clone()))
+        }
+
+        if matches.get_flag("json-body-schema") {
+            self.config.json_body_schema::<types::WicketSshAuthCreate>();
+            return Ok(());
+        }
+
+        if let Some(value) = matches.get_one::<std::path::PathBuf>("json-body") {
+            let body_txt = std::fs::read_to_string(value)
+                .with_context(|| format!("failed to read {}", value.display()))?;
+            let body_value = serde_json::from_str::<types::WicketSshAuthCreate>(&body_txt)
+                .with_context(|| format!("failed to parse {}", value.display()))?;
+            request = request.body(body_value);
+        }
+
+        self.config
+            .execute_wicket_ssh_auth_create(matches, &mut request)?;
+        let result = request.send().await;
+        match result {
+            Ok(r) => {
+                self.config.success_item(&r);
+                Ok(())
+            }
+            Err(r) => {
+                self.config.error(&r);
+                Err(anyhow::Error::new(r))
+            }
+        }
+    }
+
+    pub async fn execute_wicket_ssh_auth_status(
+        &self,
+        matches: &::clap::ArgMatches,
+    ) -> anyhow::Result<()> {
+        let mut request = self.client.wicket_ssh_auth_status();
+        self.config
+            .execute_wicket_ssh_auth_status(matches, &mut request)?;
+        let result = request.send().await;
+        match result {
+            Ok(r) => {
+                self.config.success_item(&r);
+                Ok(())
+            }
+            Err(r) => {
+                self.config.error(&r);
+                Err(anyhow::Error::new(r))
+            }
+        }
+    }
+
     pub async fn execute_timeseries_query(
         &self,
         matches: &::clap::ArgMatches,
@@ -25885,6 +26036,30 @@ pub trait CliConfig {
         Ok(())
     }
 
+    fn execute_wicket_ssh_auth_view(
+        &self,
+        matches: &::clap::ArgMatches,
+        request: &mut builder::WicketSshAuthView,
+    ) -> anyhow::Result<()> {
+        Ok(())
+    }
+
+    fn execute_wicket_ssh_auth_create(
+        &self,
+        matches: &::clap::ArgMatches,
+        request: &mut builder::WicketSshAuthCreate,
+    ) -> anyhow::Result<()> {
+        Ok(())
+    }
+
+    fn execute_wicket_ssh_auth_status(
+        &self,
+        matches: &::clap::ArgMatches,
+        request: &mut builder::WicketSshAuthStatus,
+    ) -> anyhow::Result<()> {
+        Ok(())
+    }
+
     fn execute_timeseries_query(
         &self,
         matches: &::clap::ArgMatches,
@@ -26472,6 +26647,9 @@ pub enum CliCommand {
     UserBuiltinView,
     SiloUtilizationList,
     SiloUtilizationView,
+    WicketSshAuthView,
+    WicketSshAuthCreate,
+    WicketSshAuthStatus,
     TimeseriesQuery,
     UserList,
     UserView,
@@ -26809,6 +26987,9 @@ impl CliCommand {
             CliCommand::UserBuiltinView,
             CliCommand::SiloUtilizationList,
             CliCommand::SiloUtilizationView,
+            CliCommand::WicketSshAuthView,
+            CliCommand::WicketSshAuthCreate,
+            CliCommand::WicketSshAuthStatus,
             CliCommand::TimeseriesQuery,
             CliCommand::UserList,
             CliCommand::UserView,
@@ -27169,6 +27350,9 @@ impl CliCommand {
             CliCommand::UserBuiltinView => "user_builtin_view",
             CliCommand::SiloUtilizationList => "silo_utilization_list",
             CliCommand::SiloUtilizationView => "silo_utilization_view",
+            CliCommand::WicketSshAuthView => "wicket_ssh_auth_view",
+            CliCommand::WicketSshAuthCreate => "wicket_ssh_auth_create",
+            CliCommand::WicketSshAuthStatus => "wicket_ssh_auth_status",
             CliCommand::TimeseriesQuery => "timeseries_query",
             CliCommand::UserList => "user_list",
             CliCommand::UserView => "user_view",

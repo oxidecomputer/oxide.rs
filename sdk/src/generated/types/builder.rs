@@ -31384,3 +31384,399 @@ impl ::std::convert::From<super::WebhookSecrets> for WebhookSecrets {
         }
     }
 }
+
+#[derive(Clone, Debug)]
+pub struct WicketSshAuth {
+    description: ::std::result::Result<::std::string::String, ::std::string::String>,
+    generation: ::std::result::Result<u64, ::std::string::String>,
+    kind: ::std::result::Result<super::WicketSshAuthKind, ::std::string::String>,
+    time_created:
+        ::std::result::Result<::chrono::DateTime<::chrono::offset::Utc>, ::std::string::String>,
+}
+
+impl ::std::default::Default for WicketSshAuth {
+    fn default() -> Self {
+        Self {
+            description: Err("no value supplied for description".to_string()),
+            generation: Err("no value supplied for generation".to_string()),
+            kind: Err("no value supplied for kind".to_string()),
+            time_created: Err("no value supplied for time_created".to_string()),
+        }
+    }
+}
+
+impl WicketSshAuth {
+    pub fn description<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::string::String>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.description = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for description: {e}"));
+        self
+    }
+
+    pub fn generation<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<u64>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.generation = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for generation: {e}"));
+        self
+    }
+
+    pub fn kind<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::WicketSshAuthKind>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.kind = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for kind: {e}"));
+        self
+    }
+
+    pub fn time_created<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::chrono::DateTime<::chrono::offset::Utc>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.time_created = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for time_created: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<WicketSshAuth> for super::WicketSshAuth {
+    type Error = super::error::ConversionError;
+    fn try_from(
+        value: WicketSshAuth,
+    ) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            description: value.description?,
+            generation: value.generation?,
+            kind: value.kind?,
+            time_created: value.time_created?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::WicketSshAuth> for WicketSshAuth {
+    fn from(value: super::WicketSshAuth) -> Self {
+        Self {
+            description: Ok(value.description),
+            generation: Ok(value.generation),
+            kind: Ok(value.kind),
+            time_created: Ok(value.time_created),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct WicketSshAuthCreate {
+    description: ::std::result::Result<::std::string::String, ::std::string::String>,
+    kind: ::std::result::Result<super::WicketSshAuthKind, ::std::string::String>,
+}
+
+impl ::std::default::Default for WicketSshAuthCreate {
+    fn default() -> Self {
+        Self {
+            description: Err("no value supplied for description".to_string()),
+            kind: Err("no value supplied for kind".to_string()),
+        }
+    }
+}
+
+impl WicketSshAuthCreate {
+    pub fn description<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::string::String>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.description = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for description: {e}"));
+        self
+    }
+
+    pub fn kind<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::WicketSshAuthKind>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.kind = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for kind: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<WicketSshAuthCreate> for super::WicketSshAuthCreate {
+    type Error = super::error::ConversionError;
+    fn try_from(
+        value: WicketSshAuthCreate,
+    ) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            description: value.description?,
+            kind: value.kind?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::WicketSshAuthCreate> for WicketSshAuthCreate {
+    fn from(value: super::WicketSshAuthCreate) -> Self {
+        Self {
+            description: Ok(value.description),
+            kind: Ok(value.kind),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct WicketSshAuthStatus {
+    effective_generation: ::std::result::Result<u64, ::std::string::String>,
+    sleds: ::std::result::Result<
+        ::std::vec::Vec<super::WicketSshAuthStatusSled>,
+        ::std::string::String,
+    >,
+    target_generation: ::std::result::Result<u64, ::std::string::String>,
+    time_collection_done:
+        ::std::result::Result<::chrono::DateTime<::chrono::offset::Utc>, ::std::string::String>,
+    time_collection_started:
+        ::std::result::Result<::chrono::DateTime<::chrono::offset::Utc>, ::std::string::String>,
+}
+
+impl ::std::default::Default for WicketSshAuthStatus {
+    fn default() -> Self {
+        Self {
+            effective_generation: Err("no value supplied for effective_generation".to_string()),
+            sleds: Err("no value supplied for sleds".to_string()),
+            target_generation: Err("no value supplied for target_generation".to_string()),
+            time_collection_done: Err("no value supplied for time_collection_done".to_string()),
+            time_collection_started: Err(
+                "no value supplied for time_collection_started".to_string()
+            ),
+        }
+    }
+}
+
+impl WicketSshAuthStatus {
+    pub fn effective_generation<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<u64>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.effective_generation = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for effective_generation: {e}"));
+        self
+    }
+
+    pub fn sleds<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::vec::Vec<super::WicketSshAuthStatusSled>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.sleds = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for sleds: {e}"));
+        self
+    }
+
+    pub fn target_generation<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<u64>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.target_generation = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for target_generation: {e}"));
+        self
+    }
+
+    pub fn time_collection_done<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::chrono::DateTime<::chrono::offset::Utc>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.time_collection_done = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for time_collection_done: {e}"));
+        self
+    }
+
+    pub fn time_collection_started<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::chrono::DateTime<::chrono::offset::Utc>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.time_collection_started = value.try_into().map_err(|e| {
+            format!("error converting supplied value for time_collection_started: {e}")
+        });
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<WicketSshAuthStatus> for super::WicketSshAuthStatus {
+    type Error = super::error::ConversionError;
+    fn try_from(
+        value: WicketSshAuthStatus,
+    ) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            effective_generation: value.effective_generation?,
+            sleds: value.sleds?,
+            target_generation: value.target_generation?,
+            time_collection_done: value.time_collection_done?,
+            time_collection_started: value.time_collection_started?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::WicketSshAuthStatus> for WicketSshAuthStatus {
+    fn from(value: super::WicketSshAuthStatus) -> Self {
+        Self {
+            effective_generation: Ok(value.effective_generation),
+            sleds: Ok(value.sleds),
+            target_generation: Ok(value.target_generation),
+            time_collection_done: Ok(value.time_collection_done),
+            time_collection_started: Ok(value.time_collection_started),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct WicketSshAuthStatusSled {
+    configured_generation: ::std::result::Result<u64, ::std::string::String>,
+    latest: ::std::result::Result<super::WicketSshAuthStatusSledLatest, ::std::string::String>,
+    sled_id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
+}
+
+impl ::std::default::Default for WicketSshAuthStatusSled {
+    fn default() -> Self {
+        Self {
+            configured_generation: Err("no value supplied for configured_generation".to_string()),
+            latest: Err("no value supplied for latest".to_string()),
+            sled_id: Err("no value supplied for sled_id".to_string()),
+        }
+    }
+}
+
+impl WicketSshAuthStatusSled {
+    pub fn configured_generation<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<u64>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.configured_generation = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for configured_generation: {e}"));
+        self
+    }
+
+    pub fn latest<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::WicketSshAuthStatusSledLatest>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.latest = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for latest: {e}"));
+        self
+    }
+
+    pub fn sled_id<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::uuid::Uuid>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.sled_id = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for sled_id: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<WicketSshAuthStatusSled> for super::WicketSshAuthStatusSled {
+    type Error = super::error::ConversionError;
+    fn try_from(
+        value: WicketSshAuthStatusSled,
+    ) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            configured_generation: value.configured_generation?,
+            latest: value.latest?,
+            sled_id: value.sled_id?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::WicketSshAuthStatusSled> for WicketSshAuthStatusSled {
+    fn from(value: super::WicketSshAuthStatusSled) -> Self {
+        Self {
+            configured_generation: Ok(value.configured_generation),
+            latest: Ok(value.latest),
+            sled_id: Ok(value.sled_id),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct WicketSshKey {
+    description: ::std::result::Result<::std::string::String, ::std::string::String>,
+    public_key: ::std::result::Result<::std::string::String, ::std::string::String>,
+}
+
+impl ::std::default::Default for WicketSshKey {
+    fn default() -> Self {
+        Self {
+            description: Err("no value supplied for description".to_string()),
+            public_key: Err("no value supplied for public_key".to_string()),
+        }
+    }
+}
+
+impl WicketSshKey {
+    pub fn description<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::string::String>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.description = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for description: {e}"));
+        self
+    }
+
+    pub fn public_key<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::string::String>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.public_key = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for public_key: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<WicketSshKey> for super::WicketSshKey {
+    type Error = super::error::ConversionError;
+    fn try_from(value: WicketSshKey) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            description: value.description?,
+            public_key: value.public_key?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::WicketSshKey> for WicketSshKey {
+    fn from(value: super::WicketSshKey) -> Self {
+        Self {
+            description: Ok(value.description),
+            public_key: Ok(value.public_key),
+        }
+    }
+}
