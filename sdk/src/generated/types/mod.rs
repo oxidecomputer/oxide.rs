@@ -2498,6 +2498,30 @@ impl ConsoleSessionResultsPage {
     }
 }
 
+/// Result of the check that the control plane has finished recovering from
+/// previous expungements
+///
+/// This check passes when the system has accounted for all expunged sleds and
+/// physical disks, has finished deploying replacements for any control plane
+/// components that were lost, and those replacements are working.
+///
+/// This check may report risks while the system deploys control plane
+/// components for reasons other than repair, such as to a newly added sled or
+/// physical disk or as part of a self-service update.
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+pub struct ControlPlanePrecheck {
+    /// Human-readable descriptions of risks found by this check
+    ///
+    /// If this list is empty, this check passed.
+    pub risks: ::std::vec::Vec<::std::string::String>,
+}
+
+impl ControlPlanePrecheck {
+    pub fn builder() -> builder::ControlPlanePrecheck {
+        Default::default()
+    }
+}
+
 /// A cumulative or counter data type.
 #[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
 pub struct Cumulativedouble {
@@ -3430,6 +3454,9 @@ impl Error {
 /// risks that it found.
 #[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
 pub struct ExpungePrecheck {
+    /// Whether the control plane has finished recovering from previous
+    /// expungements
+    pub control_plane: ControlPlanePrecheck,
     /// Whether data in distributed storage that was stored on expunged physical
     /// disks has been fully re-replicated
     pub distributed_storage: DistributedStoragePrecheck,

@@ -5778,6 +5778,51 @@ impl ::std::convert::From<super::ConsoleSessionResultsPage> for ConsoleSessionRe
 }
 
 #[derive(Clone, Debug)]
+pub struct ControlPlanePrecheck {
+    risks: ::std::result::Result<::std::vec::Vec<::std::string::String>, ::std::string::String>,
+}
+
+impl ::std::default::Default for ControlPlanePrecheck {
+    fn default() -> Self {
+        Self {
+            risks: Err("no value supplied for risks".to_string()),
+        }
+    }
+}
+
+impl ControlPlanePrecheck {
+    pub fn risks<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::vec::Vec<::std::string::String>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.risks = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for risks: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<ControlPlanePrecheck> for super::ControlPlanePrecheck {
+    type Error = super::error::ConversionError;
+    fn try_from(
+        value: ControlPlanePrecheck,
+    ) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            risks: value.risks?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::ControlPlanePrecheck> for ControlPlanePrecheck {
+    fn from(value: super::ControlPlanePrecheck) -> Self {
+        Self {
+            risks: Ok(value.risks),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
 pub struct Cumulativedouble {
     start_time:
         ::std::result::Result<::chrono::DateTime<::chrono::offset::Utc>, ::std::string::String>,
@@ -7536,6 +7581,7 @@ impl ::std::convert::From<super::Error> for Error {
 
 #[derive(Clone, Debug)]
 pub struct ExpungePrecheck {
+    control_plane: ::std::result::Result<super::ControlPlanePrecheck, ::std::string::String>,
     distributed_storage:
         ::std::result::Result<super::DistributedStoragePrecheck, ::std::string::String>,
     ok: ::std::result::Result<bool, ::std::string::String>,
@@ -7544,6 +7590,7 @@ pub struct ExpungePrecheck {
 impl ::std::default::Default for ExpungePrecheck {
     fn default() -> Self {
         Self {
+            control_plane: Err("no value supplied for control_plane".to_string()),
             distributed_storage: Err("no value supplied for distributed_storage".to_string()),
             ok: Err("no value supplied for ok".to_string()),
         }
@@ -7551,6 +7598,17 @@ impl ::std::default::Default for ExpungePrecheck {
 }
 
 impl ExpungePrecheck {
+    pub fn control_plane<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::ControlPlanePrecheck>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.control_plane = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for control_plane: {e}"));
+        self
+    }
+
     pub fn distributed_storage<T>(mut self, value: T) -> Self
     where
         T: ::std::convert::TryInto<super::DistributedStoragePrecheck>,
@@ -7580,6 +7638,7 @@ impl ::std::convert::TryFrom<ExpungePrecheck> for super::ExpungePrecheck {
         value: ExpungePrecheck,
     ) -> ::std::result::Result<Self, super::error::ConversionError> {
         Ok(Self {
+            control_plane: value.control_plane?,
             distributed_storage: value.distributed_storage?,
             ok: value.ok?,
         })
@@ -7589,6 +7648,7 @@ impl ::std::convert::TryFrom<ExpungePrecheck> for super::ExpungePrecheck {
 impl ::std::convert::From<super::ExpungePrecheck> for ExpungePrecheck {
     fn from(value: super::ExpungePrecheck) -> Self {
         Self {
+            control_plane: Ok(value.control_plane),
             distributed_storage: Ok(value.distributed_storage),
             ok: Ok(value.ok),
         }
