@@ -21184,6 +21184,8 @@ impl ::std::convert::From<super::Silo> for Silo {
 
 #[derive(Clone, Debug)]
 pub struct SiloAuthSettings {
+    agreement_text:
+        ::std::result::Result<::std::option::Option<::std::string::String>, ::std::string::String>,
     device_token_max_ttl_seconds:
         ::std::result::Result<::std::option::Option<u32>, ::std::string::String>,
     silo_id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
@@ -21192,6 +21194,7 @@ pub struct SiloAuthSettings {
 impl ::std::default::Default for SiloAuthSettings {
     fn default() -> Self {
         Self {
+            agreement_text: Ok(Default::default()),
             device_token_max_ttl_seconds: Ok(Default::default()),
             silo_id: Err("no value supplied for silo_id".to_string()),
         }
@@ -21199,6 +21202,17 @@ impl ::std::default::Default for SiloAuthSettings {
 }
 
 impl SiloAuthSettings {
+    pub fn agreement_text<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.agreement_text = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for agreement_text: {e}"));
+        self
+    }
+
     pub fn device_token_max_ttl_seconds<T>(mut self, value: T) -> Self
     where
         T: ::std::convert::TryInto<::std::option::Option<u32>>,
@@ -21228,6 +21242,7 @@ impl ::std::convert::TryFrom<SiloAuthSettings> for super::SiloAuthSettings {
         value: SiloAuthSettings,
     ) -> ::std::result::Result<Self, super::error::ConversionError> {
         Ok(Self {
+            agreement_text: value.agreement_text?,
             device_token_max_ttl_seconds: value.device_token_max_ttl_seconds?,
             silo_id: value.silo_id?,
         })
@@ -21237,6 +21252,7 @@ impl ::std::convert::TryFrom<SiloAuthSettings> for super::SiloAuthSettings {
 impl ::std::convert::From<super::SiloAuthSettings> for SiloAuthSettings {
     fn from(value: super::SiloAuthSettings) -> Self {
         Self {
+            agreement_text: Ok(value.agreement_text),
             device_token_max_ttl_seconds: Ok(value.device_token_max_ttl_seconds),
             silo_id: Ok(value.silo_id),
         }
@@ -21245,6 +21261,8 @@ impl ::std::convert::From<super::SiloAuthSettings> for SiloAuthSettings {
 
 #[derive(Clone, Debug)]
 pub struct SiloAuthSettingsUpdate {
+    agreement_text:
+        ::std::result::Result<::std::option::Option<::std::string::String>, ::std::string::String>,
     device_token_max_ttl_seconds:
         ::std::result::Result<::std::option::Option<::std::num::NonZeroU32>, ::std::string::String>,
 }
@@ -21252,6 +21270,7 @@ pub struct SiloAuthSettingsUpdate {
 impl ::std::default::Default for SiloAuthSettingsUpdate {
     fn default() -> Self {
         Self {
+            agreement_text: Err("no value supplied for agreement_text".to_string()),
             device_token_max_ttl_seconds: Err(
                 "no value supplied for device_token_max_ttl_seconds".to_string()
             ),
@@ -21260,6 +21279,17 @@ impl ::std::default::Default for SiloAuthSettingsUpdate {
 }
 
 impl SiloAuthSettingsUpdate {
+    pub fn agreement_text<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.agreement_text = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for agreement_text: {e}"));
+        self
+    }
+
     pub fn device_token_max_ttl_seconds<T>(mut self, value: T) -> Self
     where
         T: ::std::convert::TryInto<::std::option::Option<::std::num::NonZeroU32>>,
@@ -21278,6 +21308,7 @@ impl ::std::convert::TryFrom<SiloAuthSettingsUpdate> for super::SiloAuthSettings
         value: SiloAuthSettingsUpdate,
     ) -> ::std::result::Result<Self, super::error::ConversionError> {
         Ok(Self {
+            agreement_text: value.agreement_text?,
             device_token_max_ttl_seconds: value.device_token_max_ttl_seconds?,
         })
     }
@@ -21286,6 +21317,7 @@ impl ::std::convert::TryFrom<SiloAuthSettingsUpdate> for super::SiloAuthSettings
 impl ::std::convert::From<super::SiloAuthSettingsUpdate> for SiloAuthSettingsUpdate {
     fn from(value: super::SiloAuthSettingsUpdate) -> Self {
         Self {
+            agreement_text: Ok(value.agreement_text),
             device_token_max_ttl_seconds: Ok(value.device_token_max_ttl_seconds),
         }
     }
@@ -21638,6 +21670,52 @@ impl ::std::convert::From<super::SiloIpPoolResultsPage> for SiloIpPoolResultsPag
         Self {
             items: Ok(value.items),
             next_page: Ok(value.next_page),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct SiloLoginAgreement {
+    agreement_text:
+        ::std::result::Result<::std::option::Option<::std::string::String>, ::std::string::String>,
+}
+
+impl ::std::default::Default for SiloLoginAgreement {
+    fn default() -> Self {
+        Self {
+            agreement_text: Ok(Default::default()),
+        }
+    }
+}
+
+impl SiloLoginAgreement {
+    pub fn agreement_text<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.agreement_text = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for agreement_text: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<SiloLoginAgreement> for super::SiloLoginAgreement {
+    type Error = super::error::ConversionError;
+    fn try_from(
+        value: SiloLoginAgreement,
+    ) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            agreement_text: value.agreement_text?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::SiloLoginAgreement> for SiloLoginAgreement {
+    fn from(value: super::SiloLoginAgreement) -> Self {
+        Self {
+            agreement_text: Ok(value.agreement_text),
         }
     }
 }

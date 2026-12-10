@@ -54,7 +54,7 @@ pub mod prelude {
 ///
 /// API for interacting with the Oxide control plane
 ///
-/// Version: 2026120800.0.0
+/// Version: 2026121000.0.0
 pub struct Client {
     pub(crate) baseurl: String,
     pub(crate) client: reqwest::Client,
@@ -98,7 +98,7 @@ impl Client {
 
 impl ClientInfo<()> for Client {
     fn api_version() -> &'static str {
-        "2026120800.0.0"
+        "2026121000.0.0"
     }
 
     fn baseurl(&self) -> &str {
@@ -2380,6 +2380,20 @@ pub trait ClientLoginExt {
     ///    .await;
     /// ```
     fn login_local(&self) -> builder::LoginLocal<'_>;
+    /// Fetch silo login agreement
+    ///
+    /// Returns the terms users must agree to before logging in with
+    /// username/password (with SAML, IdPs provide the text). No authentication
+    /// required, so this endpoint can be called to show on login pages.
+    ///
+    /// Sends a `GET` request to `/v1/login-agreement`
+    ///
+    /// ```ignore
+    /// let response = client.login_agreement()
+    ///    .send()
+    ///    .await;
+    /// ```
+    fn login_agreement(&self) -> builder::LoginAgreement<'_>;
 }
 
 impl ClientLoginExt for Client {
@@ -2389,6 +2403,10 @@ impl ClientLoginExt for Client {
 
     fn login_local(&self) -> builder::LoginLocal<'_> {
         builder::LoginLocal::new(self)
+    }
+
+    fn login_agreement(&self) -> builder::LoginAgreement<'_> {
+        builder::LoginAgreement::new(self)
     }
 }
 

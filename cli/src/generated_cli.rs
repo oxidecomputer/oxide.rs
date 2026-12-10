@@ -145,6 +145,7 @@ impl<T: CliConfig> Cli<T> {
             CliCommand::IpPoolList => Self::cli_ip_pool_list(),
             CliCommand::IpPoolView => Self::cli_ip_pool_view(),
             CliCommand::LoginLocal => Self::cli_login_local(),
+            CliCommand::LoginAgreement => Self::cli_login_agreement(),
             CliCommand::Logout => Self::cli_logout(),
             CliCommand::CurrentUserView => Self::cli_current_user_view(),
             CliCommand::CurrentUserAccessTokenList => Self::cli_current_user_access_token_list(),
@@ -1609,6 +1610,18 @@ impl<T: CliConfig> Cli<T> {
 
     pub fn cli_auth_settings_update() -> ::clap::Command {
         ::clap::Command::new("")
+            .arg(
+                ::clap::Arg::new("agreement-text")
+                    .long("agreement-text")
+                    .value_parser(::clap::value_parser!(::std::string::String))
+                    .required_unless_present("json-body")
+                    .help(
+                        "Agreement text to display on local login pages. Users must agree before \
+                         proceeding. Not intended to be shown on SAML login pages, as we expect \
+                         the identity provider's login page to provide this text.\n\nChanges may \
+                         take up to about a minute to appear on login pages.",
+                    ),
+            )
             .arg(
                 ::clap::Arg::new("device-token-max-ttl-seconds")
                     .long("device-token-max-ttl-seconds")
@@ -4240,6 +4253,14 @@ impl<T: CliConfig> Cli<T> {
                     .help("Print the schema for the JSON body and exit."),
             )
             .about("Authenticate user via username and password")
+    }
+
+    pub fn cli_login_agreement() -> ::clap::Command {
+        ::clap::Command::new("").about(
+            "Fetch silo login agreement\n\nReturns the terms users must agree to before logging \
+             in with username/password (with SAML, IdPs provide the text). No authentication \
+             required, so this endpoint can be called to show on login pages.",
+        )
     }
 
     pub fn cli_logout() -> ::clap::Command {
@@ -11027,6 +11048,7 @@ impl<T: CliConfig> Cli<T> {
             CliCommand::IpPoolList => self.execute_ip_pool_list(matches).await,
             CliCommand::IpPoolView => self.execute_ip_pool_view(matches).await,
             CliCommand::LoginLocal => self.execute_login_local(matches).await,
+            CliCommand::LoginAgreement => self.execute_login_agreement(matches).await,
             CliCommand::Logout => self.execute_logout(matches).await,
             CliCommand::CurrentUserView => self.execute_current_user_view(matches).await,
             CliCommand::CurrentUserAccessTokenList => {
@@ -12861,6 +12883,10 @@ impl<T: CliConfig> Cli<T> {
         matches: &::clap::ArgMatches,
     ) -> anyhow::Result<()> {
         let mut request = self.client.auth_settings_update();
+        if let Some(value) = matches.get_one::<::std::string::String>("agreement-text") {
+            request = request.body_map(|body| body.agreement_text(value.clone()))
+        }
+
         if let Some(value) =
             matches.get_one::<::std::num::NonZeroU32>("device-token-max-ttl-seconds")
         {
@@ -15604,6 +15630,25 @@ impl<T: CliConfig> Cli<T> {
         match result {
             Ok(r) => {
                 self.config.success_no_item(&r);
+                Ok(())
+            }
+            Err(r) => {
+                self.config.error(&r);
+                Err(anyhow::Error::new(r))
+            }
+        }
+    }
+
+    pub async fn execute_login_agreement(
+        &self,
+        matches: &::clap::ArgMatches,
+    ) -> anyhow::Result<()> {
+        let mut request = self.client.login_agreement();
+        self.config.execute_login_agreement(matches, &mut request)?;
+        let result = request.send().await;
+        match result {
+            Ok(r) => {
+                self.config.success_item(&r);
                 Ok(())
             }
             Err(r) => {
@@ -24695,6 +24740,14 @@ pub trait CliConfig {
         Ok(())
     }
 
+    fn execute_login_agreement(
+        &self,
+        matches: &::clap::ArgMatches,
+        request: &mut builder::LoginAgreement,
+    ) -> anyhow::Result<()> {
+        Ok(())
+    }
+
     fn execute_logout(
         &self,
         matches: &::clap::ArgMatches,
@@ -26639,6 +26692,7 @@ pub enum CliCommand {
     IpPoolList,
     IpPoolView,
     LoginLocal,
+    LoginAgreement,
     Logout,
     CurrentUserView,
     CurrentUserAccessTokenList,
@@ -26982,6 +27036,7 @@ impl CliCommand {
             CliCommand::IpPoolList,
             CliCommand::IpPoolView,
             CliCommand::LoginLocal,
+            CliCommand::LoginAgreement,
             CliCommand::Logout,
             CliCommand::CurrentUserView,
             CliCommand::CurrentUserAccessTokenList,
@@ -27334,6 +27389,7 @@ impl CliCommand {
             CliCommand::IpPoolList => "ip_pool_list",
             CliCommand::IpPoolView => "ip_pool_view",
             CliCommand::LoginLocal => "login_local",
+            CliCommand::LoginAgreement => "login_agreement",
             CliCommand::Logout => "logout",
             CliCommand::CurrentUserView => "current_user_view",
             CliCommand::CurrentUserAccessTokenList => "current_user_access_token_list",

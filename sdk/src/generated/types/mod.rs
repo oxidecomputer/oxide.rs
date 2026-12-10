@@ -10683,6 +10683,11 @@ impl Silo {
 /// View of silo authentication settings
 #[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
 pub struct SiloAuthSettings {
+    /// Agreement text to display on local login pages. Users must agree before
+    /// proceeding. Not intended to be shown on SAML login pages, as we expect
+    /// the identity provider's login page to provide this text.
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub agreement_text: ::std::option::Option<::std::string::String>,
     /// Maximum lifetime of a device token in seconds. If set to null, users
     /// will be able to create tokens that do not expire.
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -10699,6 +10704,13 @@ impl SiloAuthSettings {
 /// Updateable properties of a silo's settings.
 #[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
 pub struct SiloAuthSettingsUpdate {
+    /// Agreement text to display on local login pages. Users must agree before
+    /// proceeding. Not intended to be shown on SAML login pages, as we expect
+    /// the identity provider's login page to provide this text.
+    ///
+    /// Changes may take up to about a minute to appear on login pages.
+    #[serde(deserialize_with = "::std::option::Option::deserialize")]
+    pub agreement_text: ::std::option::Option<::std::string::String>,
     /// Maximum lifetime of a device token in seconds. If set to null, users
     /// will be able to create tokens that do not expire.
     #[serde(deserialize_with = "::std::option::Option::deserialize")]
@@ -10864,6 +10876,24 @@ pub struct SiloIpPoolResultsPage {
 
 impl SiloIpPoolResultsPage {
     pub fn builder() -> builder::SiloIpPoolResultsPage {
+        Default::default()
+    }
+}
+
+/// Login agreement for a silo.
+#[derive(
+    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+)]
+pub struct SiloLoginAgreement {
+    /// Agreement text to display on local login pages. Users must agree before
+    /// proceeding. Not intended to be shown on SAML login pages, as we expect
+    /// the identity provider's login page to provide this text.
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub agreement_text: ::std::option::Option<::std::string::String>,
+}
+
+impl SiloLoginAgreement {
+    pub fn builder() -> builder::SiloLoginAgreement {
         Default::default()
     }
 }
