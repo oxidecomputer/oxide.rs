@@ -5529,22 +5529,22 @@ impl ::std::str::FromStr for InstanceCpuCount {
 ///
 /// When an instance specifies a required CPU platform:
 ///
-/// - The system may expose (to the VM) new CPU features that are only present
-///   on that platform (or on newer platforms of the same lineage that also
-///   support those features). - The instance must run on hosts that have CPUs
-///   that support all the features of the supplied platform.
+/// - The system may present CPU features to the instance that are only
+///   supported on that platform (or on newer platforms of the same lineage that
+///   also support those features). - The instance must run on hosts that have
+///   CPUs that support all the features of the required platform.
 ///
-/// That is, the instance is restricted to hosts that have the CPUs which
-/// support all features of the required platform, but in exchange the CPU
-/// features exposed by the platform are available for the guest to use. Note
-/// that this may prevent an instance from starting (if the hosts that could run
-/// it are full but there is capacity on other incompatible hosts).
+/// That is, the instance is restricted to hosts that have CPUs which support
+/// all features of the required platform, but in exchange the instance is able
+/// to use additional CPU features associated with the platform. Note that this
+/// may prevent an instance from starting (if the hosts that could run it are
+/// full but there is capacity on other incompatible hosts).
 ///
-/// If an instance does not specify a required CPU platform, then when it
-/// starts, the control plane selects a host for the instance and then supplies
-/// the guest with the "minimum" CPU platform supported by that host. This
-/// maximizes the number of hosts that can run the VM if it later needs to
-/// migrate to another host.
+/// If an instance does not specify a required CPU platform, then a host is
+/// chosen in accordance with any other placement constraints. Until that
+/// instance is stopped, it runs as if requiring the "minimum" CPU platform
+/// supported by that host. This maximizes the number of hosts that can run the
+/// VM if it later needs to migrate.
 ///
 /// In all cases, the CPU features presented by a given CPU platform are a
 /// subset of what the corresponding hardware may actually support; features
@@ -5567,20 +5567,46 @@ pub enum InstanceCpuPlatform {
     /// An AMD Milan-like CPU platform.
     #[serde(rename = "amd_milan")]
     AmdMilan,
-    /// An AMD Turin-like CPU platform. Prefer `amd_turin_v2` over this; this
+    /// An AMD Turin-like CPU platform. Prefer `amd_turin_v3` over this; this
     /// CPU platform is retained for instances that specifically requested it
-    /// before `amd_turin_v2` was added.
+    /// before `amd_turin_v3` was added.
     ///
     /// This initial version of the Turin CPU platform includes no cache or TLB information in CPUID leaf `8000_0006`. While this was intentional, Oxide later discovered some guest software interprets the zeroed leaves as reporting cache sizes of 0 bytes and behaves incorrectly and unpredictably as a result (see [Propolis#1152](https://github.com/oxidecomputer/propolis/issues/1152)).
     #[serde(rename = "amd_turin")]
     AmdTurin,
-    /// An AMD Turin-like CPU platform.
+    /// An AMD Turin-like CPU platform. Consider moving instances that
+    /// explicitly require this platform to `amd_turin_v3` to avoid guest
+    /// application crashes, numerical incorrectness, and degraded performance
+    /// for certain workloads.
     ///
-    /// This version of the Turin CPU platform includes cache and TLB
-    /// information in CPUID leaf `8000_0006`, similar to the cache information
-    /// included in the initial Milan-like CPU platform.
+    /// Compared to the previous `amd_turin`, this version of the Turin CPU
+    /// platform presents cache and TLB information in CPUID leaf `8000_0006`,
+    /// similar to the cache information presented by the initial Milan-like CPU
+    /// platform.
+    ///
+    /// `amd_turin_v2` and `amd_turin` present all-zeros for extended cache topology CUPID leaf `8000_001D`. Some guest software incorrectly interprets these zeros as meaningful values despite leaf `8000_0001`'s `TopologyExtensions` bit indicating that leaf `8000_001D` is reserved. See [Propolis#1258](https://github.com/oxidecomputer/propolis/issues/1258) for some known-affected software and versions.
+    ///
+    /// Finally, L2 cache associativity is presented incorrectly in this CPU
+    /// version, and L2 TLB sizes are scaled by 32 without the corresponding
+    /// `L2TlbSizeX32` bit set in the "Extended Feature Identification 2" leaf.
+    /// These errors are both resolved in `amd_turin_v3` and later, but neither
+    /// is known to cause issues for guest software.
     #[serde(rename = "amd_turin_v2")]
     AmdTurinV2,
+    /// An AMD Turin-like CPU platform.
+    ///
+    /// This version of the Turin CPU platform supports x2APIC, which can result
+    /// in improved guest performance and reduced latencies for some workloads.
+    ///
+    /// This version of the Turin CPU platform also presents cache information
+    /// in both CPUID leaves `8000_0006` and `8000_001D`, addressing some guest
+    /// software incompatibilities seen in prior versions of the Turin CPU
+    /// platform.
+    ///
+    /// L3 caches as presented in `amd_turin_v3` more closely resemble hardware:
+    /// L3 caches are up to 32 MiB, each shared across up to 16 vCPUs.
+    #[serde(rename = "amd_turin_v3")]
+    AmdTurinV3,
 }
 
 impl ::std::fmt::Display for InstanceCpuPlatform {
@@ -5589,6 +5615,7 @@ impl ::std::fmt::Display for InstanceCpuPlatform {
             Self::AmdMilan => f.write_str("amd_milan"),
             Self::AmdTurin => f.write_str("amd_turin"),
             Self::AmdTurinV2 => f.write_str("amd_turin_v2"),
+            Self::AmdTurinV3 => f.write_str("amd_turin_v3"),
         }
     }
 }
@@ -5600,6 +5627,7 @@ impl ::std::str::FromStr for InstanceCpuPlatform {
             "amd_milan" => Ok(Self::AmdMilan),
             "amd_turin" => Ok(Self::AmdTurin),
             "amd_turin_v2" => Ok(Self::AmdTurinV2),
+            "amd_turin_v3" => Ok(Self::AmdTurinV3),
             _ => Err("invalid value".into()),
         }
     }
