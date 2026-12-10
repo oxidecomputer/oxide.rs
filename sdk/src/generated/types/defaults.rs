@@ -4,6 +4,14 @@ pub(super) fn default_bool<const V: bool>() -> bool {
     V
 }
 
+pub(super) fn default_u64<T, const V: u64>() -> T
+where
+    T: ::std::convert::TryFrom<u64>,
+    <T as ::std::convert::TryFrom<u64>>::Error: ::std::fmt::Debug,
+{
+    T::try_from(V).unwrap()
+}
+
 pub(super) fn address_allocator_auto_pool_selector() -> super::PoolSelector {
     super::PoolSelector::Auto {
         ip_version: ::std::option::Option::None,
@@ -84,5 +92,11 @@ pub(super) fn rack_membership_add_sleds_request_override_prechecks(
     super::SledAddPrecheckOverrides {
         allow_unverified_sled_software: false,
         allow_without_settled_target_release: false,
+    }
+}
+
+pub(super) fn sled_expunge_params_override_limits() -> super::SledExpungeLimitOverrides {
+    super::SledExpungeLimitOverrides {
+        max_crucible_resources: 50_u32,
     }
 }

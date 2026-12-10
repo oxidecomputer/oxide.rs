@@ -12604,6 +12604,154 @@ pub mod operations {
         }
     }
 
+    pub struct SledExpungeRequestListWhen(::httpmock::When);
+    impl SledExpungeRequestListWhen {
+        pub fn new(inner: ::httpmock::When) -> Self {
+            Self(inner.method(::httpmock::Method::GET).path_matches(
+                regex::Regex::new("^/v1/system/hardware/sled-expunge-requests$").unwrap(),
+            ))
+        }
+
+        pub fn into_inner(self) -> ::httpmock::When {
+            self.0
+        }
+
+        pub fn limit<T>(self, value: T) -> Self
+        where
+            T: Into<Option<::std::num::NonZeroU32>>,
+        {
+            if let Some(value) = value.into() {
+                Self(self.0.query_param("limit", value.to_string()))
+            } else {
+                Self(self.0.query_param_missing("limit"))
+            }
+        }
+
+        pub fn page_token<'a, T>(self, value: T) -> Self
+        where
+            T: Into<Option<&'a str>>,
+        {
+            if let Some(value) = value.into() {
+                Self(self.0.query_param("page_token", value.to_string()))
+            } else {
+                Self(self.0.query_param_missing("page_token"))
+            }
+        }
+
+        pub fn sort_by<T>(self, value: T) -> Self
+        where
+            T: Into<Option<types::TimeAndIdSortMode>>,
+        {
+            if let Some(value) = value.into() {
+                Self(self.0.query_param("sort_by", value.to_string()))
+            } else {
+                Self(self.0.query_param_missing("sort_by"))
+            }
+        }
+    }
+
+    pub struct SledExpungeRequestListThen(::httpmock::Then);
+    impl SledExpungeRequestListThen {
+        pub fn new(inner: ::httpmock::Then) -> Self {
+            Self(inner)
+        }
+
+        pub fn into_inner(self) -> ::httpmock::Then {
+            self.0
+        }
+
+        pub fn ok(self, value: &types::SledExpungeRequestResultsPage) -> Self {
+            Self(
+                self.0
+                    .status(200u16)
+                    .header("content-type", "application/json")
+                    .json_body_obj(value),
+            )
+        }
+
+        pub fn client_error(self, status: u16, value: &types::Error) -> Self {
+            assert_eq!(status / 100u16, 4u16);
+            Self(
+                self.0
+                    .status(status)
+                    .header("content-type", "application/json")
+                    .json_body_obj(value),
+            )
+        }
+
+        pub fn server_error(self, status: u16, value: &types::Error) -> Self {
+            assert_eq!(status / 100u16, 5u16);
+            Self(
+                self.0
+                    .status(status)
+                    .header("content-type", "application/json")
+                    .json_body_obj(value),
+            )
+        }
+    }
+
+    pub struct SledExpungeRequestViewWhen(::httpmock::When);
+    impl SledExpungeRequestViewWhen {
+        pub fn new(inner: ::httpmock::When) -> Self {
+            Self(inner.method(::httpmock::Method::GET).path_matches(
+                regex::Regex::new("^/v1/system/hardware/sled-expunge-requests/[^/]*$").unwrap(),
+            ))
+        }
+
+        pub fn into_inner(self) -> ::httpmock::When {
+            self.0
+        }
+
+        pub fn sled_expunge_request_id(self, value: &::uuid::Uuid) -> Self {
+            let re = regex::Regex::new(&format!(
+                "^/v1/system/hardware/sled-expunge-requests/{}$",
+                value.to_string()
+            ))
+            .unwrap();
+            Self(self.0.path_matches(re))
+        }
+    }
+
+    pub struct SledExpungeRequestViewThen(::httpmock::Then);
+    impl SledExpungeRequestViewThen {
+        pub fn new(inner: ::httpmock::Then) -> Self {
+            Self(inner)
+        }
+
+        pub fn into_inner(self) -> ::httpmock::Then {
+            self.0
+        }
+
+        pub fn ok(self, value: &types::SledExpungeRequest) -> Self {
+            Self(
+                self.0
+                    .status(200u16)
+                    .header("content-type", "application/json")
+                    .json_body_obj(value),
+            )
+        }
+
+        pub fn client_error(self, status: u16, value: &types::Error) -> Self {
+            assert_eq!(status / 100u16, 4u16);
+            Self(
+                self.0
+                    .status(status)
+                    .header("content-type", "application/json")
+                    .json_body_obj(value),
+            )
+        }
+
+        pub fn server_error(self, status: u16, value: &types::Error) -> Self {
+            assert_eq!(status / 100u16, 5u16);
+            Self(
+                self.0
+                    .status(status)
+                    .header("content-type", "application/json")
+                    .json_body_obj(value),
+            )
+        }
+    }
+
     pub struct SledListWhen(::httpmock::When);
     impl SledListWhen {
         pub fn new(inner: ::httpmock::When) -> Self {
@@ -12825,6 +12973,72 @@ pub mod operations {
             Self(
                 self.0
                     .status(200u16)
+                    .header("content-type", "application/json")
+                    .json_body_obj(value),
+            )
+        }
+
+        pub fn client_error(self, status: u16, value: &types::Error) -> Self {
+            assert_eq!(status / 100u16, 4u16);
+            Self(
+                self.0
+                    .status(status)
+                    .header("content-type", "application/json")
+                    .json_body_obj(value),
+            )
+        }
+
+        pub fn server_error(self, status: u16, value: &types::Error) -> Self {
+            assert_eq!(status / 100u16, 5u16);
+            Self(
+                self.0
+                    .status(status)
+                    .header("content-type", "application/json")
+                    .json_body_obj(value),
+            )
+        }
+    }
+
+    pub struct SledExpungeWhen(::httpmock::When);
+    impl SledExpungeWhen {
+        pub fn new(inner: ::httpmock::When) -> Self {
+            Self(inner.method(::httpmock::Method::POST).path_matches(
+                regex::Regex::new("^/v1/system/hardware/sleds/[^/]*/expunge$").unwrap(),
+            ))
+        }
+
+        pub fn into_inner(self) -> ::httpmock::When {
+            self.0
+        }
+
+        pub fn sled_id(self, value: &::uuid::Uuid) -> Self {
+            let re = regex::Regex::new(&format!(
+                "^/v1/system/hardware/sleds/{}/expunge$",
+                value.to_string()
+            ))
+            .unwrap();
+            Self(self.0.path_matches(re))
+        }
+
+        pub fn body(self, value: &types::SledExpungeParams) -> Self {
+            Self(self.0.json_body_obj(value))
+        }
+    }
+
+    pub struct SledExpungeThen(::httpmock::Then);
+    impl SledExpungeThen {
+        pub fn new(inner: ::httpmock::Then) -> Self {
+            Self(inner)
+        }
+
+        pub fn into_inner(self) -> ::httpmock::Then {
+            self.0
+        }
+
+        pub fn accepted(self, value: &types::SledExpungeResponse) -> Self {
+            Self(
+                self.0
+                    .status(202u16)
                     .header("content-type", "application/json")
                     .json_body_obj(value),
             )
@@ -25667,6 +25881,12 @@ pub trait MockServerExt {
     fn rack_list_unadopted<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
     where
         F: FnOnce(operations::RackListUnadoptedWhen, operations::RackListUnadoptedThen);
+    fn sled_expunge_request_list<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
+    where
+        F: FnOnce(operations::SledExpungeRequestListWhen, operations::SledExpungeRequestListThen);
+    fn sled_expunge_request_view<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
+    where
+        F: FnOnce(operations::SledExpungeRequestViewWhen, operations::SledExpungeRequestViewThen);
     fn sled_list<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
     where
         F: FnOnce(operations::SledListWhen, operations::SledListThen);
@@ -25676,6 +25896,9 @@ pub trait MockServerExt {
     fn sled_physical_disk_list<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
     where
         F: FnOnce(operations::SledPhysicalDiskListWhen, operations::SledPhysicalDiskListThen);
+    fn sled_expunge<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
+    where
+        F: FnOnce(operations::SledExpungeWhen, operations::SledExpungeThen);
     fn sled_instance_list<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
     where
         F: FnOnce(operations::SledInstanceListWhen, operations::SledInstanceListThen);
@@ -28424,6 +28647,30 @@ impl MockServerExt for ::httpmock::MockServer {
         })
     }
 
+    fn sled_expunge_request_list<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
+    where
+        F: FnOnce(operations::SledExpungeRequestListWhen, operations::SledExpungeRequestListThen),
+    {
+        self.mock(|when, then| {
+            config_fn(
+                operations::SledExpungeRequestListWhen::new(when),
+                operations::SledExpungeRequestListThen::new(then),
+            )
+        })
+    }
+
+    fn sled_expunge_request_view<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
+    where
+        F: FnOnce(operations::SledExpungeRequestViewWhen, operations::SledExpungeRequestViewThen),
+    {
+        self.mock(|when, then| {
+            config_fn(
+                operations::SledExpungeRequestViewWhen::new(when),
+                operations::SledExpungeRequestViewThen::new(then),
+            )
+        })
+    }
+
     fn sled_list<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
     where
         F: FnOnce(operations::SledListWhen, operations::SledListThen),
@@ -28456,6 +28703,18 @@ impl MockServerExt for ::httpmock::MockServer {
             config_fn(
                 operations::SledPhysicalDiskListWhen::new(when),
                 operations::SledPhysicalDiskListThen::new(then),
+            )
+        })
+    }
+
+    fn sled_expunge<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
+    where
+        F: FnOnce(operations::SledExpungeWhen, operations::SledExpungeThen),
+    {
+        self.mock(|when, then| {
+            config_fn(
+                operations::SledExpungeWhen::new(when),
+                operations::SledExpungeThen::new(then),
             )
         })
     }
