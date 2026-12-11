@@ -60,11 +60,11 @@ pub(super) fn instance_network_interface_create_ip_config() -> super::PrivateIpS
     super::PrivateIpStackCreate::DualStack {
         v4: super::PrivateIpv4StackCreate {
             ip: super::Ipv4Assignment::Auto,
-            transit_ips: vec![],
+            transit_ips: [].into_iter().collect(),
         },
         v6: super::PrivateIpv6StackCreate {
             ip: super::Ipv6Assignment::Auto,
-            transit_ips: vec![],
+            transit_ips: [].into_iter().collect(),
         },
     }
 }
@@ -95,7 +95,7 @@ pub(super) fn rack_membership_add_sleds_request_override_prechecks(
     }
 }
 
-pub(super) fn sled_expunge_params_override_limits() -> super::SledExpungeLimitOverrides {
+pub(super) fn sled_expunge_override_limits() -> super::SledExpungeLimitOverrides {
     super::SledExpungeLimitOverrides {
         max_crucible_resources: 50_u32,
     }
