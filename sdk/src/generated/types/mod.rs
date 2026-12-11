@@ -1216,19 +1216,17 @@ impl<'de> ::serde::Deserialize<'de> for AlertSubscription {
 }
 
 impl ::schemars::JsonSchema for AlertSubscription {
-    fn schema_name() -> ::std::borrow::Cow<'static, str> {
-        ::std::borrow::Cow::Borrowed("AlertSubscription")
+    fn schema_name() -> ::std::string::String {
+        "AlertSubscription".to_string()
     }
 
-    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
-        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
-        schema.insert(
-            "pattern".to_string(),
-            ::serde_json::Value::String(
-                "^([a-zA-Z0-9_]+|\\*|\\*\\*)(\\.([a-zA-Z0-9_]+|\\*|\\*\\*))*$".to_string(),
-            ),
+    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
+        let mut schema =
+            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
+        schema.string().pattern = ::std::option::Option::Some(
+            "^([a-zA-Z0-9_]+|\\*|\\*\\*)(\\.([a-zA-Z0-9_]+|\\*|\\*\\*))*$".to_string(),
         );
-        schema
+        schema.into()
     }
 }
 
@@ -3300,25 +3298,22 @@ impl<'de> ::serde::Deserialize<'de> for BlockSize {
 }
 
 impl ::schemars::JsonSchema for BlockSize {
-    fn schema_name() -> ::std::borrow::Cow<'static, str> {
-        ::std::borrow::Cow::Borrowed("BlockSize")
+    fn schema_name() -> ::std::string::String {
+        "BlockSize".to_string()
     }
 
-    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
-        let mut schema = <i64 as ::schemars::JsonSchema>::json_schema(g);
-        schema.insert(
-            "enum".to_string(),
-            ::serde_json::Value::Array(
-                [
-                    ::serde_json::Value::Number(::serde_json::Number::from(512i64)),
-                    ::serde_json::Value::Number(::serde_json::Number::from(2048i64)),
-                    ::serde_json::Value::Number(::serde_json::Number::from(4096i64)),
-                ]
-                .into_iter()
-                .collect(),
-            ),
+    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
+        let mut schema = <i64 as ::schemars::JsonSchema>::json_schema(g).into_object();
+        schema.enum_values = ::std::option::Option::Some(
+            [
+                ::serde_json::Value::Number(::serde_json::Number::from(512i64)),
+                ::serde_json::Value::Number(::serde_json::Number::from(2048i64)),
+                ::serde_json::Value::Number(::serde_json::Number::from(4096i64)),
+            ]
+            .into_iter()
+            .collect(),
         );
-        schema
+        schema.into()
     }
 }
 
@@ -6413,28 +6408,20 @@ impl<'de> ::serde::Deserialize<'de> for Hostname {
 }
 
 impl ::schemars::JsonSchema for Hostname {
-    fn schema_name() -> ::std::borrow::Cow<'static, str> {
-        ::std::borrow::Cow::Borrowed("Hostname")
+    fn schema_name() -> ::std::string::String {
+        "Hostname".to_string()
     }
 
-    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
-        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
-        schema.insert(
-            "minLength".to_string(),
-            ::serde_json::Value::Number(::serde_json::Number::from(1i64)),
+    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
+        let mut schema =
+            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
+        schema.string().min_length = ::std::option::Option::Some(1u32);
+        schema.string().max_length = ::std::option::Option::Some(253u32);
+        schema.string().pattern = ::std::option::Option::Some(
+            "^([a-zA-Z0-9]+[a-zA-Z0-9\\-]*(?<!-))(\\.[a-zA-Z0-9]+[a-zA-Z0-9\\-]*(?<!-))*$"
+                .to_string(),
         );
-        schema.insert(
-            "maxLength".to_string(),
-            ::serde_json::Value::Number(::serde_json::Number::from(253i64)),
-        );
-        schema.insert(
-            "pattern".to_string(),
-            ::serde_json::Value::String(
-                "^([a-zA-Z0-9]+[a-zA-Z0-9\\-]*(?<!-))(\\.[a-zA-Z0-9]+[a-zA-Z0-9\\-]*(?<!-))*$"
-                    .to_string(),
-            ),
-        );
-        schema
+        schema.into()
     }
 }
 
@@ -6514,25 +6501,18 @@ impl<'de> ::serde::Deserialize<'de> for IcmpParamRange {
 }
 
 impl ::schemars::JsonSchema for IcmpParamRange {
-    fn schema_name() -> ::std::borrow::Cow<'static, str> {
-        ::std::borrow::Cow::Borrowed("IcmpParamRange")
+    fn schema_name() -> ::std::string::String {
+        "IcmpParamRange".to_string()
     }
 
-    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
-        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
-        schema.insert(
-            "minLength".to_string(),
-            ::serde_json::Value::Number(::serde_json::Number::from(1i64)),
-        );
-        schema.insert(
-            "maxLength".to_string(),
-            ::serde_json::Value::Number(::serde_json::Number::from(7i64)),
-        );
-        schema.insert(
-            "pattern".to_string(),
-            ::serde_json::Value::String("^[0-9]{1,3}(-[0-9]{1,3})?$".to_string()),
-        );
-        schema
+    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
+        let mut schema =
+            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
+        schema.string().min_length = ::std::option::Option::Some(1u32);
+        schema.string().max_length = ::std::option::Option::Some(7u32);
+        schema.string().pattern =
+            ::std::option::Option::Some("^[0-9]{1,3}(-[0-9]{1,3})?$".to_string());
+        schema.into()
     }
 }
 
@@ -9123,22 +9103,19 @@ impl<'de> ::serde::Deserialize<'de> for Ipv4Net {
 }
 
 impl ::schemars::JsonSchema for Ipv4Net {
-    fn schema_name() -> ::std::borrow::Cow<'static, str> {
-        ::std::borrow::Cow::Borrowed("Ipv4Net")
+    fn schema_name() -> ::std::string::String {
+        "Ipv4Net".to_string()
     }
 
-    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
-        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
-        schema.insert(
-            "pattern".to_string(),
-            ::serde_json::Value::String(
-                "^(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\\.\
-                 ){3}([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])/\
-                 ([0-9]|1[0-9]|2[0-9]|3[0-2])$"
-                    .to_string(),
-            ),
+    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
+        let mut schema =
+            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
+        schema.string().pattern = ::std::option::Option::Some(
+            "^(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\\.\
+             ){3}([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])/([0-9]|1[0-9]|2[0-9]|3[0-2])$"
+                .to_string(),
         );
-        schema
+        schema.into()
     }
 }
 
@@ -9289,29 +9266,26 @@ impl<'de> ::serde::Deserialize<'de> for Ipv6Net {
 }
 
 impl ::schemars::JsonSchema for Ipv6Net {
-    fn schema_name() -> ::std::borrow::Cow<'static, str> {
-        ::std::borrow::Cow::Borrowed("Ipv6Net")
+    fn schema_name() -> ::std::string::String {
+        "Ipv6Net".to_string()
     }
 
-    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
-        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
-        schema.insert(
-            "pattern".to_string(),
-            ::serde_json::Value::String(
-                "^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:\
-                 |([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:\
-                 [0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,\
-                 3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:\
-                 [0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:\
-                 [0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:\
-                 0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,\
-                 3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:\
-                 ((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,3}(25[0-5]|(2[0-4]|1{0,\
-                 1}[0-9]){0,1}[0-9]))\\/([0-9]|[1-9][0-9]|1[0-1][0-9]|12[0-8])$"
-                    .to_string(),
-            ),
+    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
+        let mut schema =
+            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
+        schema.string().pattern = ::std::option::Option::Some(
+            "^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,\
+             4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,\
+             2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:\
+             [0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,\
+             5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:\
+             [0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,\
+             1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,\
+             1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,\
+             3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))\\/([0-9]|[1-9][0-9]|1[0-1][0-9]|12[0-8])$"
+                .to_string(),
         );
-        schema
+        schema.into()
     }
 }
 
@@ -9417,25 +9391,18 @@ impl<'de> ::serde::Deserialize<'de> for L4PortRange {
 }
 
 impl ::schemars::JsonSchema for L4PortRange {
-    fn schema_name() -> ::std::borrow::Cow<'static, str> {
-        ::std::borrow::Cow::Borrowed("L4PortRange")
+    fn schema_name() -> ::std::string::String {
+        "L4PortRange".to_string()
     }
 
-    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
-        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
-        schema.insert(
-            "minLength".to_string(),
-            ::serde_json::Value::Number(::serde_json::Number::from(1i64)),
-        );
-        schema.insert(
-            "maxLength".to_string(),
-            ::serde_json::Value::Number(::serde_json::Number::from(11i64)),
-        );
-        schema.insert(
-            "pattern".to_string(),
-            ::serde_json::Value::String("^[0-9]{1,5}(-[0-9]{1,5})?$".to_string()),
-        );
-        schema
+    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
+        let mut schema =
+            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
+        schema.string().min_length = ::std::option::Option::Some(1u32);
+        schema.string().max_length = ::std::option::Option::Some(11u32);
+        schema.string().pattern =
+            ::std::option::Option::Some("^[0-9]{1,5}(-[0-9]{1,5})?$".to_string());
+        schema.into()
     }
 }
 
@@ -9976,25 +9943,18 @@ impl<'de> ::serde::Deserialize<'de> for MacAddr {
 }
 
 impl ::schemars::JsonSchema for MacAddr {
-    fn schema_name() -> ::std::borrow::Cow<'static, str> {
-        ::std::borrow::Cow::Borrowed("MacAddr")
+    fn schema_name() -> ::std::string::String {
+        "MacAddr".to_string()
     }
 
-    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
-        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
-        schema.insert(
-            "minLength".to_string(),
-            ::serde_json::Value::Number(::serde_json::Number::from(5i64)),
-        );
-        schema.insert(
-            "maxLength".to_string(),
-            ::serde_json::Value::Number(::serde_json::Number::from(17i64)),
-        );
-        schema.insert(
-            "pattern".to_string(),
-            ::serde_json::Value::String("^([0-9a-fA-F]{0,2}:){5}[0-9a-fA-F]{0,2}$".to_string()),
-        );
-        schema
+    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
+        let mut schema =
+            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
+        schema.string().min_length = ::std::option::Option::Some(5u32);
+        schema.string().max_length = ::std::option::Option::Some(17u32);
+        schema.string().pattern =
+            ::std::option::Option::Some("^([0-9a-fA-F]{0,2}:){5}[0-9a-fA-F]{0,2}$".to_string());
+        schema.into()
     }
 }
 
@@ -10519,22 +10479,17 @@ impl<'de> ::serde::Deserialize<'de> for Name {
 }
 
 impl ::schemars::JsonSchema for Name {
-    fn schema_name() -> ::std::borrow::Cow<'static, str> {
-        ::std::borrow::Cow::Borrowed("Name")
+    fn schema_name() -> ::std::string::String {
+        "Name".to_string()
     }
 
-    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
-        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
-        schema.insert(
-            "minLength".to_string(),
-            ::serde_json::Value::Number(::serde_json::Number::from(1i64)),
-        );
-        schema.insert(
-            "maxLength".to_string(),
-            ::serde_json::Value::Number(::serde_json::Number::from(63i64)),
-        );
-        schema . insert ("pattern" . to_string () , :: serde_json :: Value :: String ("^(?![0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$)^[a-z]([a-zA-Z0-9-]*[a-zA-Z0-9]+)?$" . to_string ())) ;
-        schema
+    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
+        let mut schema =
+            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
+        schema.string().min_length = ::std::option::Option::Some(1u32);
+        schema.string().max_length = ::std::option::Option::Some(63u32);
+        schema . string () . pattern = :: std :: option :: Option :: Some ("^(?![0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$)^[a-z]([a-zA-Z0-9-]*[a-zA-Z0-9]+)?$" . to_string ()) ;
+        schema.into()
     }
 }
 
@@ -11094,17 +11049,15 @@ impl<'de> ::serde::Deserialize<'de> for Password {
 }
 
 impl ::schemars::JsonSchema for Password {
-    fn schema_name() -> ::std::borrow::Cow<'static, str> {
-        ::std::borrow::Cow::Borrowed("Password")
+    fn schema_name() -> ::std::string::String {
+        "Password".to_string()
     }
 
-    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
-        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
-        schema.insert(
-            "maxLength".to_string(),
-            ::serde_json::Value::Number(::serde_json::Number::from(512i64)),
-        );
-        schema
+    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
+        let mut schema =
+            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
+        schema.string().max_length = ::std::option::Option::Some(512u32);
+        schema.into()
     }
 }
 
@@ -13836,22 +13789,20 @@ impl<'de> ::serde::Deserialize<'de> for SetTargetReleaseParamsSystemVersion {
 }
 
 impl ::schemars::JsonSchema for SetTargetReleaseParamsSystemVersion {
-    fn schema_name() -> ::std::borrow::Cow<'static, str> {
-        ::std::borrow::Cow::Borrowed("SetTargetReleaseParamsSystemVersion")
+    fn schema_name() -> ::std::string::String {
+        "SetTargetReleaseParamsSystemVersion".to_string()
     }
 
-    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
-        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
-        schema.insert(
-            "pattern".to_string(),
-            ::serde_json::Value::String(
-                "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*\
-                 [a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\\
-                 +([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
-                    .to_string(),
-            ),
+    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
+        let mut schema =
+            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
+        schema.string().pattern = ::std::option::Option::Some(
+            "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*\
+             [a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\\
+             +([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
+                .to_string(),
         );
-        schema
+        schema.into()
     }
 }
 
@@ -17498,22 +17449,20 @@ impl<'de> ::serde::Deserialize<'de> for SystemUpdateRepositoryViewSystemVersion 
 }
 
 impl ::schemars::JsonSchema for SystemUpdateRepositoryViewSystemVersion {
-    fn schema_name() -> ::std::borrow::Cow<'static, str> {
-        ::std::borrow::Cow::Borrowed("SystemUpdateRepositoryViewSystemVersion")
+    fn schema_name() -> ::std::string::String {
+        "SystemUpdateRepositoryViewSystemVersion".to_string()
     }
 
-    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
-        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
-        schema.insert(
-            "pattern".to_string(),
-            ::serde_json::Value::String(
-                "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*\
-                 [a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\\
-                 +([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
-                    .to_string(),
-            ),
+    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
+        let mut schema =
+            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
+        schema.string().pattern = ::std::option::Option::Some(
+            "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*\
+             [a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\\
+             +([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
+                .to_string(),
         );
-        schema
+        schema.into()
     }
 }
 
@@ -17632,22 +17581,20 @@ impl<'de> ::serde::Deserialize<'de> for SystemVersionApiVersion {
 }
 
 impl ::schemars::JsonSchema for SystemVersionApiVersion {
-    fn schema_name() -> ::std::borrow::Cow<'static, str> {
-        ::std::borrow::Cow::Borrowed("SystemVersionApiVersion")
+    fn schema_name() -> ::std::string::String {
+        "SystemVersionApiVersion".to_string()
     }
 
-    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
-        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
-        schema.insert(
-            "pattern".to_string(),
-            ::serde_json::Value::String(
-                "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*\
-                 [a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\\
-                 +([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
-                    .to_string(),
-            ),
+    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
+        let mut schema =
+            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
+        schema.string().pattern = ::std::option::Option::Some(
+            "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*\
+             [a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\\
+             +([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
+                .to_string(),
         );
-        schema
+        schema.into()
     }
 }
 
@@ -17754,22 +17701,20 @@ impl<'de> ::serde::Deserialize<'de> for TargetReleaseVersion {
 }
 
 impl ::schemars::JsonSchema for TargetReleaseVersion {
-    fn schema_name() -> ::std::borrow::Cow<'static, str> {
-        ::std::borrow::Cow::Borrowed("TargetReleaseVersion")
+    fn schema_name() -> ::std::string::String {
+        "TargetReleaseVersion".to_string()
     }
 
-    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
-        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
-        schema.insert(
-            "pattern".to_string(),
-            ::serde_json::Value::String(
-                "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*\
-                 [a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\\
-                 +([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
-                    .to_string(),
-            ),
+    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
+        let mut schema =
+            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
+        schema.string().pattern = ::std::option::Option::Some(
+            "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*\
+             [a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\\
+             +([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
+                .to_string(),
         );
-        schema
+        schema.into()
     }
 }
 
@@ -17950,20 +17895,17 @@ impl<'de> ::serde::Deserialize<'de> for TimeseriesName {
 }
 
 impl ::schemars::JsonSchema for TimeseriesName {
-    fn schema_name() -> ::std::borrow::Cow<'static, str> {
-        ::std::borrow::Cow::Borrowed("TimeseriesName")
+    fn schema_name() -> ::std::string::String {
+        "TimeseriesName".to_string()
     }
 
-    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
-        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
-        schema.insert(
-            "pattern".to_string(),
-            ::serde_json::Value::String(
-                "^(([a-z]+[a-z0-9]*)(_([a-z0-9]+))*):(([a-z]+[a-z0-9]*)(_([a-z0-9]+))*)$"
-                    .to_string(),
-            ),
+    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
+        let mut schema =
+            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
+        schema.string().pattern = ::std::option::Option::Some(
+            "^(([a-z]+[a-z0-9]*)(_([a-z0-9]+))*):(([a-z]+[a-z0-9]*)(_([a-z0-9]+))*)$".to_string(),
         );
-        schema
+        schema.into()
     }
 }
 
@@ -18164,25 +18106,17 @@ impl<'de> ::serde::Deserialize<'de> for TufRepoHash {
 }
 
 impl ::schemars::JsonSchema for TufRepoHash {
-    fn schema_name() -> ::std::borrow::Cow<'static, str> {
-        ::std::borrow::Cow::Borrowed("TufRepoHash")
+    fn schema_name() -> ::std::string::String {
+        "TufRepoHash".to_string()
     }
 
-    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
-        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
-        schema.insert(
-            "minLength".to_string(),
-            ::serde_json::Value::Number(::serde_json::Number::from(64i64)),
-        );
-        schema.insert(
-            "maxLength".to_string(),
-            ::serde_json::Value::Number(::serde_json::Number::from(64i64)),
-        );
-        schema.insert(
-            "pattern".to_string(),
-            ::serde_json::Value::String("^[0-9a-fA-F]{64}$".to_string()),
-        );
-        schema
+    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
+        let mut schema =
+            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
+        schema.string().min_length = ::std::option::Option::Some(64u32);
+        schema.string().max_length = ::std::option::Option::Some(64u32);
+        schema.string().pattern = ::std::option::Option::Some("^[0-9a-fA-F]{64}$".to_string());
+        schema.into()
     }
 }
 
@@ -18293,22 +18227,20 @@ impl<'de> ::serde::Deserialize<'de> for TufRepoSystemVersion {
 }
 
 impl ::schemars::JsonSchema for TufRepoSystemVersion {
-    fn schema_name() -> ::std::borrow::Cow<'static, str> {
-        ::std::borrow::Cow::Borrowed("TufRepoSystemVersion")
+    fn schema_name() -> ::std::string::String {
+        "TufRepoSystemVersion".to_string()
     }
 
-    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
-        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
-        schema.insert(
-            "pattern".to_string(),
-            ::serde_json::Value::String(
-                "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*\
-                 [a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\\
-                 +([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
-                    .to_string(),
-            ),
+    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
+        let mut schema =
+            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
+        schema.string().pattern = ::std::option::Option::Some(
+            "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*\
+             [a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\\
+             +([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
+                .to_string(),
         );
-        schema
+        schema.into()
     }
 }
 
@@ -19031,22 +18963,17 @@ impl<'de> ::serde::Deserialize<'de> for UserId {
 }
 
 impl ::schemars::JsonSchema for UserId {
-    fn schema_name() -> ::std::borrow::Cow<'static, str> {
-        ::std::borrow::Cow::Borrowed("UserId")
+    fn schema_name() -> ::std::string::String {
+        "UserId".to_string()
     }
 
-    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
-        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
-        schema.insert(
-            "minLength".to_string(),
-            ::serde_json::Value::Number(::serde_json::Number::from(1i64)),
-        );
-        schema.insert(
-            "maxLength".to_string(),
-            ::serde_json::Value::Number(::serde_json::Number::from(63i64)),
-        );
-        schema . insert ("pattern" . to_string () , :: serde_json :: Value :: String ("^(?![0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$)^[a-z]([a-zA-Z0-9-]*[a-zA-Z0-9]+)?$" . to_string ())) ;
-        schema
+    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
+        let mut schema =
+            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
+        schema.string().min_length = ::std::option::Option::Some(1u32);
+        schema.string().max_length = ::std::option::Option::Some(63u32);
+        schema . string () . pattern = :: std :: option :: Option :: Some ("^(?![0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$)^[a-z]([a-zA-Z0-9-]*[a-zA-Z0-9]+)?$" . to_string ()) ;
+        schema.into()
     }
 }
 

@@ -2073,6 +2073,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "json-serde"
+version = "1.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d2a197f774ab93d7059d54a020f441682e0ae7449301e970e841638f194c98a4"
+dependencies = [
+ "serde_core",
+]
+
+[[package]]
 name = "jsonschema"
 version = "0.64.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2706,6 +2715,7 @@ dependencies = [
  "dirs",
  "flume",
  "futures",
+ "json-serde",
  "progenitor-client",
  "rand 0.10.4",
  "regress",
