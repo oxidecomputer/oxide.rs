@@ -12,7 +12,7 @@ impl ::std::default::Default for Address {
         Self {
             address: Err("no value supplied for address".to_string()),
             address_lot: Err("no value supplied for address_lot".to_string()),
-            vlan_id: Ok(Default::default()),
+            vlan_id: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -399,7 +399,7 @@ impl ::std::default::Default for AddressLotBlockResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -611,7 +611,7 @@ impl ::std::default::Default for AddressLotResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -975,7 +975,7 @@ impl ::std::default::Default for AffinityGroupMemberResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -1040,7 +1040,7 @@ impl ::std::default::Default for AffinityGroupResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -1100,8 +1100,8 @@ pub struct AffinityGroupUpdate {
 impl ::std::default::Default for AffinityGroupUpdate {
     fn default() -> Self {
         Self {
-            description: Ok(Default::default()),
-            name: Ok(Default::default()),
+            description: Ok(::std::default::Default::default()),
+            name: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -1386,7 +1386,7 @@ impl ::std::default::Default for AlertClassResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -1643,7 +1643,7 @@ impl ::std::default::Default for AlertDeliveryResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -1703,7 +1703,7 @@ impl ::std::default::Default for AlertProbeResult {
     fn default() -> Self {
         Self {
             probe: Err("no value supplied for probe".to_string()),
-            resends_started: Ok(Default::default()),
+            resends_started: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -1902,7 +1902,7 @@ impl ::std::default::Default for AlertReceiverResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -1963,7 +1963,7 @@ impl ::std::default::Default for AlertResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -2479,7 +2479,7 @@ impl ::std::default::Default for AntiAffinityGroupMemberResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -2544,7 +2544,7 @@ impl ::std::default::Default for AntiAffinityGroupResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -2604,8 +2604,8 @@ pub struct AntiAffinityGroupUpdate {
 impl ::std::default::Default for AntiAffinityGroupUpdate {
     fn default() -> Self {
         Self {
-            description: Ok(Default::default()),
-            name: Ok(Default::default()),
+            description: Ok(::std::default::Default::default()),
+            name: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -2680,8 +2680,8 @@ impl ::std::default::Default for AuditLogEntry {
     fn default() -> Self {
         Self {
             actor: Err("no value supplied for actor".to_string()),
-            auth_method: Ok(Default::default()),
-            credential_id: Ok(Default::default()),
+            auth_method: Ok(::std::default::Default::default()),
+            credential_id: Ok(::std::default::Default::default()),
             id: Err("no value supplied for id".to_string()),
             operation_id: Err("no value supplied for operation_id".to_string()),
             request_id: Err("no value supplied for request_id".to_string()),
@@ -2690,7 +2690,7 @@ impl ::std::default::Default for AuditLogEntry {
             source_ip: Err("no value supplied for source_ip".to_string()),
             time_completed: Err("no value supplied for time_completed".to_string()),
             time_started: Err("no value supplied for time_started".to_string()),
-            user_agent: Ok(Default::default()),
+            user_agent: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -2881,7 +2881,7 @@ impl ::std::default::Default for AuditLogEntryResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -3136,7 +3136,7 @@ impl ::std::default::Default for BfdSessionEnable {
     fn default() -> Self {
         Self {
             detection_threshold: Err("no value supplied for detection_threshold".to_string()),
-            local: Ok(Default::default()),
+            local: Ok(::std::default::Default::default()),
             mode: Err("no value supplied for mode".to_string()),
             remote: Err("no value supplied for remote".to_string()),
             required_rx: Err("no value supplied for required_rx".to_string()),
@@ -3257,7 +3257,7 @@ impl ::std::default::Default for BfdStatus {
     fn default() -> Self {
         Self {
             detection_threshold: Err("no value supplied for detection_threshold".to_string()),
-            local: Ok(Default::default()),
+            local: Ok(::std::default::Default::default()),
             mode: Err("no value supplied for mode".to_string()),
             peer: Err("no value supplied for peer".to_string()),
             required_rx: Err("no value supplied for required_rx".to_string()),
@@ -3717,7 +3717,7 @@ impl ::std::default::Default for BgpConfig {
             name: Err("no value supplied for name".to_string()),
             time_created: Err("no value supplied for time_created".to_string()),
             time_modified: Err("no value supplied for time_modified".to_string()),
-            vrf: Ok(Default::default()),
+            vrf: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -3861,7 +3861,7 @@ impl ::std::default::Default for BgpConfigCreate {
             description: Err("no value supplied for description".to_string()),
             max_paths: Ok(super::defaults::bgp_config_create_max_paths()),
             name: Err("no value supplied for name".to_string()),
-            vrf: Ok(Default::default()),
+            vrf: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -3974,7 +3974,7 @@ impl ::std::default::Default for BgpConfigResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -4038,10 +4038,10 @@ pub struct BgpConfigUpdate {
 impl ::std::default::Default for BgpConfigUpdate {
     fn default() -> Self {
         Self {
-            bgp_announce_set_id: Ok(Default::default()),
-            description: Ok(Default::default()),
-            max_paths: Ok(Default::default()),
-            name: Ok(Default::default()),
+            bgp_announce_set_id: Ok(::std::default::Default::default()),
+            description: Ok(::std::default::Default::default()),
+            max_paths: Ok(::std::default::Default::default()),
+            name: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -4315,12 +4315,12 @@ impl ::std::default::Default for BgpPeer {
             hold_time: Err("no value supplied for hold_time".to_string()),
             idle_hold_time: Err("no value supplied for idle_hold_time".to_string()),
             keepalive: Err("no value supplied for keepalive".to_string()),
-            local_pref: Ok(Default::default()),
-            md5_auth_key: Ok(Default::default()),
-            min_ttl: Ok(Default::default()),
-            multi_exit_discriminator: Ok(Default::default()),
-            remote_asn: Ok(Default::default()),
-            vlan_id: Ok(Default::default()),
+            local_pref: Ok(::std::default::Default::default()),
+            md5_auth_key: Ok(::std::default::Default::default()),
+            min_ttl: Ok(::std::default::Default::default()),
+            multi_exit_discriminator: Ok(::std::default::Default::default()),
+            remote_asn: Ok(::std::default::Default::default()),
+            vlan_id: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -5589,7 +5589,7 @@ impl ::std::default::Default for CertificateResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -5727,7 +5727,7 @@ impl ::std::default::Default for ConsoleSessionResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -6292,7 +6292,7 @@ impl ::std::default::Default for DeviceAccessToken {
         Self {
             id: Err("no value supplied for id".to_string()),
             time_created: Err("no value supplied for time_created".to_string()),
-            time_expires: Ok(Default::default()),
+            time_expires: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -6443,7 +6443,7 @@ impl ::std::default::Default for DeviceAccessTokenResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -6504,7 +6504,7 @@ impl ::std::default::Default for DeviceAuthRequest {
     fn default() -> Self {
         Self {
             client_id: Err("no value supplied for client_id".to_string()),
-            ttl_seconds: Ok(Default::default()),
+            ttl_seconds: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -6627,12 +6627,12 @@ impl ::std::default::Default for Disk {
             device_path: Err("no value supplied for device_path".to_string()),
             disk_type: Err("no value supplied for disk_type".to_string()),
             id: Err("no value supplied for id".to_string()),
-            image_id: Ok(Default::default()),
+            image_id: Ok(::std::default::Default::default()),
             name: Err("no value supplied for name".to_string()),
             project_id: Err("no value supplied for project_id".to_string()),
             read_only: Err("no value supplied for read_only".to_string()),
             size: Err("no value supplied for size".to_string()),
-            snapshot_id: Ok(Default::default()),
+            snapshot_id: Ok(::std::default::Default::default()),
             state: Err("no value supplied for state".to_string()),
             time_created: Err("no value supplied for time_created".to_string()),
             time_modified: Err("no value supplied for time_modified".to_string()),
@@ -6979,7 +6979,7 @@ impl ::std::default::Default for DiskResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -7148,11 +7148,11 @@ impl ::std::default::Default for Distributiondouble {
         Self {
             bins: Err("no value supplied for bins".to_string()),
             counts: Err("no value supplied for counts".to_string()),
-            max: Ok(Default::default()),
-            min: Ok(Default::default()),
-            p50: Ok(Default::default()),
-            p90: Ok(Default::default()),
-            p99: Ok(Default::default()),
+            max: Ok(::std::default::Default::default()),
+            min: Ok(::std::default::Default::default()),
+            p50: Ok(::std::default::Default::default()),
+            p90: Ok(::std::default::Default::default()),
+            p99: Ok(::std::default::Default::default()),
             squared_mean: Err("no value supplied for squared_mean".to_string()),
             sum_of_samples: Err("no value supplied for sum_of_samples".to_string()),
         }
@@ -7313,11 +7313,11 @@ impl ::std::default::Default for Distributionint64 {
         Self {
             bins: Err("no value supplied for bins".to_string()),
             counts: Err("no value supplied for counts".to_string()),
-            max: Ok(Default::default()),
-            min: Ok(Default::default()),
-            p50: Ok(Default::default()),
-            p90: Ok(Default::default()),
-            p99: Ok(Default::default()),
+            max: Ok(::std::default::Default::default()),
+            min: Ok(::std::default::Default::default()),
+            p50: Ok(::std::default::Default::default()),
+            p90: Ok(::std::default::Default::default()),
+            p99: Ok(::std::default::Default::default()),
             squared_mean: Err("no value supplied for squared_mean".to_string()),
             sum_of_samples: Err("no value supplied for sum_of_samples".to_string()),
         }
@@ -7516,7 +7516,7 @@ pub struct Error {
 impl ::std::default::Default for Error {
     fn default() -> Self {
         Self {
-            error_code: Ok(Default::default()),
+            error_code: Ok(::std::default::Default::default()),
             message: Err("no value supplied for message".to_string()),
             request_id: Err("no value supplied for request_id".to_string()),
         }
@@ -7666,7 +7666,7 @@ impl ::std::default::Default for ExternalIpResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -7737,7 +7737,7 @@ impl ::std::default::Default for ExternalSubnet {
         Self {
             description: Err("no value supplied for description".to_string()),
             id: Err("no value supplied for id".to_string()),
-            instance_id: Ok(Default::default()),
+            instance_id: Ok(::std::default::Default::default()),
             name: Err("no value supplied for name".to_string()),
             project_id: Err("no value supplied for project_id".to_string()),
             subnet: Err("no value supplied for subnet".to_string()),
@@ -8029,7 +8029,7 @@ impl ::std::default::Default for ExternalSubnetResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -8089,8 +8089,8 @@ pub struct ExternalSubnetUpdate {
 impl ::std::default::Default for ExternalSubnetUpdate {
     fn default() -> Self {
         Self {
-            description: Ok(Default::default()),
-            name: Ok(Default::default()),
+            description: Ok(::std::default::Default::default()),
+            name: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -8236,7 +8236,7 @@ pub struct FinalizeDisk {
 impl ::std::default::Default for FinalizeDisk {
     fn default() -> Self {
         Self {
-            snapshot_name: Ok(Default::default()),
+            snapshot_name: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -8414,7 +8414,7 @@ impl ::std::default::Default for FloatingIp {
         Self {
             description: Err("no value supplied for description".to_string()),
             id: Err("no value supplied for id".to_string()),
-            instance_id: Ok(Default::default()),
+            instance_id: Ok(::std::default::Default::default()),
             ip: Err("no value supplied for ip".to_string()),
             ip_pool_id: Err("no value supplied for ip_pool_id".to_string()),
             name: Err("no value supplied for name".to_string()),
@@ -8705,7 +8705,7 @@ impl ::std::default::Default for FloatingIpResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -8765,8 +8765,8 @@ pub struct FloatingIpUpdate {
 impl ::std::default::Default for FloatingIpUpdate {
     fn default() -> Self {
         Self {
-            description: Ok(Default::default()),
-            name: Ok(Default::default()),
+            description: Ok(::std::default::Default::default()),
+            name: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -8932,7 +8932,7 @@ impl ::std::default::Default for GroupResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -10925,7 +10925,7 @@ impl ::std::default::Default for IdentityProviderResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -10997,11 +10997,11 @@ impl ::std::default::Default for Image {
         Self {
             block_size: Err("no value supplied for block_size".to_string()),
             description: Err("no value supplied for description".to_string()),
-            digest: Ok(Default::default()),
+            digest: Ok(::std::default::Default::default()),
             id: Err("no value supplied for id".to_string()),
             name: Err("no value supplied for name".to_string()),
             os: Err("no value supplied for os".to_string()),
-            project_id: Ok(Default::default()),
+            project_id: Ok(::std::default::Default::default()),
             size: Err("no value supplied for size".to_string()),
             time_created: Err("no value supplied for time_created".to_string()),
             time_modified: Err("no value supplied for time_modified".to_string()),
@@ -11284,7 +11284,7 @@ impl ::std::default::Default for ImageResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -11435,11 +11435,11 @@ pub struct Instance {
 impl ::std::default::Default for Instance {
     fn default() -> Self {
         Self {
-            auto_restart_cooldown_expiration: Ok(Default::default()),
+            auto_restart_cooldown_expiration: Ok(::std::default::Default::default()),
             auto_restart_enabled: Err("no value supplied for auto_restart_enabled".to_string()),
-            auto_restart_policy: Ok(Default::default()),
-            boot_disk_id: Ok(Default::default()),
-            cpu_platform: Ok(Default::default()),
+            auto_restart_policy: Ok(::std::default::Default::default()),
+            boot_disk_id: Ok(::std::default::Default::default()),
+            cpu_platform: Ok(::std::default::Default::default()),
             description: Err("no value supplied for description".to_string()),
             enable_jumbo_frames: Err("no value supplied for enable_jumbo_frames".to_string()),
             hostname: Err("no value supplied for hostname".to_string()),
@@ -11451,7 +11451,7 @@ impl ::std::default::Default for Instance {
             run_state: Err("no value supplied for run_state".to_string()),
             stop_timeout_seconds: Err("no value supplied for stop_timeout_seconds".to_string()),
             time_created: Err("no value supplied for time_created".to_string()),
-            time_last_auto_restarted: Ok(Default::default()),
+            time_last_auto_restarted: Ok(::std::default::Default::default()),
             time_modified: Err("no value supplied for time_modified".to_string()),
             time_run_state_updated: Err("no value supplied for time_run_state_updated".to_string()),
         }
@@ -11772,24 +11772,24 @@ pub struct InstanceCreate {
 impl ::std::default::Default for InstanceCreate {
     fn default() -> Self {
         Self {
-            anti_affinity_groups: Ok(Default::default()),
-            auto_restart_policy: Ok(Default::default()),
-            boot_disk: Ok(Default::default()),
-            cpu_platform: Ok(Default::default()),
+            anti_affinity_groups: Ok(::std::default::Default::default()),
+            auto_restart_policy: Ok(::std::default::Default::default()),
+            boot_disk: Ok(::std::default::Default::default()),
+            cpu_platform: Ok(::std::default::Default::default()),
             description: Err("no value supplied for description".to_string()),
-            disks: Ok(Default::default()),
-            enable_jumbo_frames: Ok(Default::default()),
-            external_ips: Ok(Default::default()),
+            disks: Ok(::std::default::Default::default()),
+            enable_jumbo_frames: Ok(::std::default::Default::default()),
+            external_ips: Ok(::std::default::Default::default()),
             hostname: Err("no value supplied for hostname".to_string()),
             memory: Err("no value supplied for memory".to_string()),
-            multicast_groups: Ok(Default::default()),
+            multicast_groups: Ok(::std::default::Default::default()),
             name: Err("no value supplied for name".to_string()),
             ncpus: Err("no value supplied for ncpus".to_string()),
             network_interfaces: Ok(super::defaults::instance_create_network_interfaces()),
-            ssh_public_keys: Ok(Default::default()),
+            ssh_public_keys: Ok(::std::default::Default::default()),
             start: Ok(super::defaults::default_bool::<true>()),
             stop_timeout_seconds: Ok(super::defaults::instance_create_stop_timeout_seconds()),
-            user_data: Ok(Default::default()),
+            user_data: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -12060,8 +12060,8 @@ pub struct InstanceMulticastGroupJoin {
 impl ::std::default::Default for InstanceMulticastGroupJoin {
     fn default() -> Self {
         Self {
-            ip_version: Ok(Default::default()),
-            source_ips: Ok(Default::default()),
+            ip_version: Ok(::std::default::Default::default()),
+            source_ips: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -12431,7 +12431,7 @@ impl ::std::default::Default for InstanceNetworkInterfaceResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -12497,10 +12497,10 @@ pub struct InstanceNetworkInterfaceUpdate {
 impl ::std::default::Default for InstanceNetworkInterfaceUpdate {
     fn default() -> Self {
         Self {
-            description: Ok(Default::default()),
-            name: Ok(Default::default()),
-            primary: Ok(Default::default()),
-            transit_ips: Ok(Default::default()),
+            description: Ok(::std::default::Default::default()),
+            name: Ok(::std::default::Default::default()),
+            primary: Ok(::std::default::Default::default()),
+            transit_ips: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -12591,7 +12591,7 @@ impl ::std::default::Default for InstanceResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -12730,7 +12730,7 @@ impl ::std::default::Default for InstanceUpdate {
             cpu_platform: Err("no value supplied for cpu_platform".to_string()),
             enable_jumbo_frames: Err("no value supplied for enable_jumbo_frames".to_string()),
             memory: Err("no value supplied for memory".to_string()),
-            multicast_groups: Ok(Default::default()),
+            multicast_groups: Ok(::std::default::Default::default()),
             ncpus: Err("no value supplied for ncpus".to_string()),
             stop_timeout_seconds: Err("no value supplied for stop_timeout_seconds".to_string()),
         }
@@ -13274,7 +13274,7 @@ impl ::std::default::Default for InternetGatewayIpAddressResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -13552,7 +13552,7 @@ impl ::std::default::Default for InternetGatewayIpPoolResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -13617,7 +13617,7 @@ impl ::std::default::Default for InternetGatewayResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -14125,7 +14125,7 @@ impl ::std::default::Default for IpPoolRangeResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -14186,7 +14186,7 @@ impl ::std::default::Default for IpPoolResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -14322,7 +14322,7 @@ impl ::std::default::Default for IpPoolSiloLinkResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -14427,8 +14427,8 @@ pub struct IpPoolUpdate {
 impl ::std::default::Default for IpPoolUpdate {
     fn default() -> Self {
         Self {
-            description: Ok(Default::default()),
-            name: Ok(Default::default()),
+            description: Ok(::std::default::Default::default()),
+            name: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -14667,12 +14667,12 @@ impl ::std::default::Default for LinkConfigCreate {
     fn default() -> Self {
         Self {
             autoneg: Err("no value supplied for autoneg".to_string()),
-            fec: Ok(Default::default()),
+            fec: Ok(::std::default::Default::default()),
             link_name: Err("no value supplied for link_name".to_string()),
             lldp: Err("no value supplied for lldp".to_string()),
             mtu: Err("no value supplied for mtu".to_string()),
             speed: Err("no value supplied for speed".to_string()),
-            tx_eq: Ok(Default::default()),
+            tx_eq: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -14808,14 +14808,14 @@ pub struct LldpLinkConfig {
 impl ::std::default::Default for LldpLinkConfig {
     fn default() -> Self {
         Self {
-            chassis_id: Ok(Default::default()),
+            chassis_id: Ok(::std::default::Default::default()),
             enabled: Err("no value supplied for enabled".to_string()),
             id: Err("no value supplied for id".to_string()),
-            link_description: Ok(Default::default()),
-            link_name: Ok(Default::default()),
-            management_ip: Ok(Default::default()),
-            system_description: Ok(Default::default()),
-            system_name: Ok(Default::default()),
+            link_description: Ok(::std::default::Default::default()),
+            link_name: Ok(::std::default::Default::default()),
+            management_ip: Ok(::std::default::Default::default()),
+            system_description: Ok(::std::default::Default::default()),
+            system_name: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -14963,13 +14963,13 @@ pub struct LldpLinkConfigCreate {
 impl ::std::default::Default for LldpLinkConfigCreate {
     fn default() -> Self {
         Self {
-            chassis_id: Ok(Default::default()),
+            chassis_id: Ok(::std::default::Default::default()),
             enabled: Err("no value supplied for enabled".to_string()),
-            link_description: Ok(Default::default()),
-            link_name: Ok(Default::default()),
-            management_ip: Ok(Default::default()),
-            system_description: Ok(Default::default()),
-            system_name: Ok(Default::default()),
+            link_description: Ok(::std::default::Default::default()),
+            link_name: Ok(::std::default::Default::default()),
+            management_ip: Ok(::std::default::Default::default()),
+            system_description: Ok(::std::default::Default::default()),
+            system_name: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -15109,12 +15109,12 @@ impl ::std::default::Default for LldpNeighbor {
             chassis_id: Err("no value supplied for chassis_id".to_string()),
             first_seen: Err("no value supplied for first_seen".to_string()),
             last_seen: Err("no value supplied for last_seen".to_string()),
-            link_description: Ok(Default::default()),
+            link_description: Ok(::std::default::Default::default()),
             link_name: Err("no value supplied for link_name".to_string()),
             local_port: Err("no value supplied for local_port".to_string()),
             management_ip: Err("no value supplied for management_ip".to_string()),
-            system_description: Ok(Default::default()),
-            system_name: Ok(Default::default()),
+            system_description: Ok(::std::default::Default::default()),
+            system_name: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -15264,7 +15264,7 @@ impl ::std::default::Default for LldpNeighborResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -15550,7 +15550,7 @@ impl ::std::default::Default for LoopbackAddressResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -15612,7 +15612,7 @@ impl ::std::default::Default for ManagementAddress {
         Self {
             addr: Err("no value supplied for addr".to_string()),
             interface_num: Err("no value supplied for interface_num".to_string()),
-            oid: Ok(Default::default()),
+            oid: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -15745,7 +15745,7 @@ impl ::std::default::Default for MeasurementResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -15808,7 +15808,7 @@ impl ::std::default::Default for MissingDatum {
     fn default() -> Self {
         Self {
             datum_type: Err("no value supplied for datum_type".to_string()),
-            start_time: Ok(Default::default()),
+            start_time: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -16055,8 +16055,8 @@ impl ::std::default::Default for MulticastGroupJoinSpec {
     fn default() -> Self {
         Self {
             group: Err("no value supplied for group".to_string()),
-            ip_version: Ok(Default::default()),
-            source_ips: Ok(Default::default()),
+            ip_version: Ok(::std::default::Default::default()),
+            source_ips: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -16313,7 +16313,7 @@ impl ::std::default::Default for MulticastGroupMemberResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -16378,7 +16378,7 @@ impl ::std::default::Default for MulticastGroupResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -16593,7 +16593,7 @@ impl ::std::default::Default for OperatorNotes {
         Self {
             status: Err("no value supplied for status".to_string()),
             status_summary: Err("no value supplied for status_summary".to_string()),
-            status_support_details: Ok(Default::default()),
+            status_support_details: Ok(::std::default::Default::default()),
             time_updated: Err("no value supplied for time_updated".to_string()),
         }
     }
@@ -16797,7 +16797,7 @@ impl ::std::default::Default for PhysicalDisk {
             model: Err("no value supplied for model".to_string()),
             policy: Err("no value supplied for policy".to_string()),
             serial: Err("no value supplied for serial".to_string()),
-            sled_id: Ok(Default::default()),
+            sled_id: Ok(::std::default::Default::default()),
             state: Err("no value supplied for state".to_string()),
             time_created: Err("no value supplied for time_created".to_string()),
             time_modified: Err("no value supplied for time_modified".to_string()),
@@ -17043,7 +17043,7 @@ impl ::std::default::Default for PhysicalDiskAdoptionRequestResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -17187,7 +17187,7 @@ impl ::std::default::Default for PhysicalDiskResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -17296,7 +17296,7 @@ pub struct Points {
 impl ::std::default::Default for Points {
     fn default() -> Self {
         Self {
-            start_times: Ok(Default::default()),
+            start_times: Ok(::std::default::Default::default()),
             timestamps: Err("no value supplied for timestamps".to_string()),
             values: Err("no value supplied for values".to_string()),
         }
@@ -17373,7 +17373,7 @@ impl ::std::default::Default for PrivateIpv4Config {
         Self {
             ip: Err("no value supplied for ip".to_string()),
             subnet: Err("no value supplied for subnet".to_string()),
-            transit_ips: Ok(Default::default()),
+            transit_ips: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -17506,7 +17506,7 @@ impl ::std::default::Default for PrivateIpv4StackCreate {
     fn default() -> Self {
         Self {
             ip: Err("no value supplied for ip".to_string()),
-            transit_ips: Ok(Default::default()),
+            transit_ips: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -17701,7 +17701,7 @@ impl ::std::default::Default for PrivateIpv6StackCreate {
     fn default() -> Self {
         Self {
             ip: Err("no value supplied for ip".to_string()),
-            transit_ips: Ok(Default::default()),
+            transit_ips: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -18164,7 +18164,7 @@ impl ::std::default::Default for ProbeInfoResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -18558,7 +18558,7 @@ impl ::std::default::Default for ProblemImpactResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -18619,7 +18619,7 @@ impl ::std::default::Default for ProblemResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -18787,7 +18787,7 @@ pub struct ProjectCreate {
 impl ::std::default::Default for ProjectCreate {
     fn default() -> Self {
         Self {
-            defaults: Ok(Default::default()),
+            defaults: Ok(::std::default::Default::default()),
             description: Err("no value supplied for description".to_string()),
             name: Err("no value supplied for name".to_string()),
         }
@@ -18863,7 +18863,7 @@ pub struct ProjectCreateDefaults {
 impl ::std::default::Default for ProjectCreateDefaults {
     fn default() -> Self {
         Self {
-            vpc: Ok(Default::default()),
+            vpc: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -18907,7 +18907,7 @@ impl ::std::default::Default for ProjectResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -19090,8 +19090,8 @@ pub struct ProjectUpdate {
 impl ::std::default::Default for ProjectUpdate {
     fn default() -> Self {
         Self {
-            description: Ok(Default::default()),
-            name: Ok(Default::default()),
+            description: Ok(::std::default::Default::default()),
+            name: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -19397,8 +19397,8 @@ impl ::std::default::Default for RackMembershipStatus {
             members: Err("no value supplied for members".to_string()),
             rack_id: Err("no value supplied for rack_id".to_string()),
             state: Err("no value supplied for state".to_string()),
-            time_aborted: Ok(Default::default()),
-            time_committed: Ok(Default::default()),
+            time_aborted: Ok(::std::default::Default::default()),
+            time_committed: Ok(::std::default::Default::default()),
             time_created: Err("no value supplied for time_created".to_string()),
             unacknowledged_members: Err("no value supplied for unacknowledged_members".to_string()),
             version: Err("no value supplied for version".to_string()),
@@ -19544,7 +19544,7 @@ impl ::std::default::Default for RackResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -19738,7 +19738,7 @@ impl ::std::default::Default for RelatedProblemResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -19801,8 +19801,8 @@ impl ::std::default::Default for Route {
         Self {
             dst: Err("no value supplied for dst".to_string()),
             gw: Err("no value supplied for gw".to_string()),
-            rib_priority: Ok(Default::default()),
-            vid: Ok(Default::default()),
+            rib_priority: Ok(::std::default::Default::default()),
+            vid: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -20200,7 +20200,7 @@ impl ::std::default::Default for RouterRouteResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -20262,9 +20262,9 @@ pub struct RouterRouteUpdate {
 impl ::std::default::Default for RouterRouteUpdate {
     fn default() -> Self {
         Self {
-            description: Ok(Default::default()),
+            description: Ok(::std::default::Default::default()),
             destination: Err("no value supplied for destination".to_string()),
-            name: Ok(Default::default()),
+            name: Ok(::std::default::Default::default()),
             target: Err("no value supplied for target".to_string()),
         }
     }
@@ -20366,11 +20366,11 @@ impl ::std::default::Default for SamlIdentityProvider {
         Self {
             acs_url: Err("no value supplied for acs_url".to_string()),
             description: Err("no value supplied for description".to_string()),
-            group_attribute_name: Ok(Default::default()),
+            group_attribute_name: Ok(::std::default::Default::default()),
             id: Err("no value supplied for id".to_string()),
             idp_entity_id: Err("no value supplied for idp_entity_id".to_string()),
             name: Err("no value supplied for name".to_string()),
-            public_cert: Ok(Default::default()),
+            public_cert: Ok(::std::default::Default::default()),
             slo_url: Err("no value supplied for slo_url".to_string()),
             sp_client_id: Err("no value supplied for sp_client_id".to_string()),
             technical_contact_email: Err(
@@ -20580,11 +20580,11 @@ impl ::std::default::Default for SamlIdentityProviderCreate {
         Self {
             acs_url: Err("no value supplied for acs_url".to_string()),
             description: Err("no value supplied for description".to_string()),
-            group_attribute_name: Ok(Default::default()),
+            group_attribute_name: Ok(::std::default::Default::default()),
             idp_entity_id: Err("no value supplied for idp_entity_id".to_string()),
             idp_metadata_source: Err("no value supplied for idp_metadata_source".to_string()),
             name: Err("no value supplied for name".to_string()),
-            signing_keypair: Ok(Default::default()),
+            signing_keypair: Ok(::std::default::Default::default()),
             slo_url: Err("no value supplied for slo_url".to_string()),
             sp_client_id: Err("no value supplied for sp_client_id".to_string()),
             technical_contact_email: Err(
@@ -20759,7 +20759,7 @@ impl ::std::default::Default for ScimClientBearerToken {
         Self {
             id: Err("no value supplied for id".to_string()),
             time_created: Err("no value supplied for time_created".to_string()),
-            time_expires: Ok(Default::default()),
+            time_expires: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -20842,7 +20842,7 @@ impl ::std::default::Default for ScimClientBearerTokenValue {
             bearer_token: Err("no value supplied for bearer_token".to_string()),
             id: Err("no value supplied for id".to_string()),
             time_created: Err("no value supplied for time_created".to_string()),
-            time_expires: Ok(Default::default()),
+            time_expires: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -21033,7 +21033,7 @@ pub struct Silo {
 impl ::std::default::Default for Silo {
     fn default() -> Self {
         Self {
-            admin_group_name: Ok(Default::default()),
+            admin_group_name: Ok(::std::default::Default::default()),
             description: Err("no value supplied for description".to_string()),
             discoverable: Err("no value supplied for discoverable".to_string()),
             id: Err("no value supplied for id".to_string()),
@@ -21194,8 +21194,8 @@ pub struct SiloAuthSettings {
 impl ::std::default::Default for SiloAuthSettings {
     fn default() -> Self {
         Self {
-            agreement_text: Ok(Default::default()),
-            device_token_max_ttl_seconds: Ok(Default::default()),
+            agreement_text: Ok(::std::default::Default::default()),
+            device_token_max_ttl_seconds: Ok(::std::default::Default::default()),
             silo_id: Err("no value supplied for silo_id".to_string()),
         }
     }
@@ -21342,10 +21342,10 @@ pub struct SiloCreate {
 impl ::std::default::Default for SiloCreate {
     fn default() -> Self {
         Self {
-            admin_group_name: Ok(Default::default()),
+            admin_group_name: Ok(::std::default::Default::default()),
             description: Err("no value supplied for description".to_string()),
             identity_mode: Err("no value supplied for identity_mode".to_string()),
-            mapped_fleet_roles: Ok(Default::default()),
+            mapped_fleet_roles: Ok(::std::default::Default::default()),
             name: Err("no value supplied for name".to_string()),
             quotas: Err("no value supplied for quotas".to_string()),
             tls_certificates: Err("no value supplied for tls_certificates".to_string()),
@@ -21624,7 +21624,7 @@ impl ::std::default::Default for SiloIpPoolResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -21683,7 +21683,7 @@ pub struct SiloLoginAgreement {
 impl ::std::default::Default for SiloLoginAgreement {
     fn default() -> Self {
         Self {
-            agreement_text: Ok(Default::default()),
+            agreement_text: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -21894,7 +21894,7 @@ impl ::std::default::Default for SiloQuotasResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -21954,9 +21954,9 @@ pub struct SiloQuotasUpdate {
 impl ::std::default::Default for SiloQuotasUpdate {
     fn default() -> Self {
         Self {
-            cpus: Ok(Default::default()),
-            memory: Ok(Default::default()),
-            storage: Ok(Default::default()),
+            cpus: Ok(::std::default::Default::default()),
+            memory: Ok(::std::default::Default::default()),
+            storage: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -22030,7 +22030,7 @@ impl ::std::default::Default for SiloResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -22351,7 +22351,7 @@ impl ::std::default::Default for SiloSubnetPoolResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -22502,7 +22502,7 @@ impl ::std::default::Default for SiloUtilizationResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -22575,7 +22575,7 @@ impl ::std::default::Default for Sled {
             id: Err("no value supplied for id".to_string()),
             policy: Err("no value supplied for policy".to_string()),
             rack_id: Err("no value supplied for rack_id".to_string()),
-            slot: Ok(Default::default()),
+            slot: Ok(::std::default::Default::default()),
             state: Err("no value supplied for state".to_string()),
             time_created: Err("no value supplied for time_created".to_string()),
             time_modified: Err("no value supplied for time_modified".to_string()),
@@ -22743,8 +22743,8 @@ pub struct SledAddPrecheckOverrides {
 impl ::std::default::Default for SledAddPrecheckOverrides {
     fn default() -> Self {
         Self {
-            allow_unverified_sled_software: Ok(Default::default()),
-            allow_without_settled_target_release: Ok(Default::default()),
+            allow_unverified_sled_software: Ok(::std::default::Default::default()),
+            allow_without_settled_target_release: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -23141,7 +23141,7 @@ impl ::std::default::Default for SledExpungeRequestResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -23276,7 +23276,7 @@ impl ::std::default::Default for SledInstance {
             active_sled_id: Err("no value supplied for active_sled_id".to_string()),
             id: Err("no value supplied for id".to_string()),
             memory: Err("no value supplied for memory".to_string()),
-            migration_id: Ok(Default::default()),
+            migration_id: Ok(::std::default::Default::default()),
             name: Err("no value supplied for name".to_string()),
             ncpus: Err("no value supplied for ncpus".to_string()),
             project_name: Err("no value supplied for project_name".to_string()),
@@ -23459,7 +23459,7 @@ impl ::std::default::Default for SledInstanceResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -23625,7 +23625,7 @@ impl ::std::default::Default for SledResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -23926,7 +23926,7 @@ impl ::std::default::Default for SnapshotResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -24195,7 +24195,7 @@ impl ::std::default::Default for SshKeyResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -24655,8 +24655,8 @@ pub struct SubnetPoolMemberAdd {
 impl ::std::default::Default for SubnetPoolMemberAdd {
     fn default() -> Self {
         Self {
-            max_prefix_length: Ok(Default::default()),
-            min_prefix_length: Ok(Default::default()),
+            max_prefix_length: Ok(::std::default::Default::default()),
+            min_prefix_length: Ok(::std::default::Default::default()),
             subnet: Err("no value supplied for subnet".to_string()),
         }
     }
@@ -24776,7 +24776,7 @@ impl ::std::default::Default for SubnetPoolMemberResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -24837,7 +24837,7 @@ impl ::std::default::Default for SubnetPoolResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -24973,7 +24973,7 @@ impl ::std::default::Default for SubnetPoolSiloLinkResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -25080,8 +25080,8 @@ pub struct SubnetPoolUpdate {
 impl ::std::default::Default for SubnetPoolUpdate {
     fn default() -> Self {
         Self {
-            description: Ok(Default::default()),
-            name: Ok(Default::default()),
+            description: Ok(::std::default::Default::default()),
+            name: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -25200,7 +25200,7 @@ pub struct SupportBundleCreate {
 impl ::std::default::Default for SupportBundleCreate {
     fn default() -> Self {
         Self {
-            user_comment: Ok(Default::default()),
+            user_comment: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -25255,10 +25255,10 @@ impl ::std::default::Default for SupportBundleInfo {
         Self {
             id: Err("no value supplied for id".to_string()),
             reason_for_creation: Err("no value supplied for reason_for_creation".to_string()),
-            reason_for_failure: Ok(Default::default()),
+            reason_for_failure: Ok(::std::default::Default::default()),
             state: Err("no value supplied for state".to_string()),
             time_created: Err("no value supplied for time_created".to_string()),
-            user_comment: Ok(Default::default()),
+            user_comment: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -25371,7 +25371,7 @@ impl ::std::default::Default for SupportBundleInfoResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -25430,7 +25430,7 @@ pub struct SupportBundleUpdate {
 impl ::std::default::Default for SupportBundleUpdate {
     fn default() -> Self {
         Self {
-            user_comment: Ok(Default::default()),
+            user_comment: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -25832,7 +25832,7 @@ impl ::std::default::Default for SwitchPort {
         Self {
             id: Err("no value supplied for id".to_string()),
             port_name: Err("no value supplied for port_name".to_string()),
-            port_settings_id: Ok(Default::default()),
+            port_settings_id: Ok(::std::default::Default::default()),
             rack_id: Err("no value supplied for rack_id".to_string()),
             switch_slot: Err("no value supplied for switch_slot".to_string()),
         }
@@ -25941,7 +25941,7 @@ impl ::std::default::Default for SwitchPortAddressView {
             address_lot_name: Err("no value supplied for address_lot_name".to_string()),
             interface_name: Err("no value supplied for interface_name".to_string()),
             port_settings_id: Err("no value supplied for port_settings_id".to_string()),
-            vlan_id: Ok(Default::default()),
+            vlan_id: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -26224,13 +26224,13 @@ impl ::std::default::Default for SwitchPortLinkConfig {
     fn default() -> Self {
         Self {
             autoneg: Err("no value supplied for autoneg".to_string()),
-            fec: Ok(Default::default()),
+            fec: Ok(::std::default::Default::default()),
             link_name: Err("no value supplied for link_name".to_string()),
-            lldp_link_config: Ok(Default::default()),
+            lldp_link_config: Ok(::std::default::Default::default()),
             mtu: Err("no value supplied for mtu".to_string()),
             port_settings_id: Err("no value supplied for port_settings_id".to_string()),
             speed: Err("no value supplied for speed".to_string()),
-            tx_eq_config: Ok(Default::default()),
+            tx_eq_config: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -26369,7 +26369,7 @@ impl ::std::default::Default for SwitchPortResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -26436,8 +26436,8 @@ impl ::std::default::Default for SwitchPortRouteConfig {
             gw: Err("no value supplied for gw".to_string()),
             interface_name: Err("no value supplied for interface_name".to_string()),
             port_settings_id: Err("no value supplied for port_settings_id".to_string()),
-            rib_priority: Ok(Default::default()),
-            vlan_id: Ok(Default::default()),
+            rib_priority: Ok(::std::default::Default::default()),
+            vlan_id: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -26778,14 +26778,14 @@ impl ::std::default::Default for SwitchPortSettingsCreate {
     fn default() -> Self {
         Self {
             addresses: Err("no value supplied for addresses".to_string()),
-            bgp_peers: Ok(Default::default()),
+            bgp_peers: Ok(::std::default::Default::default()),
             description: Err("no value supplied for description".to_string()),
-            groups: Ok(Default::default()),
-            interfaces: Ok(Default::default()),
+            groups: Ok(::std::default::Default::default()),
+            interfaces: Ok(::std::default::Default::default()),
             links: Err("no value supplied for links".to_string()),
             name: Err("no value supplied for name".to_string()),
             port_config: Err("no value supplied for port_config".to_string()),
-            routes: Ok(Default::default()),
+            routes: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -27107,7 +27107,7 @@ impl ::std::default::Default for SwitchPortSettingsIdentityResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -27172,7 +27172,7 @@ impl ::std::default::Default for SwitchResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -27277,7 +27277,7 @@ pub struct SystemNetworkingSettingsUpdate {
 impl ::std::default::Default for SystemNetworkingSettingsUpdate {
     fn default() -> Self {
         Self {
-            external_jumbo_frames_opt_in_enabled: Ok(Default::default()),
+            external_jumbo_frames_opt_in_enabled: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -27769,7 +27769,7 @@ impl ::std::default::Default for TimeseriesSchemaResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -27919,7 +27919,7 @@ impl ::std::default::Default for TufRepoResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -28041,11 +28041,11 @@ pub struct TxEqConfig {
 impl ::std::default::Default for TxEqConfig {
     fn default() -> Self {
         Self {
-            main: Ok(Default::default()),
-            post1: Ok(Default::default()),
-            post2: Ok(Default::default()),
-            pre1: Ok(Default::default()),
-            pre2: Ok(Default::default()),
+            main: Ok(::std::default::Default::default()),
+            post1: Ok(::std::default::Default::default()),
+            post2: Ok(::std::default::Default::default()),
+            pre1: Ok(::std::default::Default::default()),
+            pre2: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -28234,7 +28234,7 @@ impl ::std::default::Default for UnadoptedPhysicalDiskResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -28375,7 +28375,7 @@ impl ::std::default::Default for UnadoptedRackResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -28438,7 +28438,7 @@ impl ::std::default::Default for UnadoptedSled {
     fn default() -> Self {
         Self {
             baseboard_id: Err("no value supplied for baseboard_id".to_string()),
-            last_start_err: Ok(Default::default()),
+            last_start_err: Ok(::std::default::Default::default()),
             sled_agent_started: Err("no value supplied for sled_agent_started".to_string()),
             sled_id: Err("no value supplied for sled_id".to_string()),
         }
@@ -28602,7 +28602,7 @@ impl ::std::default::Default for UninitializedSledResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -28676,7 +28676,7 @@ impl ::std::default::Default for UpdateStatus {
             contact_support: Err("no value supplied for contact_support".to_string()),
             notes: Err("no value supplied for notes".to_string()),
             suspended: Err("no value supplied for suspended".to_string()),
-            target_release: Ok(Default::default()),
+            target_release: Ok(::std::default::Default::default()),
             time_last_step_planned: Err("no value supplied for time_last_step_planned".to_string()),
         }
     }
@@ -28864,7 +28864,7 @@ impl ::std::default::Default for UpdatesTrustRootResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -29135,7 +29135,7 @@ impl ::std::default::Default for UserBuiltinResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -29254,7 +29254,7 @@ impl ::std::default::Default for UserResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -29736,10 +29736,10 @@ pub struct VpcCreate {
 impl ::std::default::Default for VpcCreate {
     fn default() -> Self {
         Self {
-            defaults: Ok(Default::default()),
+            defaults: Ok(::std::default::Default::default()),
             description: Err("no value supplied for description".to_string()),
             dns_name: Err("no value supplied for dns_name".to_string()),
-            ipv6_prefix: Ok(Default::default()),
+            ipv6_prefix: Ok(::std::default::Default::default()),
             name: Err("no value supplied for name".to_string()),
         }
     }
@@ -29838,7 +29838,7 @@ pub struct VpcCreateDefaults {
 impl ::std::default::Default for VpcCreateDefaults {
     fn default() -> Self {
         Self {
-            subnet: Ok(Default::default()),
+            subnet: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -29885,7 +29885,7 @@ pub struct VpcFirewallIcmpFilter {
 impl ::std::default::Default for VpcFirewallIcmpFilter {
     fn default() -> Self {
         Self {
-            code: Ok(Default::default()),
+            code: Ok(::std::default::Default::default()),
             icmp_type: Err("no value supplied for icmp_type".to_string()),
         }
     }
@@ -30168,9 +30168,9 @@ pub struct VpcFirewallRuleFilter {
 impl ::std::default::Default for VpcFirewallRuleFilter {
     fn default() -> Self {
         Self {
-            hosts: Ok(Default::default()),
-            ports: Ok(Default::default()),
-            protocols: Ok(Default::default()),
+            hosts: Ok(::std::default::Default::default()),
+            ports: Ok(::std::default::Default::default()),
+            protocols: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -30397,7 +30397,7 @@ pub struct VpcFirewallRuleUpdateParams {
 impl ::std::default::Default for VpcFirewallRuleUpdateParams {
     fn default() -> Self {
         Self {
-            rules: Ok(Default::default()),
+            rules: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -30490,7 +30490,7 @@ impl ::std::default::Default for VpcResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -30746,7 +30746,7 @@ impl ::std::default::Default for VpcRouterResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -30806,8 +30806,8 @@ pub struct VpcRouterUpdate {
 impl ::std::default::Default for VpcRouterUpdate {
     fn default() -> Self {
         Self {
-            description: Ok(Default::default()),
-            name: Ok(Default::default()),
+            description: Ok(::std::default::Default::default()),
+            name: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -30876,7 +30876,7 @@ pub struct VpcSubnet {
 impl ::std::default::Default for VpcSubnet {
     fn default() -> Self {
         Self {
-            custom_router_id: Ok(Default::default()),
+            custom_router_id: Ok(::std::default::Default::default()),
             description: Err("no value supplied for description".to_string()),
             id: Err("no value supplied for id".to_string()),
             ipv4_block: Err("no value supplied for ipv4_block".to_string()),
@@ -31036,10 +31036,10 @@ pub struct VpcSubnetCreate {
 impl ::std::default::Default for VpcSubnetCreate {
     fn default() -> Self {
         Self {
-            custom_router: Ok(Default::default()),
+            custom_router: Ok(::std::default::Default::default()),
             description: Err("no value supplied for description".to_string()),
             ipv4_block: Err("no value supplied for ipv4_block".to_string()),
-            ipv6_block: Ok(Default::default()),
+            ipv6_block: Ok(::std::default::Default::default()),
             name: Err("no value supplied for name".to_string()),
         }
     }
@@ -31140,7 +31140,7 @@ impl ::std::default::Default for VpcSubnetResultsPage {
     fn default() -> Self {
         Self {
             items: Err("no value supplied for items".to_string()),
-            next_page: Ok(Default::default()),
+            next_page: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -31202,9 +31202,9 @@ pub struct VpcSubnetUpdate {
 impl ::std::default::Default for VpcSubnetUpdate {
     fn default() -> Self {
         Self {
-            custom_router: Ok(Default::default()),
-            description: Ok(Default::default()),
-            name: Ok(Default::default()),
+            custom_router: Ok(::std::default::Default::default()),
+            description: Ok(::std::default::Default::default()),
+            name: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -31278,9 +31278,9 @@ pub struct VpcUpdate {
 impl ::std::default::Default for VpcUpdate {
     fn default() -> Self {
         Self {
-            description: Ok(Default::default()),
-            dns_name: Ok(Default::default()),
-            name: Ok(Default::default()),
+            description: Ok(::std::default::Default::default()),
+            dns_name: Ok(::std::default::Default::default()),
+            name: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -31358,7 +31358,7 @@ impl ::std::default::Default for WebhookCreate {
             endpoint: Err("no value supplied for endpoint".to_string()),
             name: Err("no value supplied for name".to_string()),
             secrets: Err("no value supplied for secrets".to_string()),
-            subscriptions: Ok(Default::default()),
+            subscriptions: Ok(::std::default::Default::default()),
         }
     }
 }
@@ -31463,7 +31463,7 @@ impl ::std::default::Default for WebhookDeliveryAttempt {
     fn default() -> Self {
         Self {
             attempt: Err("no value supplied for attempt".to_string()),
-            response: Ok(Default::default()),
+            response: Ok(::std::default::Default::default()),
             result: Err("no value supplied for result".to_string()),
             time_sent: Err("no value supplied for time_sent".to_string()),
         }
@@ -31766,9 +31766,9 @@ pub struct WebhookReceiverUpdate {
 impl ::std::default::Default for WebhookReceiverUpdate {
     fn default() -> Self {
         Self {
-            description: Ok(Default::default()),
-            endpoint: Ok(Default::default()),
-            name: Ok(Default::default()),
+            description: Ok(::std::default::Default::default()),
+            endpoint: Ok(::std::default::Default::default()),
+            name: Ok(::std::default::Default::default()),
         }
     }
 }

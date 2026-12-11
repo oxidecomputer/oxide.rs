@@ -7,7 +7,18 @@ pub mod defaults;
 /// Error types.
 pub mod error;
 /// An address tied to an address lot.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Address {
     /// The address and prefix length of this address.
     pub address: IpNet,
@@ -20,12 +31,23 @@ pub struct Address {
 
 impl Address {
     pub fn builder() -> builder::Address {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Specify how to allocate a floating IP address.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type")]
 pub enum AddressAllocator {
     /// Reserve a specific IP address. The pool is inferred from the address
@@ -49,7 +71,18 @@ pub enum AddressAllocator {
 }
 
 /// A set of addresses associated with a port configuration.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AddressConfig {
     /// The set of addresses assigned to the port configuration.
     pub addresses: ::std::vec::Vec<Address>,
@@ -61,13 +94,24 @@ pub struct AddressConfig {
 
 impl AddressConfig {
     pub fn builder() -> builder::AddressConfig {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Represents an address lot object, containing the id of the lot that can be
 /// used in other API calls.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AddressLot {
     /// Human-readable free-form text about a resource
     pub description: ::std::string::String,
@@ -85,13 +129,24 @@ pub struct AddressLot {
 
 impl AddressLot {
     pub fn builder() -> builder::AddressLot {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// An address lot block is a part of an address lot and contains a range of
 /// addresses. The range is inclusive.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AddressLotBlock {
     /// The first address of the block (inclusive).
     pub first_address: ::std::net::IpAddr,
@@ -103,13 +158,24 @@ pub struct AddressLotBlock {
 
 impl AddressLotBlock {
     pub fn builder() -> builder::AddressLotBlock {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Parameters for creating an address lot block. First and last addresses are
 /// inclusive.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AddressLotBlockCreate {
     /// The first address in the lot (inclusive).
     pub first_address: ::std::net::IpAddr,
@@ -119,12 +185,23 @@ pub struct AddressLotBlockCreate {
 
 impl AddressLotBlockCreate {
     pub fn builder() -> builder::AddressLotBlockCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AddressLotBlockResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<AddressLotBlock>,
@@ -135,12 +212,23 @@ pub struct AddressLotBlockResultsPage {
 
 impl AddressLotBlockResultsPage {
     pub fn builder() -> builder::AddressLotBlockResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Parameters for creating an address lot.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AddressLotCreate {
     /// The blocks to add along with the new address lot.
     pub blocks: ::std::vec::Vec<AddressLotBlockCreate>,
@@ -152,12 +240,23 @@ pub struct AddressLotCreate {
 
 impl AddressLotCreate {
     pub fn builder() -> builder::AddressLotCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// An address lot and associated blocks resulting from creating an address lot.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AddressLotCreateResponse {
     /// The address lot blocks that were created.
     pub blocks: ::std::vec::Vec<AddressLotBlock>,
@@ -167,7 +266,7 @@ pub struct AddressLotCreateResponse {
 
 impl AddressLotCreateResponse {
     pub fn builder() -> builder::AddressLotCreateResponse {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -195,6 +294,22 @@ pub enum AddressLotKind {
     Pool,
 }
 
+impl ::std::convert::TryFrom<&str> for AddressLotKind {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for AddressLotKind {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for AddressLotKind {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -215,24 +330,19 @@ impl ::std::str::FromStr for AddressLotKind {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for AddressLotKind {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for AddressLotKind {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AddressLotResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<AddressLot>,
@@ -243,12 +353,23 @@ pub struct AddressLotResultsPage {
 
 impl AddressLotResultsPage {
     pub fn builder() -> builder::AddressLotResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// An address lot and associated blocks resulting from viewing an address lot.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AddressLotViewResponse {
     /// The address lot blocks.
     pub blocks: ::std::vec::Vec<AddressLotBlock>,
@@ -258,12 +379,23 @@ pub struct AddressLotViewResponse {
 
 impl AddressLotViewResponse {
     pub fn builder() -> builder::AddressLotViewResponse {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// View of an Affinity Group
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AffinityGroup {
     /// Human-readable free-form text about a resource
     pub description: ::std::string::String,
@@ -282,12 +414,23 @@ pub struct AffinityGroup {
 
 impl AffinityGroup {
     pub fn builder() -> builder::AffinityGroup {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Create-time parameters for an `AffinityGroup`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AffinityGroupCreate {
     pub description: ::std::string::String,
     pub failure_domain: FailureDomain,
@@ -297,7 +440,7 @@ pub struct AffinityGroupCreate {
 
 impl AffinityGroupCreate {
     pub fn builder() -> builder::AffinityGroupCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -307,7 +450,18 @@ impl AffinityGroupCreate {
 /// affinity / anti-affinity groups.
 ///
 /// Affinity Groups can contain up to 32 members.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type", content = "value")]
 pub enum AffinityGroupMember {
     /// An instance belonging to this group
@@ -322,7 +476,18 @@ pub enum AffinityGroupMember {
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AffinityGroupMemberResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<AffinityGroupMember>,
@@ -333,12 +498,23 @@ pub struct AffinityGroupMemberResultsPage {
 
 impl AffinityGroupMemberResultsPage {
     pub fn builder() -> builder::AffinityGroupMemberResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AffinityGroupResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<AffinityGroup>,
@@ -349,13 +525,23 @@ pub struct AffinityGroupResultsPage {
 
 impl AffinityGroupResultsPage {
     pub fn builder() -> builder::AffinityGroupResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Updateable properties of an `AffinityGroup`
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 pub struct AffinityGroupUpdate {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -366,7 +552,7 @@ pub struct AffinityGroupUpdate {
 
 impl AffinityGroupUpdate {
     pub fn builder() -> builder::AffinityGroupUpdate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -400,6 +586,22 @@ pub enum AffinityPolicy {
     Fail,
 }
 
+impl ::std::convert::TryFrom<&str> for AffinityPolicy {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for AffinityPolicy {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for AffinityPolicy {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -420,24 +622,16 @@ impl ::std::str::FromStr for AffinityPolicy {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for AffinityPolicy {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for AffinityPolicy {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// BGP message history for rack switches.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    PartialEq,
+    schemars :: JsonSchema,
+)]
 pub struct AggregateBgpMessageHistory {
     /// BGP history organized by switch.
     pub switch_histories: ::std::vec::Vec<SwitchBgpHistory>,
@@ -445,7 +639,7 @@ pub struct AggregateBgpMessageHistory {
 
 impl AggregateBgpMessageHistory {
     pub fn builder() -> builder::AggregateBgpMessageHistory {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -453,7 +647,16 @@ impl AggregateBgpMessageHistory {
 ///
 /// Alerts provide notifications about events that occurred in the system at a
 /// point in time. See the guide-level documentation on alerts for details.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    PartialEq,
+    schemars :: JsonSchema,
+)]
 pub struct Alert {
     /// The alert's class.
     ///
@@ -483,12 +686,23 @@ pub struct Alert {
 
 impl Alert {
     pub fn builder() -> builder::Alert {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// An alert class.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AlertClass {
     /// A description of what this alert class represents.
     pub description: ::std::string::String,
@@ -498,12 +712,23 @@ pub struct AlertClass {
 
 impl AlertClass {
     pub fn builder() -> builder::AlertClass {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AlertClassResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<AlertClass>,
@@ -514,12 +739,23 @@ pub struct AlertClassResultsPage {
 
 impl AlertClassResultsPage {
     pub fn builder() -> builder::AlertClassResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A delivery of a webhook event.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AlertDelivery {
     /// The event class.
     pub alert_class: ::std::string::String,
@@ -542,7 +778,7 @@ pub struct AlertDelivery {
 
 impl AlertDelivery {
     pub fn builder() -> builder::AlertDelivery {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -552,7 +788,18 @@ impl AlertDelivery {
 /// may contain information specific to that delivery mechanism. For example,
 /// webhook delivery attempts contain the HTTP status code of the webhook
 /// request.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub enum AlertDeliveryAttempts {
     /// A list of attempts to deliver an alert to a webhook receiver.
     #[serde(rename = "webhook")]
@@ -566,19 +813,41 @@ impl ::std::convert::From<::std::vec::Vec<WebhookDeliveryAttempt>> for AlertDeli
 }
 
 /// `AlertDeliveryId`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AlertDeliveryId {
     pub delivery_id: ::uuid::Uuid,
 }
 
 impl AlertDeliveryId {
     pub fn builder() -> builder::AlertDeliveryId {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AlertDeliveryResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<AlertDelivery>,
@@ -589,7 +858,7 @@ pub struct AlertDeliveryResultsPage {
 
 impl AlertDeliveryResultsPage {
     pub fn builder() -> builder::AlertDeliveryResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -623,6 +892,22 @@ pub enum AlertDeliveryState {
     Failed,
 }
 
+impl ::std::convert::TryFrom<&str> for AlertDeliveryState {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for AlertDeliveryState {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for AlertDeliveryState {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -642,22 +927,6 @@ impl ::std::str::FromStr for AlertDeliveryState {
             "failed" => Ok(Self::Failed),
             _ => Err("invalid value".into()),
         }
-    }
-}
-
-impl ::std::convert::TryFrom<&str> for AlertDeliveryState {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for AlertDeliveryState {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
     }
 }
 
@@ -687,6 +956,22 @@ pub enum AlertDeliveryTrigger {
     Probe,
 }
 
+impl ::std::convert::TryFrom<&str> for AlertDeliveryTrigger {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for AlertDeliveryTrigger {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for AlertDeliveryTrigger {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -709,24 +994,19 @@ impl ::std::str::FromStr for AlertDeliveryTrigger {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for AlertDeliveryTrigger {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for AlertDeliveryTrigger {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// Data describing the result of an alert receiver liveness probe attempt.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AlertProbeResult {
     /// The outcome of the probe delivery.
     pub probe: AlertDelivery,
@@ -743,12 +1023,23 @@ pub struct AlertProbeResult {
 
 impl AlertProbeResult {
     pub fn builder() -> builder::AlertProbeResult {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// The configuration for an alert receiver.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AlertReceiver {
     /// Human-readable free-form text about a resource
     pub description: ::std::string::String,
@@ -768,12 +1059,23 @@ pub struct AlertReceiver {
 
 impl AlertReceiver {
     pub fn builder() -> builder::AlertReceiver {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// The possible alert delivery mechanisms for an alert receiver.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "kind")]
 pub enum AlertReceiverKind {
     /// Webhook-specific alert receiver configuration.
@@ -788,7 +1090,18 @@ pub enum AlertReceiverKind {
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AlertReceiverResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<AlertReceiver>,
@@ -799,12 +1112,21 @@ pub struct AlertReceiverResultsPage {
 
 impl AlertReceiverResultsPage {
     pub fn builder() -> builder::AlertReceiverResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    PartialEq,
+    schemars :: JsonSchema,
+)]
 pub struct AlertResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<Alert>,
@@ -815,7 +1137,7 @@ pub struct AlertResultsPage {
 
 impl AlertResultsPage {
     pub fn builder() -> builder::AlertResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -827,7 +1149,7 @@ impl AlertResultsPage {
 pub struct AlertSubscription(::std::string::String);
 impl ::std::ops::Deref for AlertSubscription {
     type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -835,13 +1157,6 @@ impl ::std::ops::Deref for AlertSubscription {
 impl ::std::convert::From<AlertSubscription> for ::std::string::String {
     fn from(value: AlertSubscription) -> Self {
         value.0
-    }
-}
-
-impl ::std::str::FromStr for AlertSubscription {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        ::std::convert::TryFrom::try_from(value)
     }
 }
 
@@ -875,6 +1190,19 @@ impl ::std::convert::TryFrom<::std::string::String> for AlertSubscription {
     }
 }
 
+impl ::std::fmt::Display for AlertSubscription {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
+impl ::std::str::FromStr for AlertSubscription {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        ::std::convert::TryFrom::try_from(value)
+    }
+}
+
 impl<'de> ::serde::Deserialize<'de> for AlertSubscription {
     fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
     where
@@ -888,22 +1216,35 @@ impl<'de> ::serde::Deserialize<'de> for AlertSubscription {
 }
 
 impl ::schemars::JsonSchema for AlertSubscription {
-    fn schema_name() -> ::std::string::String {
-        "AlertSubscription".to_string()
+    fn schema_name() -> ::std::borrow::Cow<'static, str> {
+        ::std::borrow::Cow::Borrowed("AlertSubscription")
     }
 
-    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
-        let mut schema =
-            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
-        schema.string().pattern = ::std::option::Option::Some(
-            "^([a-zA-Z0-9_]+|\\*|\\*\\*)(\\.([a-zA-Z0-9_]+|\\*|\\*\\*))*$".to_string(),
+    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
+        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
+        schema.insert(
+            "pattern".to_string(),
+            ::serde_json::Value::String(
+                "^([a-zA-Z0-9_]+|\\*|\\*\\*)(\\.([a-zA-Z0-9_]+|\\*|\\*\\*))*$".to_string(),
+            ),
         );
-        schema.into()
+        schema
     }
 }
 
 /// `AlertSubscriptionCreate`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AlertSubscriptionCreate {
     /// The event class pattern to subscribe to.
     pub subscription: AlertSubscription,
@@ -911,12 +1252,23 @@ pub struct AlertSubscriptionCreate {
 
 impl AlertSubscriptionCreate {
     pub fn builder() -> builder::AlertSubscriptionCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// `AlertSubscriptionCreated`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AlertSubscriptionCreated {
     /// The new subscription added to the receiver.
     pub subscription: AlertSubscription,
@@ -924,12 +1276,23 @@ pub struct AlertSubscriptionCreated {
 
 impl AlertSubscriptionCreated {
     pub fn builder() -> builder::AlertSubscriptionCreated {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Allowlist of IPs or subnets that can make requests to user-facing services.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AllowList {
     /// The allowlist of IPs or subnets.
     pub allowed_ips: AllowedSourceIps,
@@ -941,12 +1304,23 @@ pub struct AllowList {
 
 impl AllowList {
     pub fn builder() -> builder::AllowList {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Parameters for updating allowed source IPs
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AllowListUpdate {
     /// The new list of allowed source IPs.
     pub allowed_ips: AllowedSourceIps,
@@ -954,12 +1328,23 @@ pub struct AllowListUpdate {
 
 impl AllowListUpdate {
     pub fn builder() -> builder::AllowListUpdate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Description of source IPs allowed to reach rack services.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "allow", content = "ips")]
 pub enum AllowedSourceIps {
     /// Allow traffic from any external IP address.
@@ -979,7 +1364,18 @@ impl ::std::convert::From<::std::vec::Vec<IpNet>> for AllowedSourceIps {
 }
 
 /// View of an Anti-Affinity Group
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AntiAffinityGroup {
     /// Human-readable free-form text about a resource
     pub description: ::std::string::String,
@@ -998,12 +1394,23 @@ pub struct AntiAffinityGroup {
 
 impl AntiAffinityGroup {
     pub fn builder() -> builder::AntiAffinityGroup {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Create-time parameters for an `AntiAffinityGroup`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AntiAffinityGroupCreate {
     pub description: ::std::string::String,
     pub failure_domain: FailureDomain,
@@ -1013,7 +1420,7 @@ pub struct AntiAffinityGroupCreate {
 
 impl AntiAffinityGroupCreate {
     pub fn builder() -> builder::AntiAffinityGroupCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -1023,7 +1430,18 @@ impl AntiAffinityGroupCreate {
 /// affinity / anti-affinity groups.
 ///
 /// Anti-Affinity Groups can contain up to 32 members.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type", content = "value")]
 pub enum AntiAffinityGroupMember {
     /// An instance belonging to this group
@@ -1038,7 +1456,18 @@ pub enum AntiAffinityGroupMember {
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AntiAffinityGroupMemberResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<AntiAffinityGroupMember>,
@@ -1049,12 +1478,23 @@ pub struct AntiAffinityGroupMemberResultsPage {
 
 impl AntiAffinityGroupMemberResultsPage {
     pub fn builder() -> builder::AntiAffinityGroupMemberResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AntiAffinityGroupResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<AntiAffinityGroup>,
@@ -1065,13 +1505,23 @@ pub struct AntiAffinityGroupResultsPage {
 
 impl AntiAffinityGroupResultsPage {
     pub fn builder() -> builder::AntiAffinityGroupResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Updateable properties of an `AntiAffinityGroup`
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 pub struct AntiAffinityGroupUpdate {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -1082,12 +1532,23 @@ pub struct AntiAffinityGroupUpdate {
 
 impl AntiAffinityGroupUpdate {
     pub fn builder() -> builder::AntiAffinityGroupUpdate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Audit log entry
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AuditLogEntry {
     pub actor: AuditLogEntryActor,
     /// How the user authenticated the request (access token, session, or SCIM
@@ -1124,12 +1585,23 @@ pub struct AuditLogEntry {
 
 impl AuditLogEntry {
     pub fn builder() -> builder::AuditLogEntry {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// `AuditLogEntryActor`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "kind")]
 pub enum AuditLogEntryActor {
     #[serde(rename = "user_builtin")]
@@ -1146,7 +1618,18 @@ pub enum AuditLogEntryActor {
 }
 
 /// Result of an audit log entry
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "kind")]
 pub enum AuditLogEntryResult {
     /// The operation completed successfully
@@ -1173,7 +1656,18 @@ pub enum AuditLogEntryResult {
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct AuditLogEntryResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<AuditLogEntry>,
@@ -1184,7 +1678,7 @@ pub struct AuditLogEntryResultsPage {
 
 impl AuditLogEntryResultsPage {
     pub fn builder() -> builder::AuditLogEntryResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -1214,6 +1708,22 @@ pub enum AuthMethod {
     ScimToken,
 }
 
+impl ::std::convert::TryFrom<&str> for AuthMethod {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for AuthMethod {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for AuthMethod {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -1233,22 +1743,6 @@ impl ::std::str::FromStr for AuthMethod {
             "scim_token" => Ok(Self::ScimToken),
             _ => Err("invalid value".into()),
         }
-    }
-}
-
-impl ::std::convert::TryFrom<&str> for AuthMethod {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for AuthMethod {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
     }
 }
 
@@ -1287,6 +1781,22 @@ pub enum AuthzScope {
     ViewableToAll,
 }
 
+impl ::std::convert::TryFrom<&str> for AuthzScope {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for AuthzScope {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for AuthzScope {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -1311,24 +1821,19 @@ impl ::std::str::FromStr for AuthzScope {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for AuthzScope {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for AuthzScope {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// Properties that uniquely identify an Oxide hardware component
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Baseboard {
     pub part: ::std::string::String,
     pub revision: u32,
@@ -1337,7 +1842,7 @@ pub struct Baseboard {
 
 impl Baseboard {
     pub fn builder() -> builder::Baseboard {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -1345,7 +1850,18 @@ impl Baseboard {
 ///
 /// This type is essentially the same as a `Baseboard` except it doesn't have a
 /// revision or HW type (Gimlet, PC, Unknown).
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct BaseboardId {
     /// Oxide Part Number
     pub part_number: ::std::string::String,
@@ -1355,7 +1871,7 @@ pub struct BaseboardId {
 
 impl BaseboardId {
     pub fn builder() -> builder::BaseboardId {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -1380,6 +1896,22 @@ pub enum BfdMode {
     MultiHop,
 }
 
+impl ::std::convert::TryFrom<&str> for BfdMode {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for BfdMode {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for BfdMode {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -1400,24 +1932,19 @@ impl ::std::str::FromStr for BfdMode {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for BfdMode {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for BfdMode {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// Information needed to disable a BFD session
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct BfdSessionDisable {
     /// Address of the remote peer to disable a BFD session for.
     pub remote: ::std::net::IpAddr,
@@ -1427,12 +1954,23 @@ pub struct BfdSessionDisable {
 
 impl BfdSessionDisable {
     pub fn builder() -> builder::BfdSessionDisable {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Information about a bidirectional forwarding detection (BFD) session.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct BfdSessionEnable {
     /// The negotiated Control packet transmission interval, multiplied by this
     /// variable, will be the Detection Time for this session (as seen by the
@@ -1455,7 +1993,7 @@ pub struct BfdSessionEnable {
 
 impl BfdSessionEnable {
     pub fn builder() -> builder::BfdSessionEnable {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -1489,6 +2027,22 @@ pub enum BfdState {
     Up,
 }
 
+impl ::std::convert::TryFrom<&str> for BfdState {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for BfdState {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for BfdState {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -1513,24 +2067,19 @@ impl ::std::str::FromStr for BfdState {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for BfdState {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for BfdState {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// `BfdStatus`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct BfdStatus {
     pub detection_threshold: u8,
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -1544,13 +2093,24 @@ pub struct BfdStatus {
 
 impl BfdStatus {
     pub fn builder() -> builder::BfdStatus {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Represents a BGP announce set by id. The id can be used with other API calls
 /// to view and manage the announce set.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct BgpAnnounceSet {
     /// Human-readable free-form text about a resource
     pub description: ::std::string::String,
@@ -1566,12 +2126,23 @@ pub struct BgpAnnounceSet {
 
 impl BgpAnnounceSet {
     pub fn builder() -> builder::BgpAnnounceSet {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Parameters for creating a named set of BGP announcements.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct BgpAnnounceSetCreate {
     /// The announcements in this set.
     pub announcement: ::std::vec::Vec<BgpAnnouncementCreate>,
@@ -1581,12 +2152,23 @@ pub struct BgpAnnounceSetCreate {
 
 impl BgpAnnounceSetCreate {
     pub fn builder() -> builder::BgpAnnounceSetCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A BGP announcement tied to an address lot block.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct BgpAnnouncement {
     /// The address block the IP network being announced is drawn from.
     pub address_lot_block_id: ::uuid::Uuid,
@@ -1598,12 +2180,23 @@ pub struct BgpAnnouncement {
 
 impl BgpAnnouncement {
     pub fn builder() -> builder::BgpAnnouncement {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A BGP announcement tied to a particular address lot block.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct BgpAnnouncementCreate {
     /// Address lot this announcement is drawn from.
     pub address_lot_block: NameOrId,
@@ -1613,12 +2206,23 @@ pub struct BgpAnnouncementCreate {
 
 impl BgpAnnouncementCreate {
     pub fn builder() -> builder::BgpAnnouncementCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A base BGP configuration.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct BgpConfig {
     /// The autonomous system number of this BGP configuration.
     pub asn: u32,
@@ -1642,13 +2246,24 @@ pub struct BgpConfig {
 
 impl BgpConfig {
     pub fn builder() -> builder::BgpConfig {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Parameters for creating a BGP configuration. This includes an autonomous
 /// system number (ASN) and a virtual routing and forwarding (VRF) identifier.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct BgpConfigCreate {
     /// The autonomous system number of this BGP configuration.
     pub asn: u32,
@@ -1666,12 +2281,23 @@ pub struct BgpConfigCreate {
 
 impl BgpConfigCreate {
     pub fn builder() -> builder::BgpConfigCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct BgpConfigResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<BgpConfig>,
@@ -1682,7 +2308,7 @@ pub struct BgpConfigResultsPage {
 
 impl BgpConfigResultsPage {
     pub fn builder() -> builder::BgpConfigResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -1690,7 +2316,17 @@ impl BgpConfigResultsPage {
 ///
 /// If a value is not specified, it will remain unchanged.
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 pub struct BgpConfigUpdate {
     /// Update the BGP announce set associated with this configuration.
@@ -1707,12 +2343,23 @@ pub struct BgpConfigUpdate {
 
 impl BgpConfigUpdate {
     pub fn builder() -> builder::BgpConfigUpdate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Route exported to a peer.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct BgpExported {
     /// Identifier for the BGP peer.
     pub peer_id: ::std::string::String,
@@ -1724,12 +2371,23 @@ pub struct BgpExported {
 
 impl BgpExported {
     pub fn builder() -> builder::BgpExported {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A route imported from a BGP peer.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct BgpImported {
     /// BGP identifier of the originating router.
     pub id: u32,
@@ -1743,17 +2401,27 @@ pub struct BgpImported {
 
 impl BgpImported {
     pub fn builder() -> builder::BgpImported {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// `BgpMessageHistory`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    PartialEq,
+    schemars :: JsonSchema,
+)]
 #[serde(transparent)]
 pub struct BgpMessageHistory(pub ::serde_json::Value);
 impl ::std::ops::Deref for BgpMessageHistory {
     type Target = ::serde_json::Value;
-    fn deref(&self) -> &::serde_json::Value {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -1770,10 +2438,34 @@ impl ::std::convert::From<::serde_json::Value> for BgpMessageHistory {
     }
 }
 
+impl ::std::fmt::Display for BgpMessageHistory {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
+impl ::std::str::FromStr for BgpMessageHistory {
+    type Err = <::serde_json::Value as ::std::str::FromStr>::Err;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.parse()?))
+    }
+}
+
 /// A BGP peer configuration for an interface. Includes the set of announcements
 /// that will be advertised to the peer. The `bgp_config` parameter is a
 /// reference to global BGP parameters.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct BgpPeer {
     /// The address of the host to peer with, or specifying the configuration of
     /// an unnumbered BGP session.
@@ -1825,12 +2517,23 @@ pub struct BgpPeer {
 
 impl BgpPeer {
     pub fn builder() -> builder::BgpPeer {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// `BgpPeerConfig`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct BgpPeerConfig {
     /// Link that the peer is reachable on. On ports that are not broken out,
     /// this is always phy0. On a 2x breakout the options are phy0 and phy1, on
@@ -1841,7 +2544,7 @@ pub struct BgpPeerConfig {
 
 impl BgpPeerConfig {
     pub fn builder() -> builder::BgpPeerConfig {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -1890,6 +2593,22 @@ pub enum BgpPeerState {
     Established,
 }
 
+impl ::std::convert::TryFrom<&str> for BgpPeerState {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for BgpPeerState {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for BgpPeerState {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -1922,24 +2641,19 @@ impl ::std::str::FromStr for BgpPeerState {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for BgpPeerState {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for BgpPeerState {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// The current status of a BGP peer.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct BgpPeerStatus {
     /// IP address of the peer.
     pub addr: ::std::net::IpAddr,
@@ -1959,7 +2673,7 @@ pub struct BgpPeerStatus {
 
 impl BgpPeerStatus {
     pub fn builder() -> builder::BgpPeerStatus {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -1968,7 +2682,16 @@ impl BgpPeerStatus {
 /// This type supports ranges similar to the `RangeTo`, `Range` and `RangeFrom`
 /// types in the standard library. Those cover `(..end)`, `(start..end)`, and
 /// `(start..)` respectively.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type")]
 pub enum BinRangedouble {
     /// A range unbounded below and exclusively above, `..end`.
@@ -1987,7 +2710,16 @@ pub enum BinRangedouble {
 /// This type supports ranges similar to the `RangeTo`, `Range` and `RangeFrom`
 /// types in the standard library. Those cover `(..end)`, `(start..end)`, and
 /// `(start..)` respectively.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type")]
 pub enum BinRangefloat {
     /// A range unbounded below and exclusively above, `..end`.
@@ -2006,7 +2738,19 @@ pub enum BinRangefloat {
 /// This type supports ranges similar to the `RangeTo`, `Range` and `RangeFrom`
 /// types in the standard library. Those cover `(..end)`, `(start..end)`, and
 /// `(start..)` respectively.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type")]
 pub enum BinRangeint16 {
     /// A range unbounded below and exclusively above, `..end`.
@@ -2025,7 +2769,19 @@ pub enum BinRangeint16 {
 /// This type supports ranges similar to the `RangeTo`, `Range` and `RangeFrom`
 /// types in the standard library. Those cover `(..end)`, `(start..end)`, and
 /// `(start..)` respectively.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type")]
 pub enum BinRangeint32 {
     /// A range unbounded below and exclusively above, `..end`.
@@ -2044,7 +2800,19 @@ pub enum BinRangeint32 {
 /// This type supports ranges similar to the `RangeTo`, `Range` and `RangeFrom`
 /// types in the standard library. Those cover `(..end)`, `(start..end)`, and
 /// `(start..)` respectively.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type")]
 pub enum BinRangeint64 {
     /// A range unbounded below and exclusively above, `..end`.
@@ -2063,7 +2831,19 @@ pub enum BinRangeint64 {
 /// This type supports ranges similar to the `RangeTo`, `Range` and `RangeFrom`
 /// types in the standard library. Those cover `(..end)`, `(start..end)`, and
 /// `(start..)` respectively.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type")]
 pub enum BinRangeint8 {
     /// A range unbounded below and exclusively above, `..end`.
@@ -2082,7 +2862,19 @@ pub enum BinRangeint8 {
 /// This type supports ranges similar to the `RangeTo`, `Range` and `RangeFrom`
 /// types in the standard library. Those cover `(..end)`, `(start..end)`, and
 /// `(start..)` respectively.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type")]
 pub enum BinRangeuint16 {
     /// A range unbounded below and exclusively above, `..end`.
@@ -2101,7 +2893,19 @@ pub enum BinRangeuint16 {
 /// This type supports ranges similar to the `RangeTo`, `Range` and `RangeFrom`
 /// types in the standard library. Those cover `(..end)`, `(start..end)`, and
 /// `(start..)` respectively.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type")]
 pub enum BinRangeuint32 {
     /// A range unbounded below and exclusively above, `..end`.
@@ -2120,7 +2924,19 @@ pub enum BinRangeuint32 {
 /// This type supports ranges similar to the `RangeTo`, `Range` and `RangeFrom`
 /// types in the standard library. Those cover `(..end)`, `(start..end)`, and
 /// `(start..)` respectively.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type")]
 pub enum BinRangeuint64 {
     /// A range unbounded below and exclusively above, `..end`.
@@ -2139,7 +2955,19 @@ pub enum BinRangeuint64 {
 /// This type supports ranges similar to the `RangeTo`, `Range` and `RangeFrom`
 /// types in the standard library. Those cover `(..end)`, `(start..end)`, and
 /// `(start..)` respectively.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type")]
 pub enum BinRangeuint8 {
     /// A range unbounded below and exclusively above, `..end`.
@@ -2154,7 +2982,16 @@ pub enum BinRangeuint8 {
 }
 
 /// Type storing bin edges and a count of samples within it.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Bindouble {
     /// The total count of samples in this bin.
     pub count: u64,
@@ -2164,12 +3001,21 @@ pub struct Bindouble {
 
 impl Bindouble {
     pub fn builder() -> builder::Bindouble {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Type storing bin edges and a count of samples within it.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Binfloat {
     /// The total count of samples in this bin.
     pub count: u64,
@@ -2179,12 +3025,24 @@ pub struct Binfloat {
 
 impl Binfloat {
     pub fn builder() -> builder::Binfloat {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Type storing bin edges and a count of samples within it.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Binint16 {
     /// The total count of samples in this bin.
     pub count: u64,
@@ -2194,12 +3052,24 @@ pub struct Binint16 {
 
 impl Binint16 {
     pub fn builder() -> builder::Binint16 {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Type storing bin edges and a count of samples within it.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Binint32 {
     /// The total count of samples in this bin.
     pub count: u64,
@@ -2209,12 +3079,24 @@ pub struct Binint32 {
 
 impl Binint32 {
     pub fn builder() -> builder::Binint32 {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Type storing bin edges and a count of samples within it.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Binint64 {
     /// The total count of samples in this bin.
     pub count: u64,
@@ -2224,12 +3106,24 @@ pub struct Binint64 {
 
 impl Binint64 {
     pub fn builder() -> builder::Binint64 {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Type storing bin edges and a count of samples within it.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Binint8 {
     /// The total count of samples in this bin.
     pub count: u64,
@@ -2239,12 +3133,24 @@ pub struct Binint8 {
 
 impl Binint8 {
     pub fn builder() -> builder::Binint8 {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Type storing bin edges and a count of samples within it.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Binuint16 {
     /// The total count of samples in this bin.
     pub count: u64,
@@ -2254,12 +3160,24 @@ pub struct Binuint16 {
 
 impl Binuint16 {
     pub fn builder() -> builder::Binuint16 {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Type storing bin edges and a count of samples within it.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Binuint32 {
     /// The total count of samples in this bin.
     pub count: u64,
@@ -2269,12 +3187,24 @@ pub struct Binuint32 {
 
 impl Binuint32 {
     pub fn builder() -> builder::Binuint32 {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Type storing bin edges and a count of samples within it.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Binuint64 {
     /// The total count of samples in this bin.
     pub count: u64,
@@ -2284,12 +3214,24 @@ pub struct Binuint64 {
 
 impl Binuint64 {
     pub fn builder() -> builder::Binuint64 {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Type storing bin edges and a count of samples within it.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Binuint8 {
     /// The total count of samples in this bin.
     pub count: u64,
@@ -2299,17 +3241,17 @@ pub struct Binuint8 {
 
 impl Binuint8 {
     pub fn builder() -> builder::Binuint8 {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Valid values are: 512, 2048, or 4096.
-#[derive(:: serde :: Serialize, Clone, Debug)]
+#[derive(:: serde :: Serialize, Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct BlockSize(i64);
 impl ::std::ops::Deref for BlockSize {
     type Target = i64;
-    fn deref(&self) -> &i64 {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -2317,16 +3259,6 @@ impl ::std::ops::Deref for BlockSize {
 impl ::std::convert::From<BlockSize> for i64 {
     fn from(value: BlockSize) -> Self {
         value.0
-    }
-}
-
-impl ::std::str::FromStr for BlockSize {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value
-            .parse::<i64>()
-            .map_err(|e| ::std::string::ToString::to_string(&e).into())
-            .and_then(Self::try_from)
     }
 }
 
@@ -2341,6 +3273,22 @@ impl ::std::convert::TryFrom<i64> for BlockSize {
     }
 }
 
+impl ::std::fmt::Display for BlockSize {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
+impl ::std::str::FromStr for BlockSize {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value
+            .parse::<i64>()
+            .map_err(|e| ::std::string::ToString::to_string(&e).into())
+            .and_then(Self::try_from)
+    }
+}
+
 impl<'de> ::serde::Deserialize<'de> for BlockSize {
     fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
     where
@@ -2352,32 +3300,48 @@ impl<'de> ::serde::Deserialize<'de> for BlockSize {
 }
 
 impl ::schemars::JsonSchema for BlockSize {
-    fn schema_name() -> ::std::string::String {
-        "BlockSize".to_string()
+    fn schema_name() -> ::std::borrow::Cow<'static, str> {
+        ::std::borrow::Cow::Borrowed("BlockSize")
     }
 
-    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
-        let mut schema = <i64 as ::schemars::JsonSchema>::json_schema(g).into_object();
-        schema.enum_values = ::std::option::Option::Some(
-            [
-                ::serde_json::Value::Number(::serde_json::Number::from(512i64)),
-                ::serde_json::Value::Number(::serde_json::Number::from(2048i64)),
-                ::serde_json::Value::Number(::serde_json::Number::from(4096i64)),
-            ]
-            .into_iter()
-            .collect(),
+    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
+        let mut schema = <i64 as ::schemars::JsonSchema>::json_schema(g);
+        schema.insert(
+            "enum".to_string(),
+            ::serde_json::Value::Array(
+                [
+                    ::serde_json::Value::Number(::serde_json::Number::from(512i64)),
+                    ::serde_json::Value::Number(::serde_json::Number::from(2048i64)),
+                    ::serde_json::Value::Number(::serde_json::Number::from(4096i64)),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         );
-        schema.into()
+        schema
     }
 }
 
 /// Byte count to express memory or storage capacity.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(transparent)]
 pub struct ByteCount(pub u64);
 impl ::std::ops::Deref for ByteCount {
     type Target = u64;
-    fn deref(&self) -> &u64 {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -2408,7 +3372,18 @@ impl ::std::str::FromStr for ByteCount {
 }
 
 /// View of a Certificate
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Certificate {
     /// PEM-formatted string containing public certificate chain
     pub cert: ::std::string::String,
@@ -2428,12 +3403,23 @@ pub struct Certificate {
 
 impl Certificate {
     pub fn builder() -> builder::Certificate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Create-time parameters for a `Certificate`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct CertificateCreate {
     /// PEM-formatted string containing public certificate chain
     pub cert: ::std::string::String,
@@ -2447,12 +3433,23 @@ pub struct CertificateCreate {
 
 impl CertificateCreate {
     pub fn builder() -> builder::CertificateCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct CertificateResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<Certificate>,
@@ -2463,12 +3460,23 @@ pub struct CertificateResultsPage {
 
 impl CertificateResultsPage {
     pub fn builder() -> builder::CertificateResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// View of a console session
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ConsoleSession {
     /// A unique, immutable, system-controlled identifier for the session
     pub id: ::uuid::Uuid,
@@ -2478,12 +3486,23 @@ pub struct ConsoleSession {
 
 impl ConsoleSession {
     pub fn builder() -> builder::ConsoleSession {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ConsoleSessionResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<ConsoleSession>,
@@ -2494,7 +3513,7 @@ pub struct ConsoleSessionResultsPage {
 
 impl ConsoleSessionResultsPage {
     pub fn builder() -> builder::ConsoleSessionResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -2508,7 +3527,18 @@ impl ConsoleSessionResultsPage {
 /// This check may report risks while the system deploys control plane
 /// components for reasons other than repair, such as to a newly added sled or
 /// physical disk or as part of a self-service update.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ControlPlanePrecheck {
     /// Human-readable descriptions of risks found by this check
     ///
@@ -2518,12 +3548,20 @@ pub struct ControlPlanePrecheck {
 
 impl ControlPlanePrecheck {
     pub fn builder() -> builder::ControlPlanePrecheck {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A cumulative or counter data type.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Cumulativedouble {
     pub start_time: ::chrono::DateTime<::chrono::offset::Utc>,
     pub value: f64,
@@ -2531,12 +3569,20 @@ pub struct Cumulativedouble {
 
 impl Cumulativedouble {
     pub fn builder() -> builder::Cumulativedouble {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A cumulative or counter data type.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Cumulativefloat {
     pub start_time: ::chrono::DateTime<::chrono::offset::Utc>,
     pub value: f32,
@@ -2544,12 +3590,23 @@ pub struct Cumulativefloat {
 
 impl Cumulativefloat {
     pub fn builder() -> builder::Cumulativefloat {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A cumulative or counter data type.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Cumulativeint64 {
     pub start_time: ::chrono::DateTime<::chrono::offset::Utc>,
     pub value: i64,
@@ -2557,12 +3614,23 @@ pub struct Cumulativeint64 {
 
 impl Cumulativeint64 {
     pub fn builder() -> builder::Cumulativeint64 {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A cumulative or counter data type.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Cumulativeuint64 {
     pub start_time: ::chrono::DateTime<::chrono::offset::Utc>,
     pub value: u64,
@@ -2570,12 +3638,23 @@ pub struct Cumulativeuint64 {
 
 impl Cumulativeuint64 {
     pub fn builder() -> builder::Cumulativeuint64 {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Info about the current user
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct CurrentUser {
     /// Human-readable name that can identify the user
     pub display_name: ::std::string::String,
@@ -2598,12 +3677,20 @@ pub struct CurrentUser {
 
 impl CurrentUser {
     pub fn builder() -> builder::CurrentUser {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A `Datum` is a single sampled data point from a metric.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type", content = "datum")]
 pub enum Datum {
     #[serde(rename = "bool")]
@@ -2897,6 +3984,22 @@ pub enum DatumType {
     HistogramF64,
 }
 
+impl ::std::convert::TryFrom<&str> for DatumType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for DatumType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for DatumType {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -2967,24 +4070,19 @@ impl ::std::str::FromStr for DatumType {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for DatumType {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for DatumType {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// `DerEncodedKeyPair`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct DerEncodedKeyPair {
     /// Request signing RSA private key in PKCS#1 format (base64 encoded DER
     /// file)
@@ -2995,12 +4093,23 @@ pub struct DerEncodedKeyPair {
 
 impl DerEncodedKeyPair {
     pub fn builder() -> builder::DerEncodedKeyPair {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// View of a device access token
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct DeviceAccessToken {
     /// A unique, immutable, system-controlled identifier for the token.
     ///
@@ -3016,12 +4125,23 @@ pub struct DeviceAccessToken {
 
 impl DeviceAccessToken {
     pub fn builder() -> builder::DeviceAccessToken {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// `DeviceAccessTokenRequest`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct DeviceAccessTokenRequest {
     pub client_id: ::uuid::Uuid,
     pub device_code: ::std::string::String,
@@ -3030,12 +4150,23 @@ pub struct DeviceAccessTokenRequest {
 
 impl DeviceAccessTokenRequest {
     pub fn builder() -> builder::DeviceAccessTokenRequest {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct DeviceAccessTokenResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<DeviceAccessToken>,
@@ -3046,12 +4177,23 @@ pub struct DeviceAccessTokenResultsPage {
 
 impl DeviceAccessTokenResultsPage {
     pub fn builder() -> builder::DeviceAccessTokenResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// `DeviceAuthRequest`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct DeviceAuthRequest {
     pub client_id: ::uuid::Uuid,
     /// Optional lifetime for the access token in seconds.
@@ -3072,24 +4214,46 @@ pub struct DeviceAuthRequest {
 
 impl DeviceAuthRequest {
     pub fn builder() -> builder::DeviceAuthRequest {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// `DeviceAuthVerify`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct DeviceAuthVerify {
     pub user_code: ::std::string::String,
 }
 
 impl DeviceAuthVerify {
     pub fn builder() -> builder::DeviceAuthVerify {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// `Digest`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type", content = "value")]
 pub enum Digest {
     #[serde(rename = "sha256")]
@@ -3097,7 +4261,18 @@ pub enum Digest {
 }
 
 /// View of a Disk
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Disk {
     pub block_size: BlockSize,
     /// Human-readable free-form text about a resource
@@ -3127,12 +4302,23 @@ pub struct Disk {
 
 impl Disk {
     pub fn builder() -> builder::Disk {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// The source of a `Disk`'s blocks
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type", content = "disk_source")]
 pub enum DiskBackend {
     #[serde(rename = "local")]
@@ -3148,7 +4334,18 @@ impl ::std::convert::From<DiskSource> for DiskBackend {
 }
 
 /// Create-time parameters for a `Disk`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct DiskCreate {
     pub description: ::std::string::String,
     /// The source for this `Disk`'s blocks
@@ -3160,12 +4357,23 @@ pub struct DiskCreate {
 
 impl DiskCreate {
     pub fn builder() -> builder::DiskCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// `DiskPath`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct DiskPath {
     /// Name or ID of the disk
     pub disk: NameOrId,
@@ -3173,12 +4381,23 @@ pub struct DiskPath {
 
 impl DiskPath {
     pub fn builder() -> builder::DiskPath {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct DiskResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<Disk>,
@@ -3189,12 +4408,23 @@ pub struct DiskResultsPage {
 
 impl DiskResultsPage {
     pub fn builder() -> builder::DiskResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Different sources for a Distributed Disk
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type")]
 pub enum DiskSource {
     /// Create a blank disk
@@ -3226,7 +4456,18 @@ pub enum DiskSource {
 }
 
 /// State of a Disk
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "state", content = "instance")]
 pub enum DiskState {
     /// Disk is being initialized
@@ -3288,6 +4529,22 @@ pub enum DiskType {
     Local,
 }
 
+impl ::std::convert::TryFrom<&str> for DiskType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for DiskType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for DiskType {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -3308,28 +4565,23 @@ impl ::std::str::FromStr for DiskType {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for DiskType {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for DiskType {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// Result of the check that data in distributed storage that was stored on
 /// expunged physical disks has been fully re-replicated
 ///
 /// Distributed storage includes distributed disks, snapshots, and images.  It
 /// does not include local disks.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct DistributedStoragePrecheck {
     /// Number of expunged physical disks that still hold data for distributed
     /// storage
@@ -3346,7 +4598,7 @@ pub struct DistributedStoragePrecheck {
 
 impl DistributedStoragePrecheck {
     pub fn builder() -> builder::DistributedStoragePrecheck {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -3356,7 +4608,15 @@ impl DistributedStoragePrecheck {
 ///
 /// Min, max, and the p-* quantiles are treated as optional due to the
 /// possibility of distribution operations, like subtraction.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Distributiondouble {
     pub bins: ::std::vec::Vec<f64>,
     pub counts: ::std::vec::Vec<u64>,
@@ -3376,7 +4636,7 @@ pub struct Distributiondouble {
 
 impl Distributiondouble {
     pub fn builder() -> builder::Distributiondouble {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -3386,7 +4646,15 @@ impl Distributiondouble {
 ///
 /// Min, max, and the p-* quantiles are treated as optional due to the
 /// possibility of distribution operations, like subtraction.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Distributionint64 {
     pub bins: ::std::vec::Vec<i64>,
     pub counts: ::std::vec::Vec<u64>,
@@ -3406,16 +4674,33 @@ pub struct Distributionint64 {
 
 impl Distributionint64 {
     pub fn builder() -> builder::Distributionint64 {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Parameters for creating an ephemeral IP address for an instance.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct EphemeralIpCreate {
     /// Pool to allocate from.
     #[serde(default = "defaults::ephemeral_ip_create_pool_selector")]
     pub pool_selector: PoolSelector,
+}
+
+impl EphemeralIpCreate {
+    pub fn builder() -> builder::EphemeralIpCreate {
+        ::std::default::Default::default()
+    }
 }
 
 impl ::std::default::Default for EphemeralIpCreate {
@@ -3426,16 +4711,25 @@ impl ::std::default::Default for EphemeralIpCreate {
     }
 }
 
-impl EphemeralIpCreate {
-    pub fn builder() -> builder::EphemeralIpCreate {
-        Default::default()
-    }
-}
-
 /// Error information from a response.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Error {
-    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    #[serde(
+        default,
+        deserialize_with = "::json_serde::deserialize_some",
+        skip_serializing_if = "::std::option::Option::is_none"
+    )]
     pub error_code: ::std::option::Option<::std::string::String>,
     pub message: ::std::string::String,
     pub request_id: ::std::string::String,
@@ -3443,7 +4737,7 @@ pub struct Error {
 
 impl Error {
     pub fn builder() -> builder::Error {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -3452,7 +4746,18 @@ impl Error {
 ///
 /// If `ok` is `true`, no check found any risks. Otherwise, each check lists the
 /// risks that it found.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ExpungePrecheck {
     /// Whether the control plane has finished recovering from previous
     /// expungements
@@ -3468,12 +4773,23 @@ pub struct ExpungePrecheck {
 
 impl ExpungePrecheck {
     pub fn builder() -> builder::ExpungePrecheck {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// `ExternalIp`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "kind")]
 pub enum ExternalIp {
     /// A source NAT IP address.
@@ -3524,7 +4840,18 @@ pub enum ExternalIp {
 }
 
 /// Parameters for creating an external IP address for instances.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type")]
 pub enum ExternalIpCreate {
     /// An IP address providing both inbound and outbound access. The address is
@@ -3544,7 +4871,18 @@ pub enum ExternalIpCreate {
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ExternalIpResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<ExternalIp>,
@@ -3555,12 +4893,23 @@ pub struct ExternalIpResultsPage {
 
 impl ExternalIpResultsPage {
     pub fn builder() -> builder::ExternalIpResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// An external subnet allocated from a subnet pool
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ExternalSubnet {
     /// Human-readable free-form text about a resource
     pub description: ::std::string::String,
@@ -3587,12 +4936,23 @@ pub struct ExternalSubnet {
 
 impl ExternalSubnet {
     pub fn builder() -> builder::ExternalSubnet {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Specify how to allocate an external subnet.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type")]
 pub enum ExternalSubnetAllocator {
     /// Reserve a specific subnet.
@@ -3617,7 +4977,18 @@ pub enum ExternalSubnetAllocator {
 }
 
 /// Attach an external subnet to an instance
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ExternalSubnetAttach {
     /// Name or ID of the instance to attach to
     pub instance: NameOrId,
@@ -3625,12 +4996,23 @@ pub struct ExternalSubnetAttach {
 
 impl ExternalSubnetAttach {
     pub fn builder() -> builder::ExternalSubnetAttach {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Create an external subnet
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ExternalSubnetCreate {
     /// Subnet allocation method.
     pub allocator: ExternalSubnetAllocator,
@@ -3640,12 +5022,23 @@ pub struct ExternalSubnetCreate {
 
 impl ExternalSubnetCreate {
     pub fn builder() -> builder::ExternalSubnetCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ExternalSubnetResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<ExternalSubnet>,
@@ -3656,13 +5049,23 @@ pub struct ExternalSubnetResultsPage {
 
 impl ExternalSubnetResultsPage {
     pub fn builder() -> builder::ExternalSubnetResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Update an external subnet
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 pub struct ExternalSubnetUpdate {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -3673,7 +5076,7 @@ pub struct ExternalSubnetUpdate {
 
 impl ExternalSubnetUpdate {
     pub fn builder() -> builder::ExternalSubnetUpdate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -3697,6 +5100,22 @@ pub enum FailureDomain {
     Sled,
 }
 
+impl ::std::convert::TryFrom<&str> for FailureDomain {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for FailureDomain {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for FailureDomain {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -3715,24 +5134,19 @@ impl ::std::str::FromStr for FailureDomain {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for FailureDomain {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for FailureDomain {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// The name and type information for a field of a timeseries schema.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct FieldSchema {
     pub description: ::std::string::String,
     pub field_type: FieldType,
@@ -3742,7 +5156,7 @@ pub struct FieldSchema {
 
 impl FieldSchema {
     pub fn builder() -> builder::FieldSchema {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -3767,6 +5181,22 @@ pub enum FieldSource {
     Metric,
 }
 
+impl ::std::convert::TryFrom<&str> for FieldSource {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for FieldSource {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for FieldSource {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -3784,22 +5214,6 @@ impl ::std::str::FromStr for FieldSource {
             "metric" => Ok(Self::Metric),
             _ => Err("invalid value".into()),
         }
-    }
-}
-
-impl ::std::convert::TryFrom<&str> for FieldSource {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for FieldSource {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
     }
 }
 
@@ -3844,6 +5258,22 @@ pub enum FieldType {
     Bool,
 }
 
+impl ::std::convert::TryFrom<&str> for FieldType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for FieldType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for FieldType {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -3884,24 +5314,19 @@ impl ::std::str::FromStr for FieldType {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for FieldType {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for FieldType {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// The `FieldValue` contains the value of a target or metric field.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type", content = "value")]
 pub enum FieldValue {
     #[serde(rename = "string")]
@@ -3998,7 +5423,17 @@ impl ::std::convert::From<bool> for FieldValue {
 
 /// Parameters for finalizing a disk
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 pub struct FinalizeDisk {
     /// If specified a snapshot of the disk will be created with the given name
@@ -4011,7 +5446,7 @@ pub struct FinalizeDisk {
 
 impl FinalizeDisk {
     pub fn builder() -> builder::FinalizeDisk {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -4038,6 +5473,22 @@ pub enum FleetRole {
     Viewer,
 }
 
+impl ::std::convert::TryFrom<&str> for FleetRole {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for FleetRole {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for FleetRole {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -4060,28 +5511,23 @@ impl ::std::str::FromStr for FleetRole {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for FleetRole {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for FleetRole {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// Policy for a particular resource
 ///
 /// Note that the Policy only describes access granted explicitly for this
 /// resource.  The policies of parent resources can also cause a user to have
 /// access to this resource.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct FleetRolePolicy {
     /// Roles directly assigned on this resource
     pub role_assignments: ::std::vec::Vec<FleetRoleRoleAssignment>,
@@ -4089,7 +5535,7 @@ pub struct FleetRolePolicy {
 
 impl FleetRolePolicy {
     pub fn builder() -> builder::FleetRolePolicy {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -4098,7 +5544,18 @@ impl FleetRolePolicy {
 ///
 /// The resource is not part of this structure.  Rather, `RoleAssignment`s are
 /// put into a `Policy` and that Policy is applied to a particular resource.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct FleetRoleRoleAssignment {
     pub identity_id: ::uuid::Uuid,
     pub identity_type: IdentityType,
@@ -4107,13 +5564,24 @@ pub struct FleetRoleRoleAssignment {
 
 impl FleetRoleRoleAssignment {
     pub fn builder() -> builder::FleetRoleRoleAssignment {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A Floating IP is a well-known IP address which can be attached and detached
 /// from instances.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct FloatingIp {
     /// Human-readable free-form text about a resource
     pub description: ::std::string::String,
@@ -4139,12 +5607,23 @@ pub struct FloatingIp {
 
 impl FloatingIp {
     pub fn builder() -> builder::FloatingIp {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Parameters for attaching a floating IP address to another resource
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct FloatingIpAttach {
     /// The type of `parent`'s resource
     pub kind: FloatingIpParentKind,
@@ -4154,12 +5633,23 @@ pub struct FloatingIpAttach {
 
 impl FloatingIpAttach {
     pub fn builder() -> builder::FloatingIpAttach {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Parameters for creating a new floating IP address for instances.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct FloatingIpCreate {
     /// IP address allocation method.
     #[serde(default = "defaults::floating_ip_create_address_allocator")]
@@ -4170,7 +5660,7 @@ pub struct FloatingIpCreate {
 
 impl FloatingIpCreate {
     pub fn builder() -> builder::FloatingIpCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -4193,6 +5683,22 @@ pub enum FloatingIpParentKind {
     Instance,
 }
 
+impl ::std::convert::TryFrom<&str> for FloatingIpParentKind {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for FloatingIpParentKind {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for FloatingIpParentKind {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -4211,24 +5717,19 @@ impl ::std::str::FromStr for FloatingIpParentKind {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for FloatingIpParentKind {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for FloatingIpParentKind {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct FloatingIpResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<FloatingIp>,
@@ -4239,13 +5740,23 @@ pub struct FloatingIpResultsPage {
 
 impl FloatingIpResultsPage {
     pub fn builder() -> builder::FloatingIpResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Updateable identity-related parameters
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 pub struct FloatingIpUpdate {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -4256,12 +5767,23 @@ pub struct FloatingIpUpdate {
 
 impl FloatingIpUpdate {
     pub fn builder() -> builder::FloatingIpUpdate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// View of a Group
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Group {
     /// Human-readable name that can identify the group
     pub display_name: ::std::string::String,
@@ -4276,12 +5798,23 @@ pub struct Group {
 
 impl Group {
     pub fn builder() -> builder::Group {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct GroupResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<Group>,
@@ -4292,7 +5825,7 @@ pub struct GroupResultsPage {
 
 impl GroupResultsPage {
     pub fn builder() -> builder::GroupResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -4306,7 +5839,15 @@ impl GroupResultsPage {
 ///
 /// Note that any gaps, unsorted bins, or non-finite values will result in an
 /// error.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Histogramdouble {
     /// The bins of the histogram.
     pub bins: ::std::vec::Vec<Bindouble>,
@@ -4334,7 +5875,7 @@ pub struct Histogramdouble {
 
 impl Histogramdouble {
     pub fn builder() -> builder::Histogramdouble {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -4348,7 +5889,15 @@ impl Histogramdouble {
 ///
 /// Note that any gaps, unsorted bins, or non-finite values will result in an
 /// error.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Histogramfloat {
     /// The bins of the histogram.
     pub bins: ::std::vec::Vec<Binfloat>,
@@ -4376,7 +5925,7 @@ pub struct Histogramfloat {
 
 impl Histogramfloat {
     pub fn builder() -> builder::Histogramfloat {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -4390,7 +5939,15 @@ impl Histogramfloat {
 ///
 /// Note that any gaps, unsorted bins, or non-finite values will result in an
 /// error.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Histogramint16 {
     /// The bins of the histogram.
     pub bins: ::std::vec::Vec<Binint16>,
@@ -4418,7 +5975,7 @@ pub struct Histogramint16 {
 
 impl Histogramint16 {
     pub fn builder() -> builder::Histogramint16 {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -4432,7 +5989,15 @@ impl Histogramint16 {
 ///
 /// Note that any gaps, unsorted bins, or non-finite values will result in an
 /// error.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Histogramint32 {
     /// The bins of the histogram.
     pub bins: ::std::vec::Vec<Binint32>,
@@ -4460,7 +6025,7 @@ pub struct Histogramint32 {
 
 impl Histogramint32 {
     pub fn builder() -> builder::Histogramint32 {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -4474,7 +6039,15 @@ impl Histogramint32 {
 ///
 /// Note that any gaps, unsorted bins, or non-finite values will result in an
 /// error.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Histogramint64 {
     /// The bins of the histogram.
     pub bins: ::std::vec::Vec<Binint64>,
@@ -4502,7 +6075,7 @@ pub struct Histogramint64 {
 
 impl Histogramint64 {
     pub fn builder() -> builder::Histogramint64 {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -4516,7 +6089,15 @@ impl Histogramint64 {
 ///
 /// Note that any gaps, unsorted bins, or non-finite values will result in an
 /// error.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Histogramint8 {
     /// The bins of the histogram.
     pub bins: ::std::vec::Vec<Binint8>,
@@ -4544,7 +6125,7 @@ pub struct Histogramint8 {
 
 impl Histogramint8 {
     pub fn builder() -> builder::Histogramint8 {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -4558,7 +6139,15 @@ impl Histogramint8 {
 ///
 /// Note that any gaps, unsorted bins, or non-finite values will result in an
 /// error.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Histogramuint16 {
     /// The bins of the histogram.
     pub bins: ::std::vec::Vec<Binuint16>,
@@ -4586,7 +6175,7 @@ pub struct Histogramuint16 {
 
 impl Histogramuint16 {
     pub fn builder() -> builder::Histogramuint16 {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -4600,7 +6189,15 @@ impl Histogramuint16 {
 ///
 /// Note that any gaps, unsorted bins, or non-finite values will result in an
 /// error.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Histogramuint32 {
     /// The bins of the histogram.
     pub bins: ::std::vec::Vec<Binuint32>,
@@ -4628,7 +6225,7 @@ pub struct Histogramuint32 {
 
 impl Histogramuint32 {
     pub fn builder() -> builder::Histogramuint32 {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -4642,7 +6239,15 @@ impl Histogramuint32 {
 ///
 /// Note that any gaps, unsorted bins, or non-finite values will result in an
 /// error.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Histogramuint64 {
     /// The bins of the histogram.
     pub bins: ::std::vec::Vec<Binuint64>,
@@ -4670,7 +6275,7 @@ pub struct Histogramuint64 {
 
 impl Histogramuint64 {
     pub fn builder() -> builder::Histogramuint64 {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -4684,7 +6289,15 @@ impl Histogramuint64 {
 ///
 /// Note that any gaps, unsorted bins, or non-finite values will result in an
 /// error.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Histogramuint8 {
     /// The bins of the histogram.
     pub bins: ::std::vec::Vec<Binuint8>,
@@ -4712,7 +6325,7 @@ pub struct Histogramuint8 {
 
 impl Histogramuint8 {
     pub fn builder() -> builder::Histogramuint8 {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -4724,7 +6337,7 @@ impl Histogramuint8 {
 pub struct Hostname(::std::string::String);
 impl ::std::ops::Deref for Hostname {
     type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -4735,22 +6348,15 @@ impl ::std::convert::From<Hostname> for ::std::string::String {
     }
 }
 
-impl ::std::str::FromStr for Hostname {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        ::std::convert::TryFrom::try_from(value)
-    }
-}
-
 impl ::std::convert::TryFrom<&str> for Hostname {
     type Error = self::error::ConversionError;
     fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 253usize {
-            return Err("longer than 253 characters".into());
-        }
-
         if value.chars().count() < 1usize {
             return Err("shorter than 1 characters".into());
+        }
+
+        if value.chars().count() > 253usize {
+            return Err("longer than 253 characters".into());
         }
 
         static PATTERN: ::std::sync::LazyLock<::regress::Regex> =
@@ -4781,6 +6387,19 @@ impl ::std::convert::TryFrom<::std::string::String> for Hostname {
     }
 }
 
+impl ::std::fmt::Display for Hostname {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
+impl ::std::str::FromStr for Hostname {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        ::std::convert::TryFrom::try_from(value)
+    }
+}
+
 impl<'de> ::serde::Deserialize<'de> for Hostname {
     fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
     where
@@ -4794,20 +6413,28 @@ impl<'de> ::serde::Deserialize<'de> for Hostname {
 }
 
 impl ::schemars::JsonSchema for Hostname {
-    fn schema_name() -> ::std::string::String {
-        "Hostname".to_string()
+    fn schema_name() -> ::std::borrow::Cow<'static, str> {
+        ::std::borrow::Cow::Borrowed("Hostname")
     }
 
-    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
-        let mut schema =
-            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
-        schema.string().min_length = ::std::option::Option::Some(1u32);
-        schema.string().max_length = ::std::option::Option::Some(253u32);
-        schema.string().pattern = ::std::option::Option::Some(
-            "^([a-zA-Z0-9]+[a-zA-Z0-9\\-]*(?<!-))(\\.[a-zA-Z0-9]+[a-zA-Z0-9\\-]*(?<!-))*$"
-                .to_string(),
+    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
+        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
+        schema.insert(
+            "minLength".to_string(),
+            ::serde_json::Value::Number(::serde_json::Number::from(1i64)),
         );
-        schema.into()
+        schema.insert(
+            "maxLength".to_string(),
+            ::serde_json::Value::Number(::serde_json::Number::from(253i64)),
+        );
+        schema.insert(
+            "pattern".to_string(),
+            ::serde_json::Value::String(
+                "^([a-zA-Z0-9]+[a-zA-Z0-9\\-]*(?<!-))(\\.[a-zA-Z0-9]+[a-zA-Z0-9\\-]*(?<!-))*$"
+                    .to_string(),
+            ),
+        );
+        schema
     }
 }
 
@@ -4818,7 +6445,7 @@ impl ::schemars::JsonSchema for Hostname {
 pub struct IcmpParamRange(::std::string::String);
 impl ::std::ops::Deref for IcmpParamRange {
     type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -4829,22 +6456,15 @@ impl ::std::convert::From<IcmpParamRange> for ::std::string::String {
     }
 }
 
-impl ::std::str::FromStr for IcmpParamRange {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        ::std::convert::TryFrom::try_from(value)
-    }
-}
-
 impl ::std::convert::TryFrom<&str> for IcmpParamRange {
     type Error = self::error::ConversionError;
     fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 7usize {
-            return Err("longer than 7 characters".into());
-        }
-
         if value.chars().count() < 1usize {
             return Err("shorter than 1 characters".into());
+        }
+
+        if value.chars().count() > 7usize {
+            return Err("longer than 7 characters".into());
         }
 
         static PATTERN: ::std::sync::LazyLock<::regress::Regex> =
@@ -4868,6 +6488,19 @@ impl ::std::convert::TryFrom<::std::string::String> for IcmpParamRange {
     }
 }
 
+impl ::std::fmt::Display for IcmpParamRange {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
+impl ::std::str::FromStr for IcmpParamRange {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        ::std::convert::TryFrom::try_from(value)
+    }
+}
+
 impl<'de> ::serde::Deserialize<'de> for IcmpParamRange {
     fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
     where
@@ -4881,18 +6514,25 @@ impl<'de> ::serde::Deserialize<'de> for IcmpParamRange {
 }
 
 impl ::schemars::JsonSchema for IcmpParamRange {
-    fn schema_name() -> ::std::string::String {
-        "IcmpParamRange".to_string()
+    fn schema_name() -> ::std::borrow::Cow<'static, str> {
+        ::std::borrow::Cow::Borrowed("IcmpParamRange")
     }
 
-    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
-        let mut schema =
-            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
-        schema.string().min_length = ::std::option::Option::Some(1u32);
-        schema.string().max_length = ::std::option::Option::Some(7u32);
-        schema.string().pattern =
-            ::std::option::Option::Some("^[0-9]{1,3}(-[0-9]{1,3})?$".to_string());
-        schema.into()
+    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
+        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
+        schema.insert(
+            "minLength".to_string(),
+            ::serde_json::Value::Number(::serde_json::Number::from(1i64)),
+        );
+        schema.insert(
+            "maxLength".to_string(),
+            ::serde_json::Value::Number(::serde_json::Number::from(7i64)),
+        );
+        schema.insert(
+            "pattern".to_string(),
+            ::serde_json::Value::String("^[0-9]{1,3}(-[0-9]{1,3})?$".to_string()),
+        );
+        schema
     }
 }
 
@@ -4918,6 +6558,22 @@ pub enum IdSortMode {
     IdAscending,
 }
 
+impl ::std::convert::TryFrom<&str> for IdSortMode {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for IdSortMode {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for IdSortMode {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -4936,24 +6592,19 @@ impl ::std::str::FromStr for IdSortMode {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for IdSortMode {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for IdSortMode {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// View of an Identity Provider
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct IdentityProvider {
     /// Human-readable free-form text about a resource
     pub description: ::std::string::String,
@@ -4971,12 +6622,23 @@ pub struct IdentityProvider {
 
 impl IdentityProvider {
     pub fn builder() -> builder::IdentityProvider {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct IdentityProviderResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<IdentityProvider>,
@@ -4987,7 +6649,7 @@ pub struct IdentityProviderResultsPage {
 
 impl IdentityProviderResultsPage {
     pub fn builder() -> builder::IdentityProviderResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -5011,6 +6673,22 @@ pub enum IdentityProviderType {
     Saml,
 }
 
+impl ::std::convert::TryFrom<&str> for IdentityProviderType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for IdentityProviderType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for IdentityProviderType {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -5026,22 +6704,6 @@ impl ::std::str::FromStr for IdentityProviderType {
             "saml" => Ok(Self::Saml),
             _ => Err("invalid value".into()),
         }
-    }
-}
-
-impl ::std::convert::TryFrom<&str> for IdentityProviderType {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for IdentityProviderType {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
     }
 }
 
@@ -5066,6 +6728,22 @@ pub enum IdentityType {
     SiloGroup,
 }
 
+impl ::std::convert::TryFrom<&str> for IdentityType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for IdentityType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for IdentityType {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -5086,24 +6764,19 @@ impl ::std::str::FromStr for IdentityType {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for IdentityType {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for IdentityType {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// `IdpMetadataSource`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type")]
 pub enum IdpMetadataSource {
     #[serde(rename = "url")]
@@ -5117,7 +6790,18 @@ pub enum IdpMetadataSource {
 /// If `project_id` is present then the image is only visible inside that
 /// project. If it's not present then the image is visible to all projects in
 /// the silo.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Image {
     /// Size of blocks in bytes
     pub block_size: BlockSize,
@@ -5147,12 +6831,23 @@ pub struct Image {
 
 impl Image {
     pub fn builder() -> builder::Image {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Create-time parameters for an `Image`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ImageCreate {
     pub description: ::std::string::String,
     pub name: Name,
@@ -5166,12 +6861,23 @@ pub struct ImageCreate {
 
 impl ImageCreate {
     pub fn builder() -> builder::ImageCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ImageResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<Image>,
@@ -5182,12 +6888,23 @@ pub struct ImageResultsPage {
 
 impl ImageResultsPage {
     pub fn builder() -> builder::ImageResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// The source of the underlying image.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type", content = "id")]
 pub enum ImageSource {
     #[serde(rename = "snapshot")]
@@ -5234,6 +6951,22 @@ pub enum ImpactState {
     OutOfService,
 }
 
+impl ::std::convert::TryFrom<&str> for ImpactState {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for ImpactState {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for ImpactState {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -5256,24 +6989,19 @@ impl ::std::str::FromStr for ImpactState {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for ImpactState {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for ImpactState {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// API resource types which may be impacted by a problem.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "resource_type", content = "id")]
 pub enum ImpactedResource {
     /// A sled.
@@ -5306,7 +7034,18 @@ pub enum ImpactedResource {
 }
 
 /// Parameters for importing blocks with a bulk write
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ImportBlocksBulkWrite {
     pub base64_encoded_data: ::std::string::String,
     pub offset: u64,
@@ -5314,12 +7053,23 @@ pub struct ImportBlocksBulkWrite {
 
 impl ImportBlocksBulkWrite {
     pub fn builder() -> builder::ImportBlocksBulkWrite {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Define policy relating to the import and export of prefixes from a BGP peer.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type", content = "value")]
 pub enum ImportExportPolicy {
     /// Do not perform any filtering.
@@ -5336,7 +7086,18 @@ impl ::std::convert::From<::std::vec::Vec<IpNet>> for ImportExportPolicy {
 }
 
 /// View of an Instance
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Instance {
     /// The time at which the auto-restart cooldown period for this instance
     /// completes, permitting it to be automatically restarted again. If the
@@ -5421,7 +7182,7 @@ pub struct Instance {
 
 impl Instance {
     pub fn builder() -> builder::Instance {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -5453,6 +7214,22 @@ pub enum InstanceAutoRestartPolicy {
     BestEffort,
 }
 
+impl ::std::convert::TryFrom<&str> for InstanceAutoRestartPolicy {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for InstanceAutoRestartPolicy {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for InstanceAutoRestartPolicy {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -5473,29 +7250,26 @@ impl ::std::str::FromStr for InstanceAutoRestartPolicy {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for InstanceAutoRestartPolicy {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for InstanceAutoRestartPolicy {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// The number of CPUs in an Instance
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(transparent)]
 pub struct InstanceCpuCount(pub u16);
 impl ::std::ops::Deref for InstanceCpuCount {
     type Target = u16;
-    fn deref(&self) -> &u16 {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -5609,6 +7383,22 @@ pub enum InstanceCpuPlatform {
     AmdTurinV3,
 }
 
+impl ::std::convert::TryFrom<&str> for InstanceCpuPlatform {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for InstanceCpuPlatform {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for InstanceCpuPlatform {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -5633,24 +7423,19 @@ impl ::std::str::FromStr for InstanceCpuPlatform {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for InstanceCpuPlatform {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for InstanceCpuPlatform {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// Create-time parameters for an `Instance`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct InstanceCreate {
     /// Anti-affinity groups to which this instance should be added.
     #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
@@ -5764,18 +7549,29 @@ pub struct InstanceCreate {
     /// User data for instance initialization systems (such as cloud-init). Must
     /// be a Base64-encoded string, as specified in RFC 4648 § 4 (+ and /
     /// characters with padding). Maximum 32 KiB unencoded data.
-    #[serde(default)]
+    #[serde(default, skip_serializing_if = "::std::string::String::is_empty")]
     pub user_data: ::std::string::String,
 }
 
 impl InstanceCreate {
     pub fn builder() -> builder::InstanceCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Describe the instance's disks at creation time
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type")]
 pub enum InstanceDiskAttachment {
     /// During instance creation, create and attach disks
@@ -5801,7 +7597,17 @@ pub enum InstanceDiskAttachment {
 /// When joining by IP address, the pool containing the multicast IP is
 /// auto-discovered from all linked multicast pools.
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 pub struct InstanceMulticastGroupJoin {
     /// IP version for pool selection when creating a group by name. Required if
@@ -5816,13 +7622,24 @@ pub struct InstanceMulticastGroupJoin {
 
 impl InstanceMulticastGroupJoin {
     pub fn builder() -> builder::InstanceMulticastGroupJoin {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// An `InstanceNetworkInterface` represents a virtual network interface device
 /// attached to an instance.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct InstanceNetworkInterface {
     /// Human-readable free-form text about a resource
     pub description: ::std::string::String,
@@ -5851,13 +7668,24 @@ pub struct InstanceNetworkInterface {
 
 impl InstanceNetworkInterface {
     pub fn builder() -> builder::InstanceNetworkInterface {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Describes an attachment of an `InstanceNetworkInterface` to an `Instance`,
 /// at the time the instance is created.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type", content = "params")]
 pub enum InstanceNetworkInterfaceAttachment {
     /// Create one or more `InstanceNetworkInterface`s for the `Instance`.
@@ -5898,7 +7726,18 @@ impl ::std::convert::From<::std::vec::Vec<InstanceNetworkInterfaceCreate>>
 }
 
 /// Create-time parameters for an `InstanceNetworkInterface`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct InstanceNetworkInterfaceCreate {
     pub description: ::std::string::String,
     /// The IP stack configuration for this interface.
@@ -5916,12 +7755,23 @@ pub struct InstanceNetworkInterfaceCreate {
 
 impl InstanceNetworkInterfaceCreate {
     pub fn builder() -> builder::InstanceNetworkInterfaceCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct InstanceNetworkInterfaceResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<InstanceNetworkInterface>,
@@ -5932,7 +7782,7 @@ pub struct InstanceNetworkInterfaceResultsPage {
 
 impl InstanceNetworkInterfaceResultsPage {
     pub fn builder() -> builder::InstanceNetworkInterfaceResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -5941,7 +7791,17 @@ impl InstanceNetworkInterfaceResultsPage {
 /// Note that modifying IP addresses for an interface is not yet supported, a
 /// new interface must be created instead.
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 pub struct InstanceNetworkInterfaceUpdate {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -5968,12 +7828,23 @@ pub struct InstanceNetworkInterfaceUpdate {
 
 impl InstanceNetworkInterfaceUpdate {
     pub fn builder() -> builder::InstanceNetworkInterfaceUpdate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct InstanceResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<Instance>,
@@ -5984,12 +7855,23 @@ pub struct InstanceResultsPage {
 
 impl InstanceResultsPage {
     pub fn builder() -> builder::InstanceResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Contents of an Instance's serial console buffer.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct InstanceSerialConsoleData {
     /// The bytes starting from the requested offset up to either the end of the
     /// buffer or the request's `max_bytes`. Provided as a u8 array rather than
@@ -6002,7 +7884,7 @@ pub struct InstanceSerialConsoleData {
 
 impl InstanceSerialConsoleData {
     pub fn builder() -> builder::InstanceSerialConsoleData {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -6060,6 +7942,22 @@ pub enum InstanceState {
     Destroyed,
 }
 
+impl ::std::convert::TryFrom<&str> for InstanceState {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for InstanceState {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for InstanceState {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -6096,24 +7994,19 @@ impl ::std::str::FromStr for InstanceState {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for InstanceState {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for InstanceState {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// Parameters of an `Instance` that can be reconfigured after creation.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct InstanceUpdate {
     /// The auto-restart policy for this instance.
     ///
@@ -6195,12 +8088,24 @@ pub struct InstanceUpdate {
 
 impl InstanceUpdate {
     pub fn builder() -> builder::InstanceUpdate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// `InterfaceNum`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub enum InterfaceNum {
     #[serde(rename = "unknown")]
     Unknown(u32),
@@ -6212,7 +8117,18 @@ pub enum InterfaceNum {
 
 /// An internet gateway provides a path between VPC networks and external
 /// networks.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct InternetGateway {
     /// Human-readable free-form text about a resource
     pub description: ::std::string::String,
@@ -6230,12 +8146,23 @@ pub struct InternetGateway {
 
 impl InternetGateway {
     pub fn builder() -> builder::InternetGateway {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Create-time parameters for an `InternetGateway`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct InternetGatewayCreate {
     pub description: ::std::string::String,
     pub name: Name,
@@ -6243,12 +8170,23 @@ pub struct InternetGatewayCreate {
 
 impl InternetGatewayCreate {
     pub fn builder() -> builder::InternetGatewayCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// An IP address that is attached to an internet gateway
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct InternetGatewayIpAddress {
     /// The associated IP address
     pub address: ::std::net::IpAddr,
@@ -6268,12 +8206,23 @@ pub struct InternetGatewayIpAddress {
 
 impl InternetGatewayIpAddress {
     pub fn builder() -> builder::InternetGatewayIpAddress {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Create-time identity-related parameters
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct InternetGatewayIpAddressCreate {
     pub address: ::std::net::IpAddr,
     pub description: ::std::string::String,
@@ -6282,12 +8231,23 @@ pub struct InternetGatewayIpAddressCreate {
 
 impl InternetGatewayIpAddressCreate {
     pub fn builder() -> builder::InternetGatewayIpAddressCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct InternetGatewayIpAddressResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<InternetGatewayIpAddress>,
@@ -6298,12 +8258,23 @@ pub struct InternetGatewayIpAddressResultsPage {
 
 impl InternetGatewayIpAddressResultsPage {
     pub fn builder() -> builder::InternetGatewayIpAddressResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// An IP pool that is attached to an internet gateway
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct InternetGatewayIpPool {
     /// Human-readable free-form text about a resource
     pub description: ::std::string::String,
@@ -6323,12 +8294,23 @@ pub struct InternetGatewayIpPool {
 
 impl InternetGatewayIpPool {
     pub fn builder() -> builder::InternetGatewayIpPool {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Create-time identity-related parameters
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct InternetGatewayIpPoolCreate {
     pub description: ::std::string::String,
     pub ip_pool: NameOrId,
@@ -6337,12 +8319,23 @@ pub struct InternetGatewayIpPoolCreate {
 
 impl InternetGatewayIpPoolCreate {
     pub fn builder() -> builder::InternetGatewayIpPoolCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct InternetGatewayIpPoolResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<InternetGatewayIpPool>,
@@ -6353,12 +8346,23 @@ pub struct InternetGatewayIpPoolResultsPage {
 
 impl InternetGatewayIpPoolResultsPage {
     pub fn builder() -> builder::InternetGatewayIpPoolResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct InternetGatewayResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<InternetGateway>,
@@ -6369,16 +8373,55 @@ pub struct InternetGatewayResultsPage {
 
 impl InternetGatewayResultsPage {
     pub fn builder() -> builder::InternetGatewayResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// `IpNet`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(untagged)]
 pub enum IpNet {
     V4(Ipv4Net),
     V6(Ipv6Net),
+}
+
+impl ::std::convert::From<Ipv4Net> for IpNet {
+    fn from(value: Ipv4Net) -> Self {
+        Self::V4(value)
+    }
+}
+
+impl ::std::convert::From<Ipv6Net> for IpNet {
+    fn from(value: Ipv6Net) -> Self {
+        Self::V6(value)
+    }
+}
+
+impl ::std::convert::TryFrom<&str> for IpNet {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for IpNet {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
 }
 
 impl ::std::fmt::Display for IpNet {
@@ -6403,36 +8446,19 @@ impl ::std::str::FromStr for IpNet {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for IpNet {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for IpNet {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::From<Ipv4Net> for IpNet {
-    fn from(value: Ipv4Net) -> Self {
-        Self::V4(value)
-    }
-}
-
-impl ::std::convert::From<Ipv6Net> for IpNet {
-    fn from(value: Ipv6Net) -> Self {
-        Self::V6(value)
-    }
-}
-
 /// A collection of IP ranges.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct IpPool {
     /// What this pool is currently assigned to.
     pub assignment: IpPoolAssignment,
@@ -6454,19 +8480,31 @@ pub struct IpPool {
 
 impl IpPool {
     pub fn builder() -> builder::IpPool {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Body parameters for reassigning an IP pool.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct IpPoolAssignParam {
     pub assignment: IpPoolAssignment,
 }
 
 impl IpPoolAssignParam {
     pub fn builder() -> builder::IpPoolAssignParam {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -6493,6 +8531,22 @@ pub enum IpPoolAssignment {
     SystemServices,
 }
 
+impl ::std::convert::TryFrom<&str> for IpPoolAssignment {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for IpPoolAssignment {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for IpPoolAssignment {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -6513,22 +8567,6 @@ impl ::std::str::FromStr for IpPoolAssignment {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for IpPoolAssignment {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for IpPoolAssignment {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// Create-time parameters for an `IpPool`.
 ///
 /// For multicast pools, all ranges must be either Any-Source Multicast (ASM) or
@@ -6537,7 +8575,18 @@ impl ::std::convert::TryFrom<::std::string::String> for IpPoolAssignment {
 ///
 /// ASM: IPv4 addresses outside 232.0.0.0/8, IPv6 addresses with flag field != 3
 /// SSM: IPv4 addresses in 232.0.0.0/8, IPv6 addresses with flag field = 3
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct IpPoolCreate {
     /// What this pool is assigned to (defaults to Silos).
     #[serde(default = "defaults::ip_pool_create_assignment")]
@@ -6556,12 +8605,23 @@ pub struct IpPoolCreate {
 
 impl IpPoolCreate {
     pub fn builder() -> builder::IpPoolCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// `IpPoolLinkSilo`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct IpPoolLinkSilo {
     /// When a pool is the default for a silo, floating IPs and instance
     /// ephemeral IPs will come from that pool when no other pool is specified.
@@ -6575,12 +8635,23 @@ pub struct IpPoolLinkSilo {
 
 impl IpPoolLinkSilo {
     pub fn builder() -> builder::IpPoolLinkSilo {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// `IpPoolRange`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct IpPoolRange {
     pub id: ::uuid::Uuid,
     pub ip_pool_id: ::uuid::Uuid,
@@ -6590,12 +8661,23 @@ pub struct IpPoolRange {
 
 impl IpPoolRange {
     pub fn builder() -> builder::IpPoolRange {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct IpPoolRangeResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<IpPoolRange>,
@@ -6606,12 +8688,23 @@ pub struct IpPoolRangeResultsPage {
 
 impl IpPoolRangeResultsPage {
     pub fn builder() -> builder::IpPoolRangeResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct IpPoolResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<IpPool>,
@@ -6622,13 +8715,24 @@ pub struct IpPoolResultsPage {
 
 impl IpPoolResultsPage {
     pub fn builder() -> builder::IpPoolResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A link between an IP pool and a silo that allows one to allocate IPs from
 /// the pool within the silo
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct IpPoolSiloLink {
     pub ip_pool_id: ::uuid::Uuid,
     /// When a pool is the default for a silo, floating IPs and instance
@@ -6643,12 +8747,23 @@ pub struct IpPoolSiloLink {
 
 impl IpPoolSiloLink {
     pub fn builder() -> builder::IpPoolSiloLink {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct IpPoolSiloLinkResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<IpPoolSiloLink>,
@@ -6659,12 +8774,24 @@ pub struct IpPoolSiloLinkResultsPage {
 
 impl IpPoolSiloLinkResultsPage {
     pub fn builder() -> builder::IpPoolSiloLinkResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// `IpPoolSiloUpdate`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct IpPoolSiloUpdate {
     /// When a pool is the default for a silo, floating IPs and instance
     /// ephemeral IPs will come from that pool when no other pool is specified.
@@ -6679,7 +8806,7 @@ pub struct IpPoolSiloUpdate {
 
 impl IpPoolSiloUpdate {
     pub fn builder() -> builder::IpPoolSiloUpdate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -6708,6 +8835,22 @@ pub enum IpPoolType {
     Multicast,
 }
 
+impl ::std::convert::TryFrom<&str> for IpPoolType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for IpPoolType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for IpPoolType {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -6728,25 +8871,19 @@ impl ::std::str::FromStr for IpPoolType {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for IpPoolType {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for IpPoolType {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// Parameters for updating an IP Pool
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 pub struct IpPoolUpdate {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -6757,7 +8894,7 @@ pub struct IpPoolUpdate {
 
 impl IpPoolUpdate {
     pub fn builder() -> builder::IpPoolUpdate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -6769,7 +8906,16 @@ impl IpPoolUpdate {
 /// very large IP Pools (> 2**53 addresses), integer precision will be lost, in
 /// exchange for representing the entire range. In such a case the pool still
 /// has many available addresses.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct IpPoolUtilization {
     /// The total number of addresses in the pool.
     pub capacity: f64,
@@ -6779,12 +8925,23 @@ pub struct IpPoolUtilization {
 
 impl IpPoolUtilization {
     pub fn builder() -> builder::IpPoolUtilization {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// `IpRange`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(untagged)]
 pub enum IpRange {
     V4(Ipv4Range),
@@ -6824,6 +8981,22 @@ pub enum IpVersion {
     V6,
 }
 
+impl ::std::convert::TryFrom<&str> for IpVersion {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for IpVersion {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for IpVersion {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -6844,24 +9017,19 @@ impl ::std::str::FromStr for IpVersion {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for IpVersion {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for IpVersion {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// How a VPC-private IP address is assigned to a network interface.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type", content = "value")]
 pub enum Ipv4Assignment {
     /// Automatically assign an IP address from the VPC Subnet.
@@ -6884,7 +9052,7 @@ impl ::std::convert::From<::std::net::Ipv4Addr> for Ipv4Assignment {
 pub struct Ipv4Net(::std::string::String);
 impl ::std::ops::Deref for Ipv4Net {
     type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -6892,13 +9060,6 @@ impl ::std::ops::Deref for Ipv4Net {
 impl ::std::convert::From<Ipv4Net> for ::std::string::String {
     fn from(value: Ipv4Net) -> Self {
         value.0
-    }
-}
-
-impl ::std::str::FromStr for Ipv4Net {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        ::std::convert::TryFrom::try_from(value)
     }
 }
 
@@ -6936,6 +9097,19 @@ impl ::std::convert::TryFrom<::std::string::String> for Ipv4Net {
     }
 }
 
+impl ::std::fmt::Display for Ipv4Net {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
+impl ::std::str::FromStr for Ipv4Net {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        ::std::convert::TryFrom::try_from(value)
+    }
+}
+
 impl<'de> ::serde::Deserialize<'de> for Ipv4Net {
     fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
     where
@@ -6949,26 +9123,40 @@ impl<'de> ::serde::Deserialize<'de> for Ipv4Net {
 }
 
 impl ::schemars::JsonSchema for Ipv4Net {
-    fn schema_name() -> ::std::string::String {
-        "Ipv4Net".to_string()
+    fn schema_name() -> ::std::borrow::Cow<'static, str> {
+        ::std::borrow::Cow::Borrowed("Ipv4Net")
     }
 
-    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
-        let mut schema =
-            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
-        schema.string().pattern = ::std::option::Option::Some(
-            "^(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\\.\
-             ){3}([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])/([0-9]|1[0-9]|2[0-9]|3[0-2])$"
-                .to_string(),
+    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
+        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
+        schema.insert(
+            "pattern".to_string(),
+            ::serde_json::Value::String(
+                "^(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\\.\
+                 ){3}([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])/\
+                 ([0-9]|1[0-9]|2[0-9]|3[0-2])$"
+                    .to_string(),
+            ),
         );
-        schema.into()
+        schema
     }
 }
 
 /// A non-decreasing IPv4 address range, inclusive of both ends.
 ///
 /// The first address must be less than or equal to the last address.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Ipv4Range {
     pub first: ::std::net::Ipv4Addr,
     pub last: ::std::net::Ipv4Addr,
@@ -6976,12 +9164,23 @@ pub struct Ipv4Range {
 
 impl Ipv4Range {
     pub fn builder() -> builder::Ipv4Range {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// How a VPC-private IP address is assigned to a network interface.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type", content = "value")]
 pub enum Ipv6Assignment {
     /// Automatically assign an IP address from the VPC Subnet.
@@ -7004,7 +9203,7 @@ impl ::std::convert::From<::std::net::Ipv6Addr> for Ipv6Assignment {
 pub struct Ipv6Net(::std::string::String);
 impl ::std::ops::Deref for Ipv6Net {
     type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -7012,13 +9211,6 @@ impl ::std::ops::Deref for Ipv6Net {
 impl ::std::convert::From<Ipv6Net> for ::std::string::String {
     fn from(value: Ipv6Net) -> Self {
         value.0
-    }
-}
-
-impl ::std::str::FromStr for Ipv6Net {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        ::std::convert::TryFrom::try_from(value)
     }
 }
 
@@ -7071,6 +9263,19 @@ impl ::std::convert::TryFrom<::std::string::String> for Ipv6Net {
     }
 }
 
+impl ::std::fmt::Display for Ipv6Net {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
+impl ::std::str::FromStr for Ipv6Net {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        ::std::convert::TryFrom::try_from(value)
+    }
+}
+
 impl<'de> ::serde::Deserialize<'de> for Ipv6Net {
     fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
     where
@@ -7084,33 +9289,47 @@ impl<'de> ::serde::Deserialize<'de> for Ipv6Net {
 }
 
 impl ::schemars::JsonSchema for Ipv6Net {
-    fn schema_name() -> ::std::string::String {
-        "Ipv6Net".to_string()
+    fn schema_name() -> ::std::borrow::Cow<'static, str> {
+        ::std::borrow::Cow::Borrowed("Ipv6Net")
     }
 
-    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
-        let mut schema =
-            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
-        schema.string().pattern = ::std::option::Option::Some(
-            "^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,\
-             4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,\
-             2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:\
-             [0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,\
-             5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:\
-             [0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,\
-             1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,\
-             1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,\
-             3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))\\/([0-9]|[1-9][0-9]|1[0-1][0-9]|12[0-8])$"
-                .to_string(),
+    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
+        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
+        schema.insert(
+            "pattern".to_string(),
+            ::serde_json::Value::String(
+                "^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:\
+                 |([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:\
+                 [0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,\
+                 3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:\
+                 [0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:\
+                 [0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:\
+                 0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,\
+                 3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:\
+                 ((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,3}(25[0-5]|(2[0-4]|1{0,\
+                 1}[0-9]){0,1}[0-9]))\\/([0-9]|[1-9][0-9]|1[0-1][0-9]|12[0-8])$"
+                    .to_string(),
+            ),
         );
-        schema.into()
+        schema
     }
 }
 
 /// A non-decreasing IPv6 address range, inclusive of both ends.
 ///
 /// The first address must be less than or equal to the last address.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Ipv6Range {
     pub first: ::std::net::Ipv6Addr,
     pub last: ::std::net::Ipv6Addr,
@@ -7118,7 +9337,7 @@ pub struct Ipv6Range {
 
 impl Ipv6Range {
     pub fn builder() -> builder::Ipv6Range {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -7129,7 +9348,7 @@ impl Ipv6Range {
 pub struct L4PortRange(::std::string::String);
 impl ::std::ops::Deref for L4PortRange {
     type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -7140,22 +9359,15 @@ impl ::std::convert::From<L4PortRange> for ::std::string::String {
     }
 }
 
-impl ::std::str::FromStr for L4PortRange {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        ::std::convert::TryFrom::try_from(value)
-    }
-}
-
 impl ::std::convert::TryFrom<&str> for L4PortRange {
     type Error = self::error::ConversionError;
     fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 11usize {
-            return Err("longer than 11 characters".into());
-        }
-
         if value.chars().count() < 1usize {
             return Err("shorter than 1 characters".into());
+        }
+
+        if value.chars().count() > 11usize {
+            return Err("longer than 11 characters".into());
         }
 
         static PATTERN: ::std::sync::LazyLock<::regress::Regex> =
@@ -7179,6 +9391,19 @@ impl ::std::convert::TryFrom<::std::string::String> for L4PortRange {
     }
 }
 
+impl ::std::fmt::Display for L4PortRange {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
+impl ::std::str::FromStr for L4PortRange {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        ::std::convert::TryFrom::try_from(value)
+    }
+}
+
 impl<'de> ::serde::Deserialize<'de> for L4PortRange {
     fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
     where
@@ -7192,23 +9417,41 @@ impl<'de> ::serde::Deserialize<'de> for L4PortRange {
 }
 
 impl ::schemars::JsonSchema for L4PortRange {
-    fn schema_name() -> ::std::string::String {
-        "L4PortRange".to_string()
+    fn schema_name() -> ::std::borrow::Cow<'static, str> {
+        ::std::borrow::Cow::Borrowed("L4PortRange")
     }
 
-    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
-        let mut schema =
-            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
-        schema.string().min_length = ::std::option::Option::Some(1u32);
-        schema.string().max_length = ::std::option::Option::Some(11u32);
-        schema.string().pattern =
-            ::std::option::Option::Some("^[0-9]{1,5}(-[0-9]{1,5})?$".to_string());
-        schema.into()
+    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
+        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
+        schema.insert(
+            "minLength".to_string(),
+            ::serde_json::Value::Number(::serde_json::Number::from(1i64)),
+        );
+        schema.insert(
+            "maxLength".to_string(),
+            ::serde_json::Value::Number(::serde_json::Number::from(11i64)),
+        );
+        schema.insert(
+            "pattern".to_string(),
+            ::serde_json::Value::String("^[0-9]{1,5}(-[0-9]{1,5})?$".to_string()),
+        );
+        schema
     }
 }
 
 /// Switch link configuration.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct LinkConfigCreate {
     /// Whether or not to set autonegotiation.
     pub autoneg: bool,
@@ -7233,7 +9476,7 @@ pub struct LinkConfigCreate {
 
 impl LinkConfigCreate {
     pub fn builder() -> builder::LinkConfigCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -7263,6 +9506,22 @@ pub enum LinkFec {
     Rs,
 }
 
+impl ::std::convert::TryFrom<&str> for LinkFec {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for LinkFec {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for LinkFec {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -7282,22 +9541,6 @@ impl ::std::str::FromStr for LinkFec {
             "rs" => Ok(Self::Rs),
             _ => Err("invalid value".into()),
         }
-    }
-}
-
-impl ::std::convert::TryFrom<&str> for LinkFec {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for LinkFec {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
     }
 }
 
@@ -7345,6 +9588,22 @@ pub enum LinkSpeed {
     Speed400G,
 }
 
+impl ::std::convert::TryFrom<&str> for LinkSpeed {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for LinkSpeed {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for LinkSpeed {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -7379,24 +9638,19 @@ impl ::std::str::FromStr for LinkSpeed {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for LinkSpeed {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for LinkSpeed {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// A link layer discovery protocol (LLDP) service configuration.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct LldpLinkConfig {
     /// The LLDP chassis identifier TLV.
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -7424,12 +9678,23 @@ pub struct LldpLinkConfig {
 
 impl LldpLinkConfig {
     pub fn builder() -> builder::LldpLinkConfig {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// The LLDP configuration associated with a port.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct LldpLinkConfigCreate {
     /// The LLDP chassis identifier TLV.
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -7455,7 +9720,7 @@ pub struct LldpLinkConfigCreate {
 
 impl LldpLinkConfigCreate {
     pub fn builder() -> builder::LldpLinkConfigCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -7463,7 +9728,18 @@ impl LldpLinkConfigCreate {
 /// connected to a switch port.  This structure contains both metadata about
 /// when and where the neighbor was seen, as well as the specific information
 /// the neighbor was advertising.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct LldpNeighbor {
     /// The LLDP chassis identifier advertised by the neighbor
     pub chassis_id: ::std::string::String,
@@ -7490,12 +9766,23 @@ pub struct LldpNeighbor {
 
 impl LldpNeighbor {
     pub fn builder() -> builder::LldpNeighbor {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct LldpNeighborResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<LldpNeighbor>,
@@ -7506,13 +9793,24 @@ pub struct LldpNeighborResultsPage {
 
 impl LldpNeighborResultsPage {
     pub fn builder() -> builder::LldpNeighborResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A loopback address is an address that is assigned to a rack switch but is
 /// not associated with any particular port.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct LoopbackAddress {
     /// The loopback IP address and prefix length.
     pub address: IpNet,
@@ -7529,12 +9827,23 @@ pub struct LoopbackAddress {
 
 impl LoopbackAddress {
     pub fn builder() -> builder::LoopbackAddress {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Parameters for creating a loopback address on a particular rack switch.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct LoopbackAddressCreate {
     /// The address to create.
     pub address: ::std::net::IpAddr,
@@ -7558,12 +9867,23 @@ pub struct LoopbackAddressCreate {
 
 impl LoopbackAddressCreate {
     pub fn builder() -> builder::LoopbackAddressCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct LoopbackAddressResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<LoopbackAddress>,
@@ -7574,7 +9894,7 @@ pub struct LoopbackAddressResultsPage {
 
 impl LoopbackAddressResultsPage {
     pub fn builder() -> builder::LoopbackAddressResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -7584,7 +9904,7 @@ impl LoopbackAddressResultsPage {
 pub struct MacAddr(::std::string::String);
 impl ::std::ops::Deref for MacAddr {
     type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -7595,22 +9915,15 @@ impl ::std::convert::From<MacAddr> for ::std::string::String {
     }
 }
 
-impl ::std::str::FromStr for MacAddr {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        ::std::convert::TryFrom::try_from(value)
-    }
-}
-
 impl ::std::convert::TryFrom<&str> for MacAddr {
     type Error = self::error::ConversionError;
     fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 17usize {
-            return Err("longer than 17 characters".into());
-        }
-
         if value.chars().count() < 5usize {
             return Err("shorter than 5 characters".into());
+        }
+
+        if value.chars().count() > 17usize {
+            return Err("longer than 17 characters".into());
         }
 
         static PATTERN: ::std::sync::LazyLock<::regress::Regex> =
@@ -7637,6 +9950,19 @@ impl ::std::convert::TryFrom<::std::string::String> for MacAddr {
     }
 }
 
+impl ::std::fmt::Display for MacAddr {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
+impl ::std::str::FromStr for MacAddr {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        ::std::convert::TryFrom::try_from(value)
+    }
+}
+
 impl<'de> ::serde::Deserialize<'de> for MacAddr {
     fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
     where
@@ -7650,23 +9976,41 @@ impl<'de> ::serde::Deserialize<'de> for MacAddr {
 }
 
 impl ::schemars::JsonSchema for MacAddr {
-    fn schema_name() -> ::std::string::String {
-        "MacAddr".to_string()
+    fn schema_name() -> ::std::borrow::Cow<'static, str> {
+        ::std::borrow::Cow::Borrowed("MacAddr")
     }
 
-    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
-        let mut schema =
-            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
-        schema.string().min_length = ::std::option::Option::Some(5u32);
-        schema.string().max_length = ::std::option::Option::Some(17u32);
-        schema.string().pattern =
-            ::std::option::Option::Some("^([0-9a-fA-F]{0,2}:){5}[0-9a-fA-F]{0,2}$".to_string());
-        schema.into()
+    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
+        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
+        schema.insert(
+            "minLength".to_string(),
+            ::serde_json::Value::Number(::serde_json::Number::from(5i64)),
+        );
+        schema.insert(
+            "maxLength".to_string(),
+            ::serde_json::Value::Number(::serde_json::Number::from(17i64)),
+        );
+        schema.insert(
+            "pattern".to_string(),
+            ::serde_json::Value::String("^([0-9a-fA-F]{0,2}:){5}[0-9a-fA-F]{0,2}$".to_string()),
+        );
+        schema
     }
 }
 
 /// `ManagementAddress`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ManagementAddress {
     pub addr: NetworkAddress,
     pub interface_num: InterfaceNum,
@@ -7676,17 +10020,29 @@ pub struct ManagementAddress {
 
 impl ManagementAddress {
     pub fn builder() -> builder::ManagementAddress {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// `MaxPathConfig`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(transparent)]
 pub struct MaxPathConfig(pub ::std::num::NonZeroU8);
 impl ::std::ops::Deref for MaxPathConfig {
     type Target = ::std::num::NonZeroU8;
-    fn deref(&self) -> &::std::num::NonZeroU8 {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -7717,7 +10073,15 @@ impl ::std::str::FromStr for MaxPathConfig {
 }
 
 /// A `Measurement` is a timestamped datum from a single metric
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Measurement {
     pub datum: Datum,
     pub timestamp: ::chrono::DateTime<::chrono::offset::Utc>,
@@ -7725,12 +10089,20 @@ pub struct Measurement {
 
 impl Measurement {
     pub fn builder() -> builder::Measurement {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct MeasurementResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<Measurement>,
@@ -7741,7 +10113,7 @@ pub struct MeasurementResultsPage {
 
 impl MeasurementResultsPage {
     pub fn builder() -> builder::MeasurementResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -7771,6 +10143,22 @@ pub enum MetricType {
     Cumulative,
 }
 
+impl ::std::convert::TryFrom<&str> for MetricType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for MetricType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for MetricType {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -7793,24 +10181,19 @@ impl ::std::str::FromStr for MetricType {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for MetricType {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for MetricType {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// `MissingDatum`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct MissingDatum {
     pub datum_type: DatumType,
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -7819,12 +10202,23 @@ pub struct MissingDatum {
 
 impl MissingDatum {
     pub fn builder() -> builder::MissingDatum {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// View of a Multicast Group
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct MulticastGroup {
     /// Human-readable free-form text about a resource
     pub description: ::std::string::String,
@@ -7859,7 +10253,7 @@ pub struct MulticastGroup {
 
 impl MulticastGroup {
     pub fn builder() -> builder::MulticastGroup {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -7869,6 +10263,7 @@ impl MulticastGroup {
     :: serde :: Serialize,
     Clone,
     Debug,
+    Default,
     Eq,
     Hash,
     Ord,
@@ -7880,7 +10275,7 @@ impl MulticastGroup {
 pub struct MulticastGroupIdentifier(pub ::std::string::String);
 impl ::std::ops::Deref for MulticastGroupIdentifier {
     type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -7914,7 +10309,18 @@ impl ::std::str::FromStr for MulticastGroupIdentifier {
 ///
 /// Used in `InstanceCreate` and `InstanceUpdate` to specify multicast group
 /// membership along with per-member source IP configuration.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct MulticastGroupJoinSpec {
     /// The multicast group to join, specified by name, UUID, or IP address.
     pub group: MulticastGroupIdentifier,
@@ -7930,12 +10336,23 @@ pub struct MulticastGroupJoinSpec {
 
 impl MulticastGroupJoinSpec {
     pub fn builder() -> builder::MulticastGroupJoinSpec {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// View of a Multicast Group Member (instance belonging to a multicast group)
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct MulticastGroupMember {
     /// Human-readable free-form text about a resource
     pub description: ::std::string::String,
@@ -7965,12 +10382,23 @@ pub struct MulticastGroupMember {
 
 impl MulticastGroupMember {
     pub fn builder() -> builder::MulticastGroupMember {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct MulticastGroupMemberResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<MulticastGroupMember>,
@@ -7981,12 +10409,23 @@ pub struct MulticastGroupMemberResultsPage {
 
 impl MulticastGroupMemberResultsPage {
     pub fn builder() -> builder::MulticastGroupMemberResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct MulticastGroupResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<MulticastGroup>,
@@ -7997,7 +10436,7 @@ pub struct MulticastGroupResultsPage {
 
 impl MulticastGroupResultsPage {
     pub fn builder() -> builder::MulticastGroupResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -8010,7 +10449,7 @@ impl MulticastGroupResultsPage {
 pub struct Name(::std::string::String);
 impl ::std::ops::Deref for Name {
     type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -8021,22 +10460,15 @@ impl ::std::convert::From<Name> for ::std::string::String {
     }
 }
 
-impl ::std::str::FromStr for Name {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        ::std::convert::TryFrom::try_from(value)
-    }
-}
-
 impl ::std::convert::TryFrom<&str> for Name {
     type Error = self::error::ConversionError;
     fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 63usize {
-            return Err("longer than 63 characters".into());
-        }
-
         if value.chars().count() < 1usize {
             return Err("shorter than 1 characters".into());
+        }
+
+        if value.chars().count() > 63usize {
+            return Err("longer than 63 characters".into());
         }
 
         static PATTERN: ::std::sync::LazyLock<::regress::Regex> = ::std::sync::LazyLock::new(
@@ -8061,6 +10493,19 @@ impl ::std::convert::TryFrom<::std::string::String> for Name {
     }
 }
 
+impl ::std::fmt::Display for Name {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
+impl ::std::str::FromStr for Name {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        ::std::convert::TryFrom::try_from(value)
+    }
+}
+
 impl<'de> ::serde::Deserialize<'de> for Name {
     fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
     where
@@ -8074,26 +10519,70 @@ impl<'de> ::serde::Deserialize<'de> for Name {
 }
 
 impl ::schemars::JsonSchema for Name {
-    fn schema_name() -> ::std::string::String {
-        "Name".to_string()
+    fn schema_name() -> ::std::borrow::Cow<'static, str> {
+        ::std::borrow::Cow::Borrowed("Name")
     }
 
-    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
-        let mut schema =
-            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
-        schema.string().min_length = ::std::option::Option::Some(1u32);
-        schema.string().max_length = ::std::option::Option::Some(63u32);
-        schema . string () . pattern = :: std :: option :: Option :: Some ("^(?![0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$)^[a-z]([a-zA-Z0-9-]*[a-zA-Z0-9]+)?$" . to_string ()) ;
-        schema.into()
+    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
+        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
+        schema.insert(
+            "minLength".to_string(),
+            ::serde_json::Value::Number(::serde_json::Number::from(1i64)),
+        );
+        schema.insert(
+            "maxLength".to_string(),
+            ::serde_json::Value::Number(::serde_json::Number::from(63i64)),
+        );
+        schema . insert ("pattern" . to_string () , :: serde_json :: Value :: String ("^(?![0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$)^[a-z]([a-zA-Z0-9-]*[a-zA-Z0-9]+)?$" . to_string ())) ;
+        schema
     }
 }
 
 /// `NameOrId`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(untagged)]
 pub enum NameOrId {
     Id(::uuid::Uuid),
     Name(Name),
+}
+
+impl ::std::convert::From<::uuid::Uuid> for NameOrId {
+    fn from(value: ::uuid::Uuid) -> Self {
+        Self::Id(value)
+    }
+}
+
+impl ::std::convert::From<Name> for NameOrId {
+    fn from(value: Name) -> Self {
+        Self::Name(value)
+    }
+}
+
+impl ::std::convert::TryFrom<&str> for NameOrId {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for NameOrId {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
 }
 
 impl ::std::fmt::Display for NameOrId {
@@ -8115,34 +10604,6 @@ impl ::std::str::FromStr for NameOrId {
         } else {
             Err("string conversion failed for all variants".into())
         }
-    }
-}
-
-impl ::std::convert::TryFrom<&str> for NameOrId {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for NameOrId {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::From<::uuid::Uuid> for NameOrId {
-    fn from(value: ::uuid::Uuid) -> Self {
-        Self::Id(value)
-    }
-}
-
-impl ::std::convert::From<Name> for NameOrId {
-    fn from(value: Name) -> Self {
-        Self::Name(value)
     }
 }
 
@@ -8172,6 +10633,22 @@ pub enum NameOrIdSortMode {
     IdAscending,
 }
 
+impl ::std::convert::TryFrom<&str> for NameOrIdSortMode {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for NameOrIdSortMode {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for NameOrIdSortMode {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -8191,22 +10668,6 @@ impl ::std::str::FromStr for NameOrIdSortMode {
             "id_ascending" => Ok(Self::IdAscending),
             _ => Err("invalid value".into()),
         }
-    }
-}
-
-impl ::std::convert::TryFrom<&str> for NameOrIdSortMode {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for NameOrIdSortMode {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
     }
 }
 
@@ -8232,6 +10693,22 @@ pub enum NameSortMode {
     NameAscending,
 }
 
+impl ::std::convert::TryFrom<&str> for NameSortMode {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for NameSortMode {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for NameSortMode {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -8250,24 +10727,19 @@ impl ::std::str::FromStr for NameSortMode {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for NameSortMode {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for NameSortMode {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// `NetworkAddress`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub enum NetworkAddress {
     #[serde(rename = "ip_addr")]
     IpAddr(::std::net::IpAddr),
@@ -8288,7 +10760,18 @@ impl ::std::convert::From<::std::vec::Vec<u8>> for NetworkAddress {
 }
 
 /// Information required to construct a virtual network interface
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct NetworkInterface {
     pub id: ::uuid::Uuid,
     pub ip_config: PrivateIpConfig,
@@ -8302,12 +10785,23 @@ pub struct NetworkInterface {
 
 impl NetworkInterface {
     pub fn builder() -> builder::NetworkInterface {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// The type of network interface
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type", content = "id")]
 pub enum NetworkInterfaceKind {
     /// A vNIC attached to a guest instance
@@ -8327,7 +10821,18 @@ pub enum NetworkInterfaceKind {
 /// misleading. (It should not be incorrect. However, the system is often
 /// waiting for multiple things to happen and the one reported here may not
 /// always be the most salient.)
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct OperatorNotes {
     /// What the system is doing at a high level
     pub status: OperatorStatus,
@@ -8351,7 +10856,7 @@ pub struct OperatorNotes {
 
 impl OperatorNotes {
     pub fn builder() -> builder::OperatorNotes {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -8391,6 +10896,22 @@ pub enum OperatorStatus {
     Unknown,
 }
 
+impl ::std::convert::TryFrom<&str> for OperatorStatus {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for OperatorStatus {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for OperatorStatus {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -8417,24 +10938,10 @@ impl ::std::str::FromStr for OperatorStatus {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for OperatorStatus {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for OperatorStatus {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// The result of a successful OxQL query.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, PartialEq, schemars :: JsonSchema,
+)]
 pub struct OxqlQueryResult {
     /// Tables resulting from the query, each containing timeseries.
     pub tables: ::std::vec::Vec<OxqlTable>,
@@ -8442,7 +10949,7 @@ pub struct OxqlQueryResult {
 
 impl OxqlQueryResult {
     pub fn builder() -> builder::OxqlQueryResult {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -8451,7 +10958,9 @@ impl OxqlQueryResult {
 /// A table is the result of an OxQL query. It contains a name, usually the name
 /// of the timeseries schema from which the data is derived, and any number of
 /// timeseries, which contain the actual data.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, PartialEq, schemars :: JsonSchema,
+)]
 pub struct OxqlTable {
     /// The name of the table.
     pub name: ::std::string::String,
@@ -8461,7 +10970,7 @@ pub struct OxqlTable {
 
 impl OxqlTable {
     pub fn builder() -> builder::OxqlTable {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -8486,6 +10995,22 @@ pub enum PaginationOrder {
     Descending,
 }
 
+impl ::std::convert::TryFrom<&str> for PaginationOrder {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for PaginationOrder {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for PaginationOrder {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -8506,29 +11031,13 @@ impl ::std::str::FromStr for PaginationOrder {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for PaginationOrder {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for PaginationOrder {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// Passwords may be subject to additional constraints.
 #[derive(:: serde :: Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct Password(::std::string::String);
 impl ::std::ops::Deref for Password {
     type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -8536,13 +11045,6 @@ impl ::std::ops::Deref for Password {
 impl ::std::convert::From<Password> for ::std::string::String {
     fn from(value: Password) -> Self {
         value.0
-    }
-}
-
-impl ::std::str::FromStr for Password {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        ::std::convert::TryFrom::try_from(value)
     }
 }
 
@@ -8566,6 +11068,19 @@ impl ::std::convert::TryFrom<::std::string::String> for Password {
     }
 }
 
+impl ::std::fmt::Display for Password {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
+impl ::std::str::FromStr for Password {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        ::std::convert::TryFrom::try_from(value)
+    }
+}
+
 impl<'de> ::serde::Deserialize<'de> for Password {
     fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
     where
@@ -8579,15 +11094,17 @@ impl<'de> ::serde::Deserialize<'de> for Password {
 }
 
 impl ::schemars::JsonSchema for Password {
-    fn schema_name() -> ::std::string::String {
-        "Password".to_string()
+    fn schema_name() -> ::std::borrow::Cow<'static, str> {
+        ::std::borrow::Cow::Borrowed("Password")
     }
 
-    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
-        let mut schema =
-            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
-        schema.string().max_length = ::std::option::Option::Some(512u32);
-        schema.into()
+    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
+        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
+        schema.insert(
+            "maxLength".to_string(),
+            ::serde_json::Value::Number(::serde_json::Number::from(512i64)),
+        );
+        schema
     }
 }
 
@@ -8595,7 +11112,18 @@ impl ::schemars::JsonSchema for Password {
 ///
 /// Physical disks reside in a particular sled and are used to store both
 /// Instance Disk data as well as internal metadata.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct PhysicalDisk {
     pub form_factor: PhysicalDiskKind,
     /// Unique, immutable, system-controlled identifier for each resource
@@ -8618,12 +11146,23 @@ pub struct PhysicalDisk {
 
 impl PhysicalDisk {
     pub fn builder() -> builder::PhysicalDisk {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A request to adopt a physical disk into the control plane
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct PhysicalDiskAdoptionRequest {
     pub disk_id: PhysicalDiskManufacturerIdentity,
     pub id: PhysicalDiskAdoptionRequestUuid,
@@ -8632,12 +11171,23 @@ pub struct PhysicalDiskAdoptionRequest {
 
 impl PhysicalDiskAdoptionRequest {
     pub fn builder() -> builder::PhysicalDiskAdoptionRequest {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct PhysicalDiskAdoptionRequestResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<PhysicalDiskAdoptionRequest>,
@@ -8648,17 +11198,28 @@ pub struct PhysicalDiskAdoptionRequestResultsPage {
 
 impl PhysicalDiskAdoptionRequestResultsPage {
     pub fn builder() -> builder::PhysicalDiskAdoptionRequestResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// `PhysicalDiskAdoptionRequestUuid`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(transparent)]
 pub struct PhysicalDiskAdoptionRequestUuid(pub ::uuid::Uuid);
 impl ::std::ops::Deref for PhysicalDiskAdoptionRequestUuid {
     type Target = ::uuid::Uuid;
-    fn deref(&self) -> &::uuid::Uuid {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -8709,6 +11270,22 @@ pub enum PhysicalDiskKind {
     U2,
 }
 
+impl ::std::convert::TryFrom<&str> for PhysicalDiskKind {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for PhysicalDiskKind {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for PhysicalDiskKind {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -8729,24 +11306,19 @@ impl ::std::str::FromStr for PhysicalDiskKind {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for PhysicalDiskKind {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for PhysicalDiskKind {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// The unique identity of a physical disk provided by the manufacturer
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct PhysicalDiskManufacturerIdentity {
     pub model: ::std::string::String,
     pub serial: ::std::string::String,
@@ -8755,7 +11327,7 @@ pub struct PhysicalDiskManufacturerIdentity {
 
 impl PhysicalDiskManufacturerIdentity {
     pub fn builder() -> builder::PhysicalDiskManufacturerIdentity {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -8790,6 +11362,22 @@ pub enum PhysicalDiskPolicy {
     Expunged,
 }
 
+impl ::std::convert::TryFrom<&str> for PhysicalDiskPolicy {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for PhysicalDiskPolicy {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for PhysicalDiskPolicy {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -8810,24 +11398,19 @@ impl ::std::str::FromStr for PhysicalDiskPolicy {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for PhysicalDiskPolicy {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for PhysicalDiskPolicy {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct PhysicalDiskResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<PhysicalDisk>,
@@ -8838,7 +11421,7 @@ pub struct PhysicalDiskResultsPage {
 
 impl PhysicalDiskResultsPage {
     pub fn builder() -> builder::PhysicalDiskResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -8869,6 +11452,22 @@ pub enum PhysicalDiskState {
     Decommissioned,
 }
 
+impl ::std::convert::TryFrom<&str> for PhysicalDiskState {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for PhysicalDiskState {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for PhysicalDiskState {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -8889,24 +11488,20 @@ impl ::std::str::FromStr for PhysicalDiskState {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for PhysicalDiskState {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for PhysicalDiskState {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// `Ping`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Ping {
     /// Whether the external API is reachable. Will always be Ok if the endpoint
     /// returns anything at all.
@@ -8915,7 +11510,7 @@ pub struct Ping {
 
 impl Ping {
     pub fn builder() -> builder::Ping {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -8938,6 +11533,22 @@ pub enum PingStatus {
     Ok,
 }
 
+impl ::std::convert::TryFrom<&str> for PingStatus {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for PingStatus {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for PingStatus {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -8956,24 +11567,16 @@ impl ::std::str::FromStr for PingStatus {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for PingStatus {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for PingStatus {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// Timepoints and values for one timeseries.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Points {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub start_times:
@@ -8984,12 +11587,23 @@ pub struct Points {
 
 impl Points {
     pub fn builder() -> builder::Points {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Specify which IP or external subnet pool to allocate from.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type")]
 pub enum PoolSelector {
     /// Use the specified pool by name or ID.
@@ -9009,7 +11623,18 @@ pub enum PoolSelector {
 }
 
 /// VPC-private IP address configuration for a network interface.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type", content = "value")]
 pub enum PrivateIpConfig {
     /// The interface has only an IPv4 configuration.
@@ -9041,7 +11666,18 @@ impl ::std::convert::From<PrivateIpv6Config> for PrivateIpConfig {
 }
 
 /// The VPC-private IP stack for a network interface.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type", content = "value")]
 pub enum PrivateIpStack {
     /// The interface has only an IPv4 stack.
@@ -9071,7 +11707,18 @@ impl ::std::convert::From<PrivateIpv6Stack> for PrivateIpStack {
 }
 
 /// Create parameters for a network interface's IP stack.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type", content = "value")]
 pub enum PrivateIpStackCreate {
     /// The interface has only an IPv4 stack.
@@ -9101,7 +11748,18 @@ impl ::std::convert::From<PrivateIpv6StackCreate> for PrivateIpStackCreate {
 }
 
 /// VPC-private IPv4 configuration for a network interface.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct PrivateIpv4Config {
     /// VPC-private IP address.
     pub ip: ::std::net::Ipv4Addr,
@@ -9114,12 +11772,23 @@ pub struct PrivateIpv4Config {
 
 impl PrivateIpv4Config {
     pub fn builder() -> builder::PrivateIpv4Config {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// The VPC-private IPv4 stack for a network interface
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct PrivateIpv4Stack {
     /// The VPC-private IPv4 address for the interface.
     pub ip: ::std::net::Ipv4Addr,
@@ -9130,12 +11799,23 @@ pub struct PrivateIpv4Stack {
 
 impl PrivateIpv4Stack {
     pub fn builder() -> builder::PrivateIpv4Stack {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Configuration for a network interface's IPv4 addressing.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct PrivateIpv4StackCreate {
     /// The VPC-private address to assign to the interface.
     pub ip: Ipv4Assignment,
@@ -9146,12 +11826,23 @@ pub struct PrivateIpv4StackCreate {
 
 impl PrivateIpv4StackCreate {
     pub fn builder() -> builder::PrivateIpv4StackCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// VPC-private IPv6 configuration for a network interface.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct PrivateIpv6Config {
     /// VPC-private IP address.
     pub ip: ::std::net::Ipv6Addr,
@@ -9163,12 +11854,23 @@ pub struct PrivateIpv6Config {
 
 impl PrivateIpv6Config {
     pub fn builder() -> builder::PrivateIpv6Config {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// The VPC-private IPv6 stack for a network interface
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct PrivateIpv6Stack {
     /// The VPC-private IPv6 address for the interface.
     pub ip: ::std::net::Ipv6Addr,
@@ -9179,12 +11881,23 @@ pub struct PrivateIpv6Stack {
 
 impl PrivateIpv6Stack {
     pub fn builder() -> builder::PrivateIpv6Stack {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Configuration for a network interface's IPv6 addressing.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct PrivateIpv6StackCreate {
     /// The VPC-private address to assign to the interface.
     pub ip: Ipv6Assignment,
@@ -9195,12 +11908,23 @@ pub struct PrivateIpv6StackCreate {
 
 impl PrivateIpv6StackCreate {
     pub fn builder() -> builder::PrivateIpv6StackCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A networking probe
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Probe {
     /// Human-readable free-form text about a resource
     pub description: ::std::string::String,
@@ -9217,12 +11941,23 @@ pub struct Probe {
 
 impl Probe {
     pub fn builder() -> builder::Probe {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Create time parameters for probes.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ProbeCreate {
     pub description: ::std::string::String,
     pub name: Name,
@@ -9234,12 +11969,23 @@ pub struct ProbeCreate {
 
 impl ProbeCreate {
     pub fn builder() -> builder::ProbeCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// `ProbeExternalIp`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ProbeExternalIp {
     pub first_port: u16,
     pub ip: ::std::net::IpAddr,
@@ -9249,7 +11995,7 @@ pub struct ProbeExternalIp {
 
 impl ProbeExternalIp {
     pub fn builder() -> builder::ProbeExternalIp {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -9276,6 +12022,22 @@ pub enum ProbeExternalIpKind {
     Ephemeral,
 }
 
+impl ::std::convert::TryFrom<&str> for ProbeExternalIpKind {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for ProbeExternalIpKind {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for ProbeExternalIpKind {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -9298,24 +12060,19 @@ impl ::std::str::FromStr for ProbeExternalIpKind {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for ProbeExternalIpKind {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for ProbeExternalIpKind {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// `ProbeInfo`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ProbeInfo {
     pub external_ips: ::std::vec::Vec<ProbeExternalIp>,
     pub id: ::uuid::Uuid,
@@ -9326,12 +12083,23 @@ pub struct ProbeInfo {
 
 impl ProbeInfo {
     pub fn builder() -> builder::ProbeInfo {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ProbeInfoResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<ProbeInfo>,
@@ -9342,7 +12110,7 @@ pub struct ProbeInfoResultsPage {
 
 impl ProbeInfoResultsPage {
     pub fn builder() -> builder::ProbeInfoResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -9383,7 +12151,18 @@ impl ProbeInfoResultsPage {
 /// diagnostic data for operators and Oxide support. Use the
 /// `problem_support_bundle_list` API endpoint to list the support bundles
 /// attached to a problem.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Problem {
     /// A description of any actions an operator should take in response to this
     /// problem.
@@ -9445,12 +12224,23 @@ pub struct Problem {
 
 impl Problem {
     pub fn builder() -> builder::Problem {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A resource impacted by a problem.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ProblemImpact {
     /// ID of the problem impacting this resource.
     pub problem_id: ::uuid::Uuid,
@@ -9480,12 +12270,23 @@ pub struct ProblemImpact {
 
 impl ProblemImpact {
     pub fn builder() -> builder::ProblemImpact {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ProblemImpactResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<ProblemImpact>,
@@ -9496,12 +12297,23 @@ pub struct ProblemImpactResultsPage {
 
 impl ProblemImpactResultsPage {
     pub fn builder() -> builder::ProblemImpactResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ProblemResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<Problem>,
@@ -9512,7 +12324,7 @@ pub struct ProblemResultsPage {
 
 impl ProblemResultsPage {
     pub fn builder() -> builder::ProblemResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -9544,6 +12356,22 @@ pub enum ProblemState {
     Resolved,
 }
 
+impl ::std::convert::TryFrom<&str> for ProblemState {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for ProblemState {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for ProblemState {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -9564,24 +12392,19 @@ impl ::std::str::FromStr for ProblemState {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for ProblemState {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for ProblemState {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// View of a Project
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Project {
     /// Human-readable free-form text about a resource
     pub description: ::std::string::String,
@@ -9597,12 +12420,23 @@ pub struct Project {
 
 impl Project {
     pub fn builder() -> builder::Project {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Create-time parameters for a `Project`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ProjectCreate {
     /// Default resources to create in the project
     ///
@@ -9620,7 +12454,7 @@ pub struct ProjectCreate {
 
 impl ProjectCreate {
     pub fn builder() -> builder::ProjectCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -9629,7 +12463,18 @@ impl ProjectCreate {
 /// Each field corresponds to one resource. Set a field to an object to create
 /// that resource. Omit it or pass `null` to skip it.
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 #[serde(deny_unknown_fields)]
 pub struct ProjectCreateDefaults {
@@ -9644,12 +12489,23 @@ pub struct ProjectCreateDefaults {
 
 impl ProjectCreateDefaults {
     pub fn builder() -> builder::ProjectCreateDefaults {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ProjectResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<Project>,
@@ -9660,7 +12516,7 @@ pub struct ProjectResultsPage {
 
 impl ProjectResultsPage {
     pub fn builder() -> builder::ProjectResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -9689,6 +12545,22 @@ pub enum ProjectRole {
     Viewer,
 }
 
+impl ::std::convert::TryFrom<&str> for ProjectRole {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for ProjectRole {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for ProjectRole {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -9713,28 +12585,23 @@ impl ::std::str::FromStr for ProjectRole {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for ProjectRole {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for ProjectRole {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// Policy for a particular resource
 ///
 /// Note that the Policy only describes access granted explicitly for this
 /// resource.  The policies of parent resources can also cause a user to have
 /// access to this resource.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ProjectRolePolicy {
     /// Roles directly assigned on this resource
     pub role_assignments: ::std::vec::Vec<ProjectRoleRoleAssignment>,
@@ -9742,7 +12609,7 @@ pub struct ProjectRolePolicy {
 
 impl ProjectRolePolicy {
     pub fn builder() -> builder::ProjectRolePolicy {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -9751,7 +12618,18 @@ impl ProjectRolePolicy {
 ///
 /// The resource is not part of this structure.  Rather, `RoleAssignment`s are
 /// put into a `Policy` and that Policy is applied to a particular resource.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ProjectRoleRoleAssignment {
     pub identity_id: ::uuid::Uuid,
     pub identity_type: IdentityType,
@@ -9760,13 +12638,23 @@ pub struct ProjectRoleRoleAssignment {
 
 impl ProjectRoleRoleAssignment {
     pub fn builder() -> builder::ProjectRoleRoleAssignment {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Updateable properties of a `Project`
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 pub struct ProjectUpdate {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -9777,7 +12665,7 @@ pub struct ProjectUpdate {
 
 impl ProjectUpdate {
     pub fn builder() -> builder::ProjectUpdate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -9788,7 +12676,16 @@ impl ProjectUpdate {
 ///
 /// The algorithm consists of maintaining five markers: the minimum, the p/2-,
 /// p-, and (1 + p)/2 quantiles, and the maximum.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Quantile {
     /// The desired marker positions.
     pub desired_marker_positions: [f64; 5usize],
@@ -9807,12 +12704,23 @@ pub struct Quantile {
 
 impl Quantile {
     pub fn builder() -> builder::Quantile {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// View of a Rack
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Rack {
     /// Unique, immutable, system-controlled identifier for each resource
     pub id: ::uuid::Uuid,
@@ -9824,12 +12732,23 @@ pub struct Rack {
 
 impl Rack {
     pub fn builder() -> builder::Rack {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// `RackMembershipAddSledsRequest`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct RackMembershipAddSledsRequest {
     /// Optional overrides for various safety checks
     ///
@@ -9842,7 +12761,7 @@ pub struct RackMembershipAddSledsRequest {
 
 impl RackMembershipAddSledsRequest {
     pub fn builder() -> builder::RackMembershipAddSledsRequest {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -9869,6 +12788,22 @@ pub enum RackMembershipChangeState {
     Aborted,
 }
 
+impl ::std::convert::TryFrom<&str> for RackMembershipChangeState {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for RackMembershipChangeState {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for RackMembershipChangeState {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -9891,25 +12826,20 @@ impl ::std::str::FromStr for RackMembershipChangeState {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for RackMembershipChangeState {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for RackMembershipChangeState {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// Status of the rack membership uniquely identified by the (rack_id, version)
 /// pair
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct RackMembershipStatus {
     /// All members of the rack for this version
     pub members: ::std::vec::Vec<BaseboardId>,
@@ -9929,18 +12859,31 @@ pub struct RackMembershipStatus {
 
 impl RackMembershipStatus {
     pub fn builder() -> builder::RackMembershipStatus {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A unique, monotonically increasing number representing the set of active
 /// sleds in a rack at a given point in time.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(transparent)]
 pub struct RackMembershipVersion(pub u64);
 impl ::std::ops::Deref for RackMembershipVersion {
     type Target = u64;
-    fn deref(&self) -> &u64 {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -9971,7 +12914,18 @@ impl ::std::str::FromStr for RackMembershipVersion {
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct RackResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<Rack>,
@@ -9982,12 +12936,23 @@ pub struct RackResultsPage {
 
 impl RackResultsPage {
     pub fn builder() -> builder::RackResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Unadopted rack to add to the regional cluster.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct RackToAdopt {
     /// ID of the unadopted rack to add
     pub rack_id: RackUuid,
@@ -9995,17 +12960,28 @@ pub struct RackToAdopt {
 
 impl RackToAdopt {
     pub fn builder() -> builder::RackToAdopt {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// `RackUuid`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(transparent)]
 pub struct RackUuid(pub ::uuid::Uuid);
 impl ::std::ops::Deref for RackUuid {
     type Target = ::uuid::Uuid;
-    fn deref(&self) -> &::uuid::Uuid {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -10036,7 +13012,18 @@ impl ::std::str::FromStr for RackUuid {
 }
 
 /// A problem that is a cause or consequence of another problem
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct RelatedProblem {
     /// ID of the related problem
     pub id: ::uuid::Uuid,
@@ -10051,12 +13038,23 @@ pub struct RelatedProblem {
 
 impl RelatedProblem {
     pub fn builder() -> builder::RelatedProblem {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct RelatedProblemResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<RelatedProblem>,
@@ -10067,12 +13065,23 @@ pub struct RelatedProblemResultsPage {
 
 impl RelatedProblemResultsPage {
     pub fn builder() -> builder::RelatedProblemResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A route to a destination network through a gateway address.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Route {
     /// The route destination.
     pub dst: IpNet,
@@ -10089,12 +13098,23 @@ pub struct Route {
 
 impl Route {
     pub fn builder() -> builder::Route {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Route configuration data associated with a switch port configuration.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct RouteConfig {
     /// Link name. On ports that are not broken out, this is always phy0. On a
     /// 2x breakout the options are phy0 and phy1, on 4x phy0-phy3, etc.
@@ -10105,7 +13125,7 @@ pub struct RouteConfig {
 
 impl RouteConfig {
     pub fn builder() -> builder::RouteConfig {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -10115,7 +13135,18 @@ impl RouteConfig {
 /// When traffic is to be sent to a destination that is within a given
 /// `RouteDestination`, the corresponding `RouterRoute` applies, and traffic
 /// will be forward to the `RouteTarget` for that rule.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type", content = "value")]
 pub enum RouteDestination {
     /// Route applies to traffic destined for the specified IP address
@@ -10146,7 +13177,18 @@ impl ::std::convert::From<IpNet> for RouteDestination {
 
 /// A `RouteTarget` describes the possible locations that traffic matching a
 /// route destination can be sent.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type", content = "value")]
 pub enum RouteTarget {
     /// Forward traffic to a particular IP address.
@@ -10176,12 +13218,25 @@ impl ::std::convert::From<::std::net::IpAddr> for RouteTarget {
 }
 
 /// Router lifetime in seconds for unnumbered BGP peers
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(transparent)]
 pub struct RouterLifetimeConfig(pub u16);
 impl ::std::ops::Deref for RouterLifetimeConfig {
     type Target = u16;
-    fn deref(&self) -> &u16 {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -10212,7 +13267,18 @@ impl ::std::str::FromStr for RouterLifetimeConfig {
 }
 
 /// `RouterPeerType`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type")]
 pub enum RouterPeerType {
     #[serde(rename = "unnumbered")]
@@ -10234,7 +13300,18 @@ pub enum RouterPeerType {
 
 /// A route defines a rule that governs where traffic should be sent based on
 /// its destination.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct RouterRoute {
     /// Human-readable free-form text about a resource
     pub description: ::std::string::String,
@@ -10258,12 +13335,23 @@ pub struct RouterRoute {
 
 impl RouterRoute {
     pub fn builder() -> builder::RouterRoute {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Create-time parameters for a `RouterRoute`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct RouterRouteCreate {
     pub description: ::std::string::String,
     /// Selects which traffic this routing rule will apply to.
@@ -10275,7 +13363,7 @@ pub struct RouterRouteCreate {
 
 impl RouterRouteCreate {
     pub fn builder() -> builder::RouterRouteCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -10320,6 +13408,22 @@ pub enum RouterRouteKind {
     Custom,
 }
 
+impl ::std::convert::TryFrom<&str> for RouterRouteKind {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for RouterRouteKind {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for RouterRouteKind {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -10344,24 +13448,19 @@ impl ::std::str::FromStr for RouterRouteKind {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for RouterRouteKind {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for RouterRouteKind {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct RouterRouteResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<RouterRoute>,
@@ -10372,12 +13471,23 @@ pub struct RouterRouteResultsPage {
 
 impl RouterRouteResultsPage {
     pub fn builder() -> builder::RouterRouteResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Updateable properties of a `RouterRoute`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct RouterRouteUpdate {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub description: ::std::option::Option<::std::string::String>,
@@ -10391,12 +13501,23 @@ pub struct RouterRouteUpdate {
 
 impl RouterRouteUpdate {
     pub fn builder() -> builder::RouterRouteUpdate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A SAML identity provider
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SamlIdentityProvider {
     /// Service provider endpoint where the response will be sent
     pub acs_url: ::std::string::String,
@@ -10429,12 +13550,23 @@ pub struct SamlIdentityProvider {
 
 impl SamlIdentityProvider {
     pub fn builder() -> builder::SamlIdentityProvider {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Create-time identity-related parameters
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SamlIdentityProviderCreate {
     /// Service provider endpoint where the response will be sent
     pub acs_url: ::std::string::String,
@@ -10462,12 +13594,23 @@ pub struct SamlIdentityProviderCreate {
 
 impl SamlIdentityProviderCreate {
     pub fn builder() -> builder::SamlIdentityProviderCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// `ScimClientBearerToken`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ScimClientBearerToken {
     pub id: ::uuid::Uuid,
     pub time_created: ::chrono::DateTime<::chrono::offset::Utc>,
@@ -10477,13 +13620,24 @@ pub struct ScimClientBearerToken {
 
 impl ScimClientBearerToken {
     pub fn builder() -> builder::ScimClientBearerToken {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// The POST response is the only time the generated bearer token is returned to
 /// the client.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ScimClientBearerTokenValue {
     pub bearer_token: ::std::string::String,
     pub id: ::uuid::Uuid,
@@ -10494,12 +13648,24 @@ pub struct ScimClientBearerTokenValue {
 
 impl ScimClientBearerTokenValue {
     pub fn builder() -> builder::ScimClientBearerTokenValue {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Configuration of inbound ICMP allowed by API services.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct ServiceIcmpConfig {
     /// When enabled, Nexus is able to receive ICMP Destination Unreachable type
     /// 3 (port unreachable) and type 4 (fragmentation needed), Redirect, and
@@ -10511,7 +13677,7 @@ pub struct ServiceIcmpConfig {
 
 impl ServiceIcmpConfig {
     pub fn builder() -> builder::ServiceIcmpConfig {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -10535,6 +13701,22 @@ pub enum ServiceUsingCertificate {
     ExternalApi,
 }
 
+impl ::std::convert::TryFrom<&str> for ServiceUsingCertificate {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for ServiceUsingCertificate {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for ServiceUsingCertificate {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -10553,24 +13735,19 @@ impl ::std::str::FromStr for ServiceUsingCertificate {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for ServiceUsingCertificate {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for ServiceUsingCertificate {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// Parameters for PUT requests to `/v1/system/update/target-release`.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SetTargetReleaseParams {
     /// Version of the system software to make the target release.
     pub system_version: SetTargetReleaseParamsSystemVersion,
@@ -10578,7 +13755,7 @@ pub struct SetTargetReleaseParams {
 
 impl SetTargetReleaseParams {
     pub fn builder() -> builder::SetTargetReleaseParams {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -10588,7 +13765,7 @@ impl SetTargetReleaseParams {
 pub struct SetTargetReleaseParamsSystemVersion(::std::string::String);
 impl ::std::ops::Deref for SetTargetReleaseParamsSystemVersion {
     type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -10596,13 +13773,6 @@ impl ::std::ops::Deref for SetTargetReleaseParamsSystemVersion {
 impl ::std::convert::From<SetTargetReleaseParamsSystemVersion> for ::std::string::String {
     fn from(value: SetTargetReleaseParamsSystemVersion) -> Self {
         value.0
-    }
-}
-
-impl ::std::str::FromStr for SetTargetReleaseParamsSystemVersion {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        ::std::convert::TryFrom::try_from(value)
     }
 }
 
@@ -10640,6 +13810,19 @@ impl ::std::convert::TryFrom<::std::string::String> for SetTargetReleaseParamsSy
     }
 }
 
+impl ::std::fmt::Display for SetTargetReleaseParamsSystemVersion {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
+impl ::std::str::FromStr for SetTargetReleaseParamsSystemVersion {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        ::std::convert::TryFrom::try_from(value)
+    }
+}
+
 impl<'de> ::serde::Deserialize<'de> for SetTargetReleaseParamsSystemVersion {
     fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
     where
@@ -10653,27 +13836,37 @@ impl<'de> ::serde::Deserialize<'de> for SetTargetReleaseParamsSystemVersion {
 }
 
 impl ::schemars::JsonSchema for SetTargetReleaseParamsSystemVersion {
-    fn schema_name() -> ::std::string::String {
-        "SetTargetReleaseParamsSystemVersion".to_string()
+    fn schema_name() -> ::std::borrow::Cow<'static, str> {
+        ::std::borrow::Cow::Borrowed("SetTargetReleaseParamsSystemVersion")
     }
 
-    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
-        let mut schema =
-            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
-        schema.string().pattern = ::std::option::Option::Some(
-            "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*\
-             [a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\\
-             +([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
-                .to_string(),
+    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
+        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
+        schema.insert(
+            "pattern".to_string(),
+            ::serde_json::Value::String(
+                "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*\
+                 [a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\\
+                 +([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
+                    .to_string(),
+            ),
         );
-        schema.into()
+        schema
     }
 }
 
 /// View of a Silo
 ///
 /// A Silo is the highest level unit of isolation.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    PartialEq,
+    schemars :: JsonSchema,
+)]
 pub struct Silo {
     /// Optionally, silos can have a group name that is automatically granted
     /// the silo admin role.
@@ -10704,12 +13897,23 @@ pub struct Silo {
 
 impl Silo {
     pub fn builder() -> builder::Silo {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// View of silo authentication settings
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SiloAuthSettings {
     /// Agreement text to display on local login pages. Users must agree before
     /// proceeding. Not intended to be shown on SAML login pages, as we expect
@@ -10725,12 +13929,23 @@ pub struct SiloAuthSettings {
 
 impl SiloAuthSettings {
     pub fn builder() -> builder::SiloAuthSettings {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Updateable properties of a silo's settings.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SiloAuthSettingsUpdate {
     /// Agreement text to display on local login pages. Users must agree before
     /// proceeding. Not intended to be shown on SAML login pages, as we expect
@@ -10747,12 +13962,20 @@ pub struct SiloAuthSettingsUpdate {
 
 impl SiloAuthSettingsUpdate {
     pub fn builder() -> builder::SiloAuthSettingsUpdate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Create-time parameters for a `Silo`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    PartialEq,
+    schemars :: JsonSchema,
+)]
 pub struct SiloCreate {
     /// If set, this group will be created during Silo creation and granted the
     /// "Silo Admin" role. Identity providers can assert that users belong to
@@ -10785,7 +14008,7 @@ pub struct SiloCreate {
 
 impl SiloCreate {
     pub fn builder() -> builder::SiloCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -10822,6 +14045,22 @@ pub enum SiloIdentityMode {
     SamlScim,
 }
 
+impl ::std::convert::TryFrom<&str> for SiloIdentityMode {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for SiloIdentityMode {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for SiloIdentityMode {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -10844,24 +14083,19 @@ impl ::std::str::FromStr for SiloIdentityMode {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for SiloIdentityMode {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for SiloIdentityMode {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// An IP pool in the context of a silo
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SiloIpPool {
     /// Human-readable free-form text about a resource
     pub description: ::std::string::String,
@@ -10888,12 +14122,23 @@ pub struct SiloIpPool {
 
 impl SiloIpPool {
     pub fn builder() -> builder::SiloIpPool {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SiloIpPoolResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<SiloIpPool>,
@@ -10904,13 +14149,23 @@ pub struct SiloIpPoolResultsPage {
 
 impl SiloIpPoolResultsPage {
     pub fn builder() -> builder::SiloIpPoolResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Login agreement for a silo.
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 pub struct SiloLoginAgreement {
     /// Agreement text to display on local login pages. Users must agree before
@@ -10922,12 +14177,23 @@ pub struct SiloLoginAgreement {
 
 impl SiloLoginAgreement {
     pub fn builder() -> builder::SiloLoginAgreement {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A collection of resource counts used to set the virtual capacity of a silo
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SiloQuotas {
     /// Number of virtual CPUs
     pub cpus: i64,
@@ -10940,12 +14206,24 @@ pub struct SiloQuotas {
 
 impl SiloQuotas {
     pub fn builder() -> builder::SiloQuotas {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// The amount of provisionable resources for a Silo
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SiloQuotasCreate {
     /// The amount of virtual CPUs available for running instances in the Silo
     pub cpus: i64,
@@ -10957,12 +14235,23 @@ pub struct SiloQuotasCreate {
 
 impl SiloQuotasCreate {
     pub fn builder() -> builder::SiloQuotasCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SiloQuotasResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<SiloQuotas>,
@@ -10973,14 +14262,25 @@ pub struct SiloQuotasResultsPage {
 
 impl SiloQuotasResultsPage {
     pub fn builder() -> builder::SiloQuotasResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Updateable properties of a Silo's resource limits. If a value is omitted it
 /// will not be updated.
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 pub struct SiloQuotasUpdate {
     /// The amount of virtual CPUs available for running instances in the Silo
@@ -10996,12 +14296,20 @@ pub struct SiloQuotasUpdate {
 
 impl SiloQuotasUpdate {
     pub fn builder() -> builder::SiloQuotasUpdate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    PartialEq,
+    schemars :: JsonSchema,
+)]
 pub struct SiloResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<Silo>,
@@ -11012,7 +14320,7 @@ pub struct SiloResultsPage {
 
 impl SiloResultsPage {
     pub fn builder() -> builder::SiloResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -11041,6 +14349,22 @@ pub enum SiloRole {
     Viewer,
 }
 
+impl ::std::convert::TryFrom<&str> for SiloRole {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for SiloRole {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for SiloRole {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -11065,28 +14389,23 @@ impl ::std::str::FromStr for SiloRole {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for SiloRole {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for SiloRole {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// Policy for a particular resource
 ///
 /// Note that the Policy only describes access granted explicitly for this
 /// resource.  The policies of parent resources can also cause a user to have
 /// access to this resource.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SiloRolePolicy {
     /// Roles directly assigned on this resource
     pub role_assignments: ::std::vec::Vec<SiloRoleRoleAssignment>,
@@ -11094,7 +14413,7 @@ pub struct SiloRolePolicy {
 
 impl SiloRolePolicy {
     pub fn builder() -> builder::SiloRolePolicy {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -11103,7 +14422,18 @@ impl SiloRolePolicy {
 ///
 /// The resource is not part of this structure.  Rather, `RoleAssignment`s are
 /// put into a `Policy` and that Policy is applied to a particular resource.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SiloRoleRoleAssignment {
     pub identity_id: ::uuid::Uuid,
     pub identity_type: IdentityType,
@@ -11112,12 +14442,23 @@ pub struct SiloRoleRoleAssignment {
 
 impl SiloRoleRoleAssignment {
     pub fn builder() -> builder::SiloRoleRoleAssignment {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A subnet pool in the context of a silo
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SiloSubnetPool {
     /// Human-readable free-form text about a resource
     pub description: ::std::string::String,
@@ -11141,12 +14482,23 @@ pub struct SiloSubnetPool {
 
 impl SiloSubnetPool {
     pub fn builder() -> builder::SiloSubnetPool {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SiloSubnetPoolResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<SiloSubnetPool>,
@@ -11157,12 +14509,23 @@ pub struct SiloSubnetPoolResultsPage {
 
 impl SiloSubnetPoolResultsPage {
     pub fn builder() -> builder::SiloSubnetPoolResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// View of a silo's resource utilization and capacity
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SiloUtilization {
     /// Accounts for the total amount of resources reserved for silos via their
     /// quotas.
@@ -11179,12 +14542,23 @@ pub struct SiloUtilization {
 
 impl SiloUtilization {
     pub fn builder() -> builder::SiloUtilization {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SiloUtilizationResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<SiloUtilization>,
@@ -11195,12 +14569,23 @@ pub struct SiloUtilizationResultsPage {
 
 impl SiloUtilizationResultsPage {
     pub fn builder() -> builder::SiloUtilizationResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// An operator's view of a Sled.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Sled {
     pub baseboard: Baseboard,
     /// Unique, immutable, system-controlled identifier for each resource
@@ -11227,13 +14612,24 @@ pub struct Sled {
 
 impl Sled {
     pub fn builder() -> builder::Sled {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Instructs the system to override safety checks when adding a sled
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 pub struct SledAddPrecheckOverrides {
     /// Add the requested sleds even if their software does not match the
@@ -11267,13 +14663,25 @@ pub struct SledAddPrecheckOverrides {
 
 impl SledAddPrecheckOverrides {
     pub fn builder() -> builder::SledAddPrecheckOverrides {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Cubby where the sled being expunged was last known to be, and how the system
 /// learned that
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SledExpungeCubby {
     /// Physical slot in the rack
     pub slot: u16,
@@ -11283,7 +14691,7 @@ pub struct SledExpungeCubby {
 
 impl SledExpungeCubby {
     pub fn builder() -> builder::SledExpungeCubby {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -11320,6 +14728,22 @@ pub enum SledExpungeCubbySource {
     Relocated,
 }
 
+impl ::std::convert::TryFrom<&str> for SledExpungeCubbySource {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for SledExpungeCubbySource {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for SledExpungeCubbySource {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -11342,24 +14766,20 @@ impl ::std::str::FromStr for SledExpungeCubbySource {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for SledExpungeCubbySource {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for SledExpungeCubbySource {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// Overrides for limits on expunging a sled
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SledExpungeLimitOverrides {
     /// Maximum number of distributed storage regions and region snapshots that
     /// may be stored on the sled's in-service physical disks and still expunge
@@ -11374,6 +14794,12 @@ pub struct SledExpungeLimitOverrides {
     pub max_crucible_resources: u32,
 }
 
+impl SledExpungeLimitOverrides {
+    pub fn builder() -> builder::SledExpungeLimitOverrides {
+        ::std::default::Default::default()
+    }
+}
+
 impl ::std::default::Default for SledExpungeLimitOverrides {
     fn default() -> Self {
         Self {
@@ -11382,14 +14808,19 @@ impl ::std::default::Default for SledExpungeLimitOverrides {
     }
 }
 
-impl SledExpungeLimitOverrides {
-    pub fn builder() -> builder::SledExpungeLimitOverrides {
-        Default::default()
-    }
-}
-
 /// Parameters for expunging a sled
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SledExpungeParams {
     /// Optional overrides for limits on this operation
     ///
@@ -11406,7 +14837,7 @@ pub struct SledExpungeParams {
 
 impl SledExpungeParams {
     pub fn builder() -> builder::SledExpungeParams {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -11421,7 +14852,19 @@ impl SledExpungeParams {
 /// Every outcome except `not_found` names the cubby the sled was found in.
 /// `not_found` names the cubby the sled was last known to be in, if there is
 /// one.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type")]
 pub enum SledExpungePowerOffOutcome {
     /// The sled was found powered on in its cubby, and the system powered it
@@ -11456,7 +14899,19 @@ pub enum SledExpungePowerOffOutcome {
 
 /// For a failed request, whether the power-off step finished before the request
 /// failed
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type")]
 pub enum SledExpungePowerOffProgress {
     /// The request failed before the power-off step finished.
@@ -11480,7 +14935,18 @@ pub enum SledExpungePowerOffProgress {
 }
 
 /// A request to expunge a sled
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SledExpungeRequest {
     /// Part number and serial number of the sled being expunged
     pub baseboard_id: BaseboardId,
@@ -11513,12 +14979,23 @@ pub struct SledExpungeRequest {
 
 impl SledExpungeRequest {
     pub fn builder() -> builder::SledExpungeRequest {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SledExpungeRequestResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<SledExpungeRequest>,
@@ -11529,7 +15006,7 @@ pub struct SledExpungeRequestResultsPage {
 
 impl SledExpungeRequestResultsPage {
     pub fn builder() -> builder::SledExpungeRequestResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -11539,7 +15016,18 @@ impl SledExpungeRequestResultsPage {
 /// through `powering_off` and `expunging` to `done`. A request can instead end
 /// as `aborted` or `failed`. The `done`, `aborted` and `failed` states are
 /// final.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "state")]
 pub enum SledExpungeRequestState {
     /// The request is waiting for the rack membership change that removes the
@@ -11655,12 +15143,23 @@ pub enum SledExpungeRequestState {
 }
 
 /// `SledExpungeRequestUuid`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(transparent)]
 pub struct SledExpungeRequestUuid(pub ::uuid::Uuid);
 impl ::std::ops::Deref for SledExpungeRequestUuid {
     type Target = ::uuid::Uuid;
-    fn deref(&self) -> &::uuid::Uuid {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -11691,7 +15190,18 @@ impl ::std::str::FromStr for SledExpungeRequestUuid {
 }
 
 /// Response to a call to expunge a sled
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SledExpungeResponse {
     /// Whether this call created the request or found an existing one
     pub outcome: SledExpungeResponseOutcome,
@@ -11701,7 +15211,7 @@ pub struct SledExpungeResponse {
 
 impl SledExpungeResponse {
     pub fn builder() -> builder::SledExpungeResponse {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -11729,6 +15239,22 @@ pub enum SledExpungeResponseOutcome {
     Existing,
 }
 
+impl ::std::convert::TryFrom<&str> for SledExpungeResponseOutcome {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for SledExpungeResponseOutcome {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for SledExpungeResponseOutcome {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -11749,24 +15275,19 @@ impl ::std::str::FromStr for SledExpungeResponseOutcome {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for SledExpungeResponseOutcome {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for SledExpungeResponseOutcome {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// An operator's view of an instance running on a given sled
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SledInstance {
     pub active_sled_id: ::uuid::Uuid,
     /// Unique, immutable, system-controlled identifier for each resource
@@ -11787,12 +15308,23 @@ pub struct SledInstance {
 
 impl SledInstance {
     pub fn builder() -> builder::SledInstance {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SledInstanceResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<SledInstance>,
@@ -11803,12 +15335,24 @@ pub struct SledInstanceResultsPage {
 
 impl SledInstanceResultsPage {
     pub fn builder() -> builder::SledInstanceResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// The operator-defined policy of a sled.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "kind", content = "provision_policy")]
 pub enum SledPolicy {
     /// The operator has indicated that the sled is in-service.
@@ -11860,6 +15404,22 @@ pub enum SledProvisionPolicy {
     NonProvisionable,
 }
 
+impl ::std::convert::TryFrom<&str> for SledProvisionPolicy {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for SledProvisionPolicy {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for SledProvisionPolicy {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -11880,24 +15440,20 @@ impl ::std::str::FromStr for SledProvisionPolicy {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for SledProvisionPolicy {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for SledProvisionPolicy {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// Parameters for `sled_set_provision_policy`.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SledProvisionPolicyParams {
     /// The provision state.
     pub state: SledProvisionPolicy,
@@ -11905,12 +15461,24 @@ pub struct SledProvisionPolicyParams {
 
 impl SledProvisionPolicyParams {
     pub fn builder() -> builder::SledProvisionPolicyParams {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Response to `sled_set_provision_policy`.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SledProvisionPolicyResponse {
     /// The new provision state.
     pub new_state: SledProvisionPolicy,
@@ -11920,12 +15488,23 @@ pub struct SledProvisionPolicyResponse {
 
 impl SledProvisionPolicyResponse {
     pub fn builder() -> builder::SledProvisionPolicyResponse {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SledResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<Sled>,
@@ -11936,7 +15515,7 @@ pub struct SledResultsPage {
 
 impl SledResultsPage {
     pub fn builder() -> builder::SledResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -11967,6 +15546,22 @@ pub enum SledState {
     Decommissioned,
 }
 
+impl ::std::convert::TryFrom<&str> for SledState {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for SledState {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for SledState {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -11987,29 +15582,24 @@ impl ::std::str::FromStr for SledState {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for SledState {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for SledState {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// `SledUuid`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(transparent)]
 pub struct SledUuid(pub ::uuid::Uuid);
 impl ::std::ops::Deref for SledUuid {
     type Target = ::uuid::Uuid;
-    fn deref(&self) -> &::uuid::Uuid {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -12040,7 +15630,18 @@ impl ::std::str::FromStr for SledUuid {
 }
 
 /// View of a Snapshot
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Snapshot {
     /// Human-readable free-form text about a resource
     pub description: ::std::string::String,
@@ -12060,12 +15661,23 @@ pub struct Snapshot {
 
 impl Snapshot {
     pub fn builder() -> builder::Snapshot {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Create-time parameters for a `Snapshot`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SnapshotCreate {
     pub description: ::std::string::String,
     /// The disk to be snapshotted
@@ -12075,12 +15687,23 @@ pub struct SnapshotCreate {
 
 impl SnapshotCreate {
     pub fn builder() -> builder::SnapshotCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SnapshotResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<Snapshot>,
@@ -12091,7 +15714,7 @@ pub struct SnapshotResultsPage {
 
 impl SnapshotResultsPage {
     pub fn builder() -> builder::SnapshotResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -12120,6 +15743,22 @@ pub enum SnapshotState {
     Destroyed,
 }
 
+impl ::std::convert::TryFrom<&str> for SnapshotState {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for SnapshotState {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for SnapshotState {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -12144,24 +15783,19 @@ impl ::std::str::FromStr for SnapshotState {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for SnapshotState {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for SnapshotState {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// View of an SSH Key
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SshKey {
     /// Human-readable free-form text about a resource
     pub description: ::std::string::String,
@@ -12181,12 +15815,23 @@ pub struct SshKey {
 
 impl SshKey {
     pub fn builder() -> builder::SshKey {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Create-time parameters for an `SshKey`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SshKeyCreate {
     pub description: ::std::string::String,
     pub name: Name,
@@ -12196,12 +15841,23 @@ pub struct SshKeyCreate {
 
 impl SshKeyCreate {
     pub fn builder() -> builder::SshKeyCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SshKeyResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<SshKey>,
@@ -12212,7 +15868,7 @@ pub struct SshKeyResultsPage {
 
 impl SshKeyResultsPage {
     pub fn builder() -> builder::SshKeyResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -12222,12 +15878,25 @@ impl SshKeyResultsPage {
 /// A timeout period of zero seconds results in no power button signal, instead
 /// stopping the instance immediately. This is analogous to simply pulling power
 /// from the instance; no notification is sent to the guest.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(transparent)]
 pub struct StopTimeoutSeconds(pub u64);
 impl ::std::ops::Deref for StopTimeoutSeconds {
     type Target = u64;
-    fn deref(&self) -> &u64 {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -12262,18 +15931,40 @@ impl ::std::str::FromStr for StopTimeoutSeconds {
 /// Including this object in the request creates the default subnet. A subnet
 /// has no default resources yet, so the object is always empty.
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 #[serde(deny_unknown_fields)]
 pub struct SubnetCreateDefaults {}
 impl SubnetCreateDefaults {
     pub fn builder() -> builder::SubnetCreateDefaults {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A pool of subnets for external subnet allocation
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SubnetPool {
     /// Human-readable free-form text about a resource
     pub description: ::std::string::String,
@@ -12291,12 +15982,23 @@ pub struct SubnetPool {
 
 impl SubnetPool {
     pub fn builder() -> builder::SubnetPool {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Create a subnet pool
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SubnetPoolCreate {
     pub description: ::std::string::String,
     /// The IP version for this pool (IPv4 or IPv6). All subnets in the pool
@@ -12307,12 +16009,23 @@ pub struct SubnetPoolCreate {
 
 impl SubnetPoolCreate {
     pub fn builder() -> builder::SubnetPoolCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Link a subnet pool to a silo
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SubnetPoolLinkSilo {
     /// Whether this is the default subnet pool for the silo. When true,
     /// external subnet allocations that don't specify a pool use this one.
@@ -12323,12 +16036,23 @@ pub struct SubnetPoolLinkSilo {
 
 impl SubnetPoolLinkSilo {
     pub fn builder() -> builder::SubnetPoolLinkSilo {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A member (subnet) within a subnet pool
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SubnetPoolMember {
     /// ID of the pool member
     pub id: ::uuid::Uuid,
@@ -12350,12 +16074,23 @@ pub struct SubnetPoolMember {
 
 impl SubnetPoolMember {
     pub fn builder() -> builder::SubnetPoolMember {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Add a member (subnet) to a subnet pool
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SubnetPoolMemberAdd {
     /// Maximum prefix length for allocations from this subnet; a larger prefix
     /// means smaller allocations are allowed (e.g. a /24 prefix yields smaller
@@ -12379,12 +16114,23 @@ pub struct SubnetPoolMemberAdd {
 
 impl SubnetPoolMemberAdd {
     pub fn builder() -> builder::SubnetPoolMemberAdd {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Remove a subnet from a pool
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SubnetPoolMemberRemove {
     /// The subnet to remove from the pool. Must match an existing entry
     /// exactly.
@@ -12393,12 +16139,23 @@ pub struct SubnetPoolMemberRemove {
 
 impl SubnetPoolMemberRemove {
     pub fn builder() -> builder::SubnetPoolMemberRemove {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SubnetPoolMemberResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<SubnetPoolMember>,
@@ -12409,12 +16166,23 @@ pub struct SubnetPoolMemberResultsPage {
 
 impl SubnetPoolMemberResultsPage {
     pub fn builder() -> builder::SubnetPoolMemberResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SubnetPoolResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<SubnetPool>,
@@ -12425,12 +16193,23 @@ pub struct SubnetPoolResultsPage {
 
 impl SubnetPoolResultsPage {
     pub fn builder() -> builder::SubnetPoolResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A link between a subnet pool and a silo
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SubnetPoolSiloLink {
     pub is_default: bool,
     pub silo_id: ::uuid::Uuid,
@@ -12439,12 +16218,23 @@ pub struct SubnetPoolSiloLink {
 
 impl SubnetPoolSiloLink {
     pub fn builder() -> builder::SubnetPoolSiloLink {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SubnetPoolSiloLinkResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<SubnetPoolSiloLink>,
@@ -12455,12 +16245,24 @@ pub struct SubnetPoolSiloLinkResultsPage {
 
 impl SubnetPoolSiloLinkResultsPage {
     pub fn builder() -> builder::SubnetPoolSiloLinkResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Update a subnet pool's silo link
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SubnetPoolSiloUpdate {
     /// Whether this is the default subnet pool for the silo
     pub is_default: bool,
@@ -12468,13 +16270,23 @@ pub struct SubnetPoolSiloUpdate {
 
 impl SubnetPoolSiloUpdate {
     pub fn builder() -> builder::SubnetPoolSiloUpdate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Update a subnet pool
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 pub struct SubnetPoolUpdate {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -12485,7 +16297,7 @@ pub struct SubnetPoolUpdate {
 
 impl SubnetPoolUpdate {
     pub fn builder() -> builder::SubnetPoolUpdate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -12497,7 +16309,16 @@ impl SubnetPoolUpdate {
 /// very large subnet pools (> 2**53 addresses), integer precision will be lost,
 /// in exchange for representing the entire range. In such a case the pool still
 /// has many available addresses.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SubnetPoolUtilization {
     /// The total number of addresses in the pool.
     pub capacity: f64,
@@ -12507,13 +16328,23 @@ pub struct SubnetPoolUtilization {
 
 impl SubnetPoolUtilization {
     pub fn builder() -> builder::SubnetPoolUtilization {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// `SupportBundleCreate`
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 pub struct SupportBundleCreate {
     /// User comment for the support bundle
@@ -12523,12 +16354,23 @@ pub struct SupportBundleCreate {
 
 impl SupportBundleCreate {
     pub fn builder() -> builder::SupportBundleCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// `SupportBundleInfo`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SupportBundleInfo {
     pub id: ::uuid::Uuid,
     pub reason_for_creation: ::std::string::String,
@@ -12542,12 +16384,23 @@ pub struct SupportBundleInfo {
 
 impl SupportBundleInfo {
     pub fn builder() -> builder::SupportBundleInfo {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SupportBundleInfoResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<SupportBundleInfo>,
@@ -12558,7 +16411,7 @@ pub struct SupportBundleInfoResultsPage {
 
 impl SupportBundleInfoResultsPage {
     pub fn builder() -> builder::SupportBundleInfoResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -12603,6 +16456,22 @@ pub enum SupportBundleState {
     Active,
 }
 
+impl ::std::convert::TryFrom<&str> for SupportBundleState {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for SupportBundleState {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for SupportBundleState {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -12627,25 +16496,19 @@ impl ::std::str::FromStr for SupportBundleState {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for SupportBundleState {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for SupportBundleState {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// `SupportBundleUpdate`
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 pub struct SupportBundleUpdate {
     /// User comment for the support bundle
@@ -12655,12 +16518,23 @@ pub struct SupportBundleUpdate {
 
 impl SupportBundleUpdate {
     pub fn builder() -> builder::SupportBundleUpdate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// An operator's view of a Switch.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Switch {
     pub baseboard: Baseboard,
     /// Unique, immutable, system-controlled identifier for each resource
@@ -12675,12 +16549,20 @@ pub struct Switch {
 
 impl Switch {
     pub fn builder() -> builder::Switch {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// BGP message history for a particular switch.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    PartialEq,
+    schemars :: JsonSchema,
+)]
 pub struct SwitchBgpHistory {
     /// Message history indexed by peer address.
     pub history: ::std::collections::HashMap<::std::string::String, BgpMessageHistory>,
@@ -12690,12 +16572,23 @@ pub struct SwitchBgpHistory {
 
 impl SwitchBgpHistory {
     pub fn builder() -> builder::SwitchBgpHistory {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A switch port interface configuration for a port settings object.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SwitchInterfaceConfig {
     /// A unique identifier for this switch interface.
     pub id: ::uuid::Uuid,
@@ -12711,13 +16604,24 @@ pub struct SwitchInterfaceConfig {
 
 impl SwitchInterfaceConfig {
     pub fn builder() -> builder::SwitchInterfaceConfig {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A layer-3 switch interface configuration. When IPv6 is enabled, a link local
 /// address will be created for the interface.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SwitchInterfaceConfigCreate {
     /// What kind of switch interface this configuration represents.
     pub kind: SwitchInterfaceKind,
@@ -12730,12 +16634,24 @@ pub struct SwitchInterfaceConfigCreate {
 
 impl SwitchInterfaceConfigCreate {
     pub fn builder() -> builder::SwitchInterfaceConfigCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Indicates the kind for a switch interface.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type", content = "vid")]
 pub enum SwitchInterfaceKind {
     /// Primary interfaces are associated with physical links. There is exactly
@@ -12760,12 +16676,22 @@ impl ::std::convert::From<u16> for SwitchInterfaceKind {
 }
 
 /// `SwitchLinkState`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    PartialEq,
+    schemars :: JsonSchema,
+)]
 #[serde(transparent)]
 pub struct SwitchLinkState(pub ::serde_json::Value);
 impl ::std::ops::Deref for SwitchLinkState {
     type Target = ::serde_json::Value;
-    fn deref(&self) -> &::serde_json::Value {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -12782,8 +16708,32 @@ impl ::std::convert::From<::serde_json::Value> for SwitchLinkState {
     }
 }
 
+impl ::std::fmt::Display for SwitchLinkState {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
+impl ::std::str::FromStr for SwitchLinkState {
+    type Err = <::serde_json::Value as ::std::str::FromStr>::Err;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.parse()?))
+    }
+}
+
 /// A switch port represents a physical external port on a rack switch.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SwitchPort {
     /// The id of the switch port.
     pub id: ::uuid::Uuid,
@@ -12801,12 +16751,23 @@ pub struct SwitchPort {
 
 impl SwitchPort {
     pub fn builder() -> builder::SwitchPort {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// An IP address configuration for a port settings object.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SwitchPortAddressView {
     /// The IP address and prefix.
     pub address: IpNet,
@@ -12827,12 +16788,23 @@ pub struct SwitchPortAddressView {
 
 impl SwitchPortAddressView {
     pub fn builder() -> builder::SwitchPortAddressView {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Parameters for applying settings to switch ports.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SwitchPortApplySettings {
     /// A name or id to use when applying switch port settings.
     pub port_settings: NameOrId,
@@ -12840,12 +16812,23 @@ pub struct SwitchPortApplySettings {
 
 impl SwitchPortApplySettings {
     pub fn builder() -> builder::SwitchPortApplySettings {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A physical port configuration for a port settings object.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SwitchPortConfig {
     /// The physical link geometry of the port.
     pub geometry: SwitchPortGeometry,
@@ -12855,12 +16838,24 @@ pub struct SwitchPortConfig {
 
 impl SwitchPortConfig {
     pub fn builder() -> builder::SwitchPortConfig {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Physical switch port configuration.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SwitchPortConfigCreate {
     /// Link geometry for the switch port.
     pub geometry: SwitchPortGeometry,
@@ -12868,7 +16863,7 @@ pub struct SwitchPortConfigCreate {
 
 impl SwitchPortConfigCreate {
     pub fn builder() -> builder::SwitchPortConfigCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -12898,6 +16893,22 @@ pub enum SwitchPortGeometry {
     Sfp28x4,
 }
 
+impl ::std::convert::TryFrom<&str> for SwitchPortGeometry {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for SwitchPortGeometry {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for SwitchPortGeometry {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -12920,24 +16931,19 @@ impl ::std::str::FromStr for SwitchPortGeometry {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for SwitchPortGeometry {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for SwitchPortGeometry {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// A link configuration for a port settings object.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SwitchPortLinkConfig {
     /// Whether or not the link has autonegotiation enabled.
     pub autoneg: bool,
@@ -12964,12 +16970,23 @@ pub struct SwitchPortLinkConfig {
 
 impl SwitchPortLinkConfig {
     pub fn builder() -> builder::SwitchPortLinkConfig {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SwitchPortResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<SwitchPort>,
@@ -12980,12 +16997,23 @@ pub struct SwitchPortResultsPage {
 
 impl SwitchPortResultsPage {
     pub fn builder() -> builder::SwitchPortResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A route configuration for a port settings object.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SwitchPortRouteConfig {
     /// The route's destination network.
     pub dst: IpNet,
@@ -13007,14 +17035,25 @@ pub struct SwitchPortRouteConfig {
 
 impl SwitchPortRouteConfig {
     pub fn builder() -> builder::SwitchPortRouteConfig {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// This structure contains all port settings information in one place. It's a
 /// convenience data structure for getting a complete view of a particular
 /// port's settings.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SwitchPortSettings {
     /// Layer 3 IP address settings.
     pub addresses: ::std::vec::Vec<SwitchPortAddressView>,
@@ -13044,7 +17083,7 @@ pub struct SwitchPortSettings {
 
 impl SwitchPortSettings {
     pub fn builder() -> builder::SwitchPortSettings {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -13052,7 +17091,18 @@ impl SwitchPortSettings {
 /// central data structure for setting up external networking. Switch port
 /// settings include link, interface, route, address and dynamic network
 /// protocol configuration.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SwitchPortSettingsCreate {
     /// Address configurations.
     pub addresses: ::std::vec::Vec<AddressConfig>,
@@ -13076,14 +17126,25 @@ pub struct SwitchPortSettingsCreate {
 
 impl SwitchPortSettingsCreate {
     pub fn builder() -> builder::SwitchPortSettingsCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// This structure maps a port settings object to a port settings groups. Port
 /// settings objects may inherit settings from groups. This mapping defines the
 /// relationship between settings objects and the groups they reference.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SwitchPortSettingsGroups {
     /// The id of a port settings group being referenced by a port settings
     /// object.
@@ -13094,13 +17155,24 @@ pub struct SwitchPortSettingsGroups {
 
 impl SwitchPortSettingsGroups {
     pub fn builder() -> builder::SwitchPortSettingsGroups {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A switch port settings identity whose id may be used to view additional
 /// details.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SwitchPortSettingsIdentity {
     /// Human-readable free-form text about a resource
     pub description: ::std::string::String,
@@ -13116,12 +17188,23 @@ pub struct SwitchPortSettingsIdentity {
 
 impl SwitchPortSettingsIdentity {
     pub fn builder() -> builder::SwitchPortSettingsIdentity {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SwitchPortSettingsIdentityResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<SwitchPortSettingsIdentity>,
@@ -13132,12 +17215,23 @@ pub struct SwitchPortSettingsIdentityResultsPage {
 
 impl SwitchPortSettingsIdentityResultsPage {
     pub fn builder() -> builder::SwitchPortSettingsIdentityResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SwitchResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<Switch>,
@@ -13148,7 +17242,7 @@ pub struct SwitchResultsPage {
 
 impl SwitchResultsPage {
     pub fn builder() -> builder::SwitchResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -13175,6 +17269,22 @@ pub enum SwitchSlot {
     Switch1,
 }
 
+impl ::std::convert::TryFrom<&str> for SwitchSlot {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for SwitchSlot {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for SwitchSlot {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -13192,22 +17302,6 @@ impl ::std::str::FromStr for SwitchSlot {
             "switch1" => Ok(Self::Switch1),
             _ => Err("invalid value".into()),
         }
-    }
-}
-
-impl ::std::convert::TryFrom<&str> for SwitchSlot {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for SwitchSlot {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
     }
 }
 
@@ -13234,6 +17328,22 @@ pub enum SystemMetricName {
     RamProvisioned,
 }
 
+impl ::std::convert::TryFrom<&str> for SystemMetricName {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for SystemMetricName {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for SystemMetricName {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -13256,25 +17366,21 @@ impl ::std::str::FromStr for SystemMetricName {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for SystemMetricName {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for SystemMetricName {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// Fleet-wide networking settings. Only fleet viewers may view these settings.
 /// Only fleet admins can modify them.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SystemNetworkingSettings {
     /// When true, end users may opt in to jumbo frames (8500 byte MTU) on the
     /// primary interface of an instance. When false, instance-level opt-in is
@@ -13284,13 +17390,24 @@ pub struct SystemNetworkingSettings {
 
 impl SystemNetworkingSettings {
     pub fn builder() -> builder::SystemNetworkingSettings {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Parameters for updating the fleet-wide networking settings.
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 pub struct SystemNetworkingSettingsUpdate {
     /// Toggle the fleet-wide external jumbo-frames opt-in.
@@ -13300,7 +17417,7 @@ pub struct SystemNetworkingSettingsUpdate {
 
 impl SystemNetworkingSettingsUpdate {
     pub fn builder() -> builder::SystemNetworkingSettingsUpdate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -13310,7 +17427,7 @@ impl SystemNetworkingSettingsUpdate {
 pub struct SystemUpdateRepositoryViewSystemVersion(::std::string::String);
 impl ::std::ops::Deref for SystemUpdateRepositoryViewSystemVersion {
     type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -13318,13 +17435,6 @@ impl ::std::ops::Deref for SystemUpdateRepositoryViewSystemVersion {
 impl ::std::convert::From<SystemUpdateRepositoryViewSystemVersion> for ::std::string::String {
     fn from(value: SystemUpdateRepositoryViewSystemVersion) -> Self {
         value.0
-    }
-}
-
-impl ::std::str::FromStr for SystemUpdateRepositoryViewSystemVersion {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        ::std::convert::TryFrom::try_from(value)
     }
 }
 
@@ -13362,6 +17472,19 @@ impl ::std::convert::TryFrom<::std::string::String> for SystemUpdateRepositoryVi
     }
 }
 
+impl ::std::fmt::Display for SystemUpdateRepositoryViewSystemVersion {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
+impl ::std::str::FromStr for SystemUpdateRepositoryViewSystemVersion {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        ::std::convert::TryFrom::try_from(value)
+    }
+}
+
 impl<'de> ::serde::Deserialize<'de> for SystemUpdateRepositoryViewSystemVersion {
     fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
     where
@@ -13375,25 +17498,38 @@ impl<'de> ::serde::Deserialize<'de> for SystemUpdateRepositoryViewSystemVersion 
 }
 
 impl ::schemars::JsonSchema for SystemUpdateRepositoryViewSystemVersion {
-    fn schema_name() -> ::std::string::String {
-        "SystemUpdateRepositoryViewSystemVersion".to_string()
+    fn schema_name() -> ::std::borrow::Cow<'static, str> {
+        ::std::borrow::Cow::Borrowed("SystemUpdateRepositoryViewSystemVersion")
     }
 
-    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
-        let mut schema =
-            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
-        schema.string().pattern = ::std::option::Option::Some(
-            "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*\
-             [a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\\
-             +([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
-                .to_string(),
+    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
+        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
+        schema.insert(
+            "pattern".to_string(),
+            ::serde_json::Value::String(
+                "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*\
+                 [a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\\
+                 +([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
+                    .to_string(),
+            ),
         );
-        schema.into()
+        schema
     }
 }
 
 /// Version information for the API and the system software serving it
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct SystemVersion {
     /// The latest API version this system supports, e.g., `2026112100.0.0`,
     /// equal to `info.version` in its OpenAPI document. A request with no
@@ -13411,7 +17547,7 @@ pub struct SystemVersion {
 
 impl SystemVersion {
     pub fn builder() -> builder::SystemVersion {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -13425,7 +17561,7 @@ impl SystemVersion {
 pub struct SystemVersionApiVersion(::std::string::String);
 impl ::std::ops::Deref for SystemVersionApiVersion {
     type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -13433,13 +17569,6 @@ impl ::std::ops::Deref for SystemVersionApiVersion {
 impl ::std::convert::From<SystemVersionApiVersion> for ::std::string::String {
     fn from(value: SystemVersionApiVersion) -> Self {
         value.0
-    }
-}
-
-impl ::std::str::FromStr for SystemVersionApiVersion {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        ::std::convert::TryFrom::try_from(value)
     }
 }
 
@@ -13477,6 +17606,19 @@ impl ::std::convert::TryFrom<::std::string::String> for SystemVersionApiVersion 
     }
 }
 
+impl ::std::fmt::Display for SystemVersionApiVersion {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
+impl ::std::str::FromStr for SystemVersionApiVersion {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        ::std::convert::TryFrom::try_from(value)
+    }
+}
+
 impl<'de> ::serde::Deserialize<'de> for SystemVersionApiVersion {
     fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
     where
@@ -13490,25 +17632,38 @@ impl<'de> ::serde::Deserialize<'de> for SystemVersionApiVersion {
 }
 
 impl ::schemars::JsonSchema for SystemVersionApiVersion {
-    fn schema_name() -> ::std::string::String {
-        "SystemVersionApiVersion".to_string()
+    fn schema_name() -> ::std::borrow::Cow<'static, str> {
+        ::std::borrow::Cow::Borrowed("SystemVersionApiVersion")
     }
 
-    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
-        let mut schema =
-            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
-        schema.string().pattern = ::std::option::Option::Some(
-            "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*\
-             [a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\\
-             +([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
-                .to_string(),
+    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
+        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
+        schema.insert(
+            "pattern".to_string(),
+            ::serde_json::Value::String(
+                "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*\
+                 [a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\\
+                 +([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
+                    .to_string(),
+            ),
         );
-        schema.into()
+        schema
     }
 }
 
 /// View of a system software target release
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct TargetRelease {
     /// Time this was set as the target release
     pub time_requested: ::chrono::DateTime<::chrono::offset::Utc>,
@@ -13518,7 +17673,7 @@ pub struct TargetRelease {
 
 impl TargetRelease {
     pub fn builder() -> builder::TargetRelease {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -13528,7 +17683,7 @@ impl TargetRelease {
 pub struct TargetReleaseVersion(::std::string::String);
 impl ::std::ops::Deref for TargetReleaseVersion {
     type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -13536,13 +17691,6 @@ impl ::std::ops::Deref for TargetReleaseVersion {
 impl ::std::convert::From<TargetReleaseVersion> for ::std::string::String {
     fn from(value: TargetReleaseVersion) -> Self {
         value.0
-    }
-}
-
-impl ::std::str::FromStr for TargetReleaseVersion {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        ::std::convert::TryFrom::try_from(value)
     }
 }
 
@@ -13580,6 +17728,19 @@ impl ::std::convert::TryFrom<::std::string::String> for TargetReleaseVersion {
     }
 }
 
+impl ::std::fmt::Display for TargetReleaseVersion {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
+impl ::std::str::FromStr for TargetReleaseVersion {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        ::std::convert::TryFrom::try_from(value)
+    }
+}
+
 impl<'de> ::serde::Deserialize<'de> for TargetReleaseVersion {
     fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
     where
@@ -13593,20 +17754,22 @@ impl<'de> ::serde::Deserialize<'de> for TargetReleaseVersion {
 }
 
 impl ::schemars::JsonSchema for TargetReleaseVersion {
-    fn schema_name() -> ::std::string::String {
-        "TargetReleaseVersion".to_string()
+    fn schema_name() -> ::std::borrow::Cow<'static, str> {
+        ::std::borrow::Cow::Borrowed("TargetReleaseVersion")
     }
 
-    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
-        let mut schema =
-            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
-        schema.string().pattern = ::std::option::Option::Some(
-            "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*\
-             [a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\\
-             +([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
-                .to_string(),
+    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
+        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
+        schema.insert(
+            "pattern".to_string(),
+            ::serde_json::Value::String(
+                "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*\
+                 [a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\\
+                 +([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
+                    .to_string(),
+            ),
         );
-        schema.into()
+        schema
     }
 }
 
@@ -13633,6 +17796,22 @@ pub enum TimeAndIdSortMode {
     TimeAndIdDescending,
 }
 
+impl ::std::convert::TryFrom<&str> for TimeAndIdSortMode {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for TimeAndIdSortMode {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for TimeAndIdSortMode {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -13653,27 +17832,13 @@ impl ::std::str::FromStr for TimeAndIdSortMode {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for TimeAndIdSortMode {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for TimeAndIdSortMode {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// A timeseries contains a timestamped set of values from one source.
 ///
 /// This includes the typed key-value pairs that uniquely identify it, and the
 /// set of timestamps and data values from it.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, PartialEq, schemars :: JsonSchema,
+)]
 pub struct Timeseries {
     pub fields: ::std::collections::HashMap<::std::string::String, FieldValue>,
     pub points: Points,
@@ -13681,12 +17846,23 @@ pub struct Timeseries {
 
 impl Timeseries {
     pub fn builder() -> builder::Timeseries {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Text descriptions for the target and metric of a timeseries.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct TimeseriesDescription {
     pub metric: ::std::string::String,
     pub target: ::std::string::String,
@@ -13694,7 +17870,7 @@ pub struct TimeseriesDescription {
 
 impl TimeseriesDescription {
     pub fn builder() -> builder::TimeseriesDescription {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -13706,7 +17882,7 @@ impl TimeseriesDescription {
 pub struct TimeseriesName(::std::string::String);
 impl ::std::ops::Deref for TimeseriesName {
     type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -13714,13 +17890,6 @@ impl ::std::ops::Deref for TimeseriesName {
 impl ::std::convert::From<TimeseriesName> for ::std::string::String {
     fn from(value: TimeseriesName) -> Self {
         value.0
-    }
-}
-
-impl ::std::str::FromStr for TimeseriesName {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        ::std::convert::TryFrom::try_from(value)
     }
 }
 
@@ -13755,6 +17924,19 @@ impl ::std::convert::TryFrom<::std::string::String> for TimeseriesName {
     }
 }
 
+impl ::std::fmt::Display for TimeseriesName {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
+impl ::std::str::FromStr for TimeseriesName {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        ::std::convert::TryFrom::try_from(value)
+    }
+}
+
 impl<'de> ::serde::Deserialize<'de> for TimeseriesName {
     fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
     where
@@ -13768,22 +17950,36 @@ impl<'de> ::serde::Deserialize<'de> for TimeseriesName {
 }
 
 impl ::schemars::JsonSchema for TimeseriesName {
-    fn schema_name() -> ::std::string::String {
-        "TimeseriesName".to_string()
+    fn schema_name() -> ::std::borrow::Cow<'static, str> {
+        ::std::borrow::Cow::Borrowed("TimeseriesName")
     }
 
-    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
-        let mut schema =
-            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
-        schema.string().pattern = ::std::option::Option::Some(
-            "^(([a-z]+[a-z0-9]*)(_([a-z0-9]+))*):(([a-z]+[a-z0-9]*)(_([a-z0-9]+))*)$".to_string(),
+    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
+        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
+        schema.insert(
+            "pattern".to_string(),
+            ::serde_json::Value::String(
+                "^(([a-z]+[a-z0-9]*)(_([a-z0-9]+))*):(([a-z]+[a-z0-9]*)(_([a-z0-9]+))*)$"
+                    .to_string(),
+            ),
         );
-        schema.into()
+        schema
     }
 }
 
 /// A timeseries query string, written in the Oximeter query language.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct TimeseriesQuery {
     /// A timeseries query string, written in the Oximeter query language.
     pub query: ::std::string::String,
@@ -13791,7 +17987,7 @@ pub struct TimeseriesQuery {
 
 impl TimeseriesQuery {
     pub fn builder() -> builder::TimeseriesQuery {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -13799,7 +17995,18 @@ impl TimeseriesQuery {
 ///
 /// This includes the name of the timeseries, as well as the datum type of its
 /// metric and the schema for each field.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct TimeseriesSchema {
     pub authz_scope: AuthzScope,
     pub created: ::chrono::DateTime<::chrono::offset::Utc>,
@@ -13813,12 +18020,23 @@ pub struct TimeseriesSchema {
 
 impl TimeseriesSchema {
     pub fn builder() -> builder::TimeseriesSchema {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct TimeseriesSchemaResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<TimeseriesSchema>,
@@ -13829,12 +18047,23 @@ pub struct TimeseriesSchemaResultsPage {
 
 impl TimeseriesSchemaResultsPage {
     pub fn builder() -> builder::TimeseriesSchemaResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Metadata about a TUF repository
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct TufRepo {
     /// The file name of the repository, as reported by the client that uploaded
     /// it
@@ -13856,7 +18085,7 @@ pub struct TufRepo {
 
 impl TufRepo {
     pub fn builder() -> builder::TufRepo {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -13866,7 +18095,7 @@ impl TufRepo {
 pub struct TufRepoHash(::std::string::String);
 impl ::std::ops::Deref for TufRepoHash {
     type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -13877,22 +18106,15 @@ impl ::std::convert::From<TufRepoHash> for ::std::string::String {
     }
 }
 
-impl ::std::str::FromStr for TufRepoHash {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        ::std::convert::TryFrom::try_from(value)
-    }
-}
-
 impl ::std::convert::TryFrom<&str> for TufRepoHash {
     type Error = self::error::ConversionError;
     fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 64usize {
-            return Err("longer than 64 characters".into());
-        }
-
         if value.chars().count() < 64usize {
             return Err("shorter than 64 characters".into());
+        }
+
+        if value.chars().count() > 64usize {
+            return Err("longer than 64 characters".into());
         }
 
         static PATTERN: ::std::sync::LazyLock<::regress::Regex> =
@@ -13916,6 +18138,19 @@ impl ::std::convert::TryFrom<::std::string::String> for TufRepoHash {
     }
 }
 
+impl ::std::fmt::Display for TufRepoHash {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
+impl ::std::str::FromStr for TufRepoHash {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        ::std::convert::TryFrom::try_from(value)
+    }
+}
+
 impl<'de> ::serde::Deserialize<'de> for TufRepoHash {
     fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
     where
@@ -13929,22 +18164,41 @@ impl<'de> ::serde::Deserialize<'de> for TufRepoHash {
 }
 
 impl ::schemars::JsonSchema for TufRepoHash {
-    fn schema_name() -> ::std::string::String {
-        "TufRepoHash".to_string()
+    fn schema_name() -> ::std::borrow::Cow<'static, str> {
+        ::std::borrow::Cow::Borrowed("TufRepoHash")
     }
 
-    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
-        let mut schema =
-            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
-        schema.string().min_length = ::std::option::Option::Some(64u32);
-        schema.string().max_length = ::std::option::Option::Some(64u32);
-        schema.string().pattern = ::std::option::Option::Some("^[0-9a-fA-F]{64}$".to_string());
-        schema.into()
+    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
+        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
+        schema.insert(
+            "minLength".to_string(),
+            ::serde_json::Value::Number(::serde_json::Number::from(64i64)),
+        );
+        schema.insert(
+            "maxLength".to_string(),
+            ::serde_json::Value::Number(::serde_json::Number::from(64i64)),
+        );
+        schema.insert(
+            "pattern".to_string(),
+            ::serde_json::Value::String("^[0-9a-fA-F]{64}$".to_string()),
+        );
+        schema
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct TufRepoResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<TufRepo>,
@@ -13955,7 +18209,7 @@ pub struct TufRepoResultsPage {
 
 impl TufRepoResultsPage {
     pub fn builder() -> builder::TufRepoResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -13968,7 +18222,7 @@ impl TufRepoResultsPage {
 pub struct TufRepoSystemVersion(::std::string::String);
 impl ::std::ops::Deref for TufRepoSystemVersion {
     type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -13976,13 +18230,6 @@ impl ::std::ops::Deref for TufRepoSystemVersion {
 impl ::std::convert::From<TufRepoSystemVersion> for ::std::string::String {
     fn from(value: TufRepoSystemVersion) -> Self {
         value.0
-    }
-}
-
-impl ::std::str::FromStr for TufRepoSystemVersion {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        ::std::convert::TryFrom::try_from(value)
     }
 }
 
@@ -14020,6 +18267,19 @@ impl ::std::convert::TryFrom<::std::string::String> for TufRepoSystemVersion {
     }
 }
 
+impl ::std::fmt::Display for TufRepoSystemVersion {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
+impl ::std::str::FromStr for TufRepoSystemVersion {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        ::std::convert::TryFrom::try_from(value)
+    }
+}
+
 impl<'de> ::serde::Deserialize<'de> for TufRepoSystemVersion {
     fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
     where
@@ -14033,25 +18293,38 @@ impl<'de> ::serde::Deserialize<'de> for TufRepoSystemVersion {
 }
 
 impl ::schemars::JsonSchema for TufRepoSystemVersion {
-    fn schema_name() -> ::std::string::String {
-        "TufRepoSystemVersion".to_string()
+    fn schema_name() -> ::std::borrow::Cow<'static, str> {
+        ::std::borrow::Cow::Borrowed("TufRepoSystemVersion")
     }
 
-    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
-        let mut schema =
-            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
-        schema.string().pattern = ::std::option::Option::Some(
-            "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*\
-             [a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\\
-             +([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
-                .to_string(),
+    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
+        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
+        schema.insert(
+            "pattern".to_string(),
+            ::serde_json::Value::String(
+                "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*\
+                 [a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\\
+                 +([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
+                    .to_string(),
+            ),
         );
-        schema.into()
+        schema
     }
 }
 
 /// `TufRepoUpload`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct TufRepoUpload {
     pub repo: TufRepo,
     pub status: TufRepoUploadStatus,
@@ -14059,7 +18332,7 @@ pub struct TufRepoUpload {
 
 impl TufRepoUpload {
     pub fn builder() -> builder::TufRepoUpload {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -14087,6 +18360,22 @@ pub enum TufRepoUploadStatus {
     Inserted,
 }
 
+impl ::std::convert::TryFrom<&str> for TufRepoUploadStatus {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for TufRepoUploadStatus {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for TufRepoUploadStatus {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -14107,26 +18396,21 @@ impl ::std::str::FromStr for TufRepoUploadStatus {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for TufRepoUploadStatus {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for TufRepoUploadStatus {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// Per-port tx-eq overrides.  This can be used to fine-tune the transceiver
 /// equalization settings to improve signal integrity.
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 pub struct TxEqConfig {
     /// Main tap
@@ -14148,12 +18432,23 @@ pub struct TxEqConfig {
 
 impl TxEqConfig {
     pub fn builder() -> builder::TxEqConfig {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A physical disk that has not yet been adopted by the control plane
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct UnadoptedPhysicalDisk {
     pub disk_id: PhysicalDiskManufacturerIdentity,
     pub sled_id: SledUuid,
@@ -14163,12 +18458,23 @@ pub struct UnadoptedPhysicalDisk {
 
 impl UnadoptedPhysicalDisk {
     pub fn builder() -> builder::UnadoptedPhysicalDisk {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct UnadoptedPhysicalDiskResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<UnadoptedPhysicalDisk>,
@@ -14179,13 +18485,24 @@ pub struct UnadoptedPhysicalDiskResultsPage {
 
 impl UnadoptedPhysicalDiskResultsPage {
     pub fn builder() -> builder::UnadoptedPhysicalDiskResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// View of a rack that's joined the underlay network but hasn't been adopted
 /// into the regional cluster yet
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct UnadoptedRack {
     pub rack_id: ::uuid::Uuid,
     pub rack_subnet: Ipv6Net,
@@ -14194,12 +18511,23 @@ pub struct UnadoptedRack {
 
 impl UnadoptedRack {
     pub fn builder() -> builder::UnadoptedRack {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct UnadoptedRackResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<UnadoptedRack>,
@@ -14210,7 +18538,7 @@ pub struct UnadoptedRackResultsPage {
 
 impl UnadoptedRackResultsPage {
     pub fn builder() -> builder::UnadoptedRackResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -14219,7 +18547,18 @@ impl UnadoptedRackResultsPage {
 /// This is distinct from an `UninitializedSled`, which represents an
 /// uninitialized sled in an *adopted* rack; by contrast, this represents a sled
 /// in a rack that hasn't been adopted yet.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct UnadoptedSled {
     pub baseboard_id: BaseboardId,
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -14230,12 +18569,23 @@ pub struct UnadoptedSled {
 
 impl UnadoptedSled {
     pub fn builder() -> builder::UnadoptedSled {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A sled that has not been added to an initialized rack yet
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct UninitializedSled {
     pub baseboard: Baseboard,
     pub cubby: u16,
@@ -14244,12 +18594,23 @@ pub struct UninitializedSled {
 
 impl UninitializedSled {
     pub fn builder() -> builder::UninitializedSled {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct UninitializedSledResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<UninitializedSled>,
@@ -14260,7 +18621,7 @@ pub struct UninitializedSledResultsPage {
 
 impl UninitializedSledResultsPage {
     pub fn builder() -> builder::UninitializedSledResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -14305,6 +18666,22 @@ pub enum Units {
     Rpm,
 }
 
+impl ::std::convert::TryFrom<&str> for Units {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for Units {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for Units {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -14343,24 +18720,16 @@ impl ::std::str::FromStr for Units {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for Units {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for Units {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// `UpdateStatus`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    PartialEq,
+    schemars :: JsonSchema,
+)]
 pub struct UpdateStatus {
     /// Count of components running each release version
     ///
@@ -14408,12 +18777,21 @@ pub struct UpdateStatus {
 
 impl UpdateStatus {
     pub fn builder() -> builder::UpdateStatus {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Trusted root role used by the update system to verify update repositories.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    PartialEq,
+    schemars :: JsonSchema,
+)]
 pub struct UpdatesTrustRoot {
     /// The UUID of this trusted root role.
     pub id: ::uuid::Uuid,
@@ -14426,12 +18804,21 @@ pub struct UpdatesTrustRoot {
 
 impl UpdatesTrustRoot {
     pub fn builder() -> builder::UpdatesTrustRoot {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    PartialEq,
+    schemars :: JsonSchema,
+)]
 pub struct UpdatesTrustRootResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<UpdatesTrustRoot>,
@@ -14442,12 +18829,23 @@ pub struct UpdatesTrustRootResultsPage {
 
 impl UpdatesTrustRootResultsPage {
     pub fn builder() -> builder::UpdatesTrustRootResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// View of a User
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct User {
     /// Human-readable name that can identify the user
     pub display_name: ::std::string::String,
@@ -14462,7 +18860,7 @@ pub struct User {
 
 impl User {
     pub fn builder() -> builder::User {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -14470,7 +18868,18 @@ impl User {
 ///
 /// Built-in users are identities internal to the system, used when the control
 /// plane performs actions autonomously
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct UserBuiltin {
     /// Human-readable free-form text about a resource
     pub description: ::std::string::String,
@@ -14486,12 +18895,23 @@ pub struct UserBuiltin {
 
 impl UserBuiltin {
     pub fn builder() -> builder::UserBuiltin {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct UserBuiltinResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<UserBuiltin>,
@@ -14502,12 +18922,23 @@ pub struct UserBuiltinResultsPage {
 
 impl UserBuiltinResultsPage {
     pub fn builder() -> builder::UserBuiltinResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Create-time parameters for a `User`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct UserCreate {
     /// Username used to log in
     pub external_id: UserId,
@@ -14517,7 +18948,7 @@ pub struct UserCreate {
 
 impl UserCreate {
     pub fn builder() -> builder::UserCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -14530,7 +18961,7 @@ impl UserCreate {
 pub struct UserId(::std::string::String);
 impl ::std::ops::Deref for UserId {
     type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -14541,22 +18972,15 @@ impl ::std::convert::From<UserId> for ::std::string::String {
     }
 }
 
-impl ::std::str::FromStr for UserId {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        ::std::convert::TryFrom::try_from(value)
-    }
-}
-
 impl ::std::convert::TryFrom<&str> for UserId {
     type Error = self::error::ConversionError;
     fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 63usize {
-            return Err("longer than 63 characters".into());
-        }
-
         if value.chars().count() < 1usize {
             return Err("shorter than 1 characters".into());
+        }
+
+        if value.chars().count() > 63usize {
+            return Err("longer than 63 characters".into());
         }
 
         static PATTERN: ::std::sync::LazyLock<::regress::Regex> = ::std::sync::LazyLock::new(
@@ -14581,6 +19005,19 @@ impl ::std::convert::TryFrom<::std::string::String> for UserId {
     }
 }
 
+impl ::std::fmt::Display for UserId {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
+impl ::std::str::FromStr for UserId {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        ::std::convert::TryFrom::try_from(value)
+    }
+}
+
 impl<'de> ::serde::Deserialize<'de> for UserId {
     fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
     where
@@ -14594,22 +19031,38 @@ impl<'de> ::serde::Deserialize<'de> for UserId {
 }
 
 impl ::schemars::JsonSchema for UserId {
-    fn schema_name() -> ::std::string::String {
-        "UserId".to_string()
+    fn schema_name() -> ::std::borrow::Cow<'static, str> {
+        ::std::borrow::Cow::Borrowed("UserId")
     }
 
-    fn json_schema(g: &mut ::schemars::r#gen::SchemaGenerator) -> ::schemars::schema::Schema {
-        let mut schema =
-            <::std::string::String as ::schemars::JsonSchema>::json_schema(g).into_object();
-        schema.string().min_length = ::std::option::Option::Some(1u32);
-        schema.string().max_length = ::std::option::Option::Some(63u32);
-        schema . string () . pattern = :: std :: option :: Option :: Some ("^(?![0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$)^[a-z]([a-zA-Z0-9-]*[a-zA-Z0-9]+)?$" . to_string ()) ;
-        schema.into()
+    fn json_schema(g: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
+        let mut schema = <::std::string::String as ::schemars::JsonSchema>::json_schema(g);
+        schema.insert(
+            "minLength".to_string(),
+            ::serde_json::Value::Number(::serde_json::Number::from(1i64)),
+        );
+        schema.insert(
+            "maxLength".to_string(),
+            ::serde_json::Value::Number(::serde_json::Number::from(63i64)),
+        );
+        schema . insert ("pattern" . to_string () , :: serde_json :: Value :: String ("^(?![0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$)^[a-z]([a-zA-Z0-9-]*[a-zA-Z0-9]+)?$" . to_string ())) ;
+        schema
     }
 }
 
 /// Parameters for setting a user's password
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "mode", content = "value")]
 pub enum UserPassword {
     /// Sets the user's password to the provided value
@@ -14627,7 +19080,18 @@ impl ::std::convert::From<Password> for UserPassword {
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct UserResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<User>,
@@ -14638,12 +19102,23 @@ pub struct UserResultsPage {
 
 impl UserResultsPage {
     pub fn builder() -> builder::UserResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Credentials for local user login
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct UsernamePasswordCredentials {
     pub password: Password,
     pub username: UserId,
@@ -14651,12 +19126,24 @@ pub struct UsernamePasswordCredentials {
 
 impl UsernamePasswordCredentials {
     pub fn builder() -> builder::UsernamePasswordCredentials {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// View of the current silo's resource utilization and capacity
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Utilization {
     /// The total amount of resources that can be provisioned in this silo.
     /// Actions that would exceed this limit will fail.
@@ -14671,14 +19158,22 @@ pub struct Utilization {
 
 impl Utilization {
     pub fn builder() -> builder::Utilization {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// List of data values for one timeseries.
 ///
 /// Each element is an option, where `None` represents a missing sample.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type", content = "values")]
 pub enum ValueArray {
     #[serde(rename = "integer")]
@@ -14738,7 +19233,15 @@ impl ::std::convert::From<::std::vec::Vec<::std::option::Option<Distributiondoub
 }
 
 /// A single list of values, for one dimension of a timeseries.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Values {
     /// The type of this metric.
     pub metric_type: MetricType,
@@ -14748,7 +19251,7 @@ pub struct Values {
 
 impl Values {
     pub fn builder() -> builder::Values {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -14775,6 +19278,22 @@ pub enum VersionSortMode {
     VersionDescending,
 }
 
+impl ::std::convert::TryFrom<&str> for VersionSortMode {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for VersionSortMode {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for VersionSortMode {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -14795,24 +19314,20 @@ impl ::std::str::FromStr for VersionSortMode {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for VersionSortMode {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for VersionSortMode {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// A collection of resource counts used to describe capacity and utilization
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct VirtualResourceCounts {
     /// Number of virtual CPUs
     pub cpus: i64,
@@ -14824,17 +19339,30 @@ pub struct VirtualResourceCounts {
 
 impl VirtualResourceCounts {
     pub fn builder() -> builder::VirtualResourceCounts {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A Geneve Virtual Network Identifier
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(transparent)]
 pub struct Vni(pub u32);
 impl ::std::ops::Deref for Vni {
     type Target = u32;
-    fn deref(&self) -> &u32 {
+    fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
@@ -14865,7 +19393,18 @@ impl ::std::str::FromStr for Vni {
 }
 
 /// View of a VPC
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct Vpc {
     /// Human-readable free-form text about a resource
     pub description: ::std::string::String,
@@ -14889,12 +19428,23 @@ pub struct Vpc {
 
 impl Vpc {
     pub fn builder() -> builder::Vpc {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Create-time parameters for a `Vpc`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct VpcCreate {
     /// Default resources to create in the VPC
     ///
@@ -14922,7 +19472,7 @@ pub struct VpcCreate {
 
 impl VpcCreate {
     pub fn builder() -> builder::VpcCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -14935,7 +19485,18 @@ impl VpcCreate {
 /// internet gateway, which are always created and do not block deletion of the
 /// VPC.
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 #[serde(deny_unknown_fields)]
 pub struct VpcCreateDefaults {
@@ -14947,12 +19508,24 @@ pub struct VpcCreateDefaults {
 
 impl VpcCreateDefaults {
     pub fn builder() -> builder::VpcCreateDefaults {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Default resources to create in a VPC
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type", content = "defaults")]
 pub enum VpcCreateDefaultsSelection {
     /// Create all default resources
@@ -14971,7 +19544,18 @@ impl ::std::convert::From<VpcCreateDefaults> for VpcCreateDefaultsSelection {
 }
 
 /// `VpcFirewallIcmpFilter`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct VpcFirewallIcmpFilter {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub code: ::std::option::Option<IcmpParamRange>,
@@ -14980,12 +19564,23 @@ pub struct VpcFirewallIcmpFilter {
 
 impl VpcFirewallIcmpFilter {
     pub fn builder() -> builder::VpcFirewallIcmpFilter {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single rule in a VPC firewall
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct VpcFirewallRule {
     /// Whether traffic matching the rule should be allowed or dropped
     pub action: VpcFirewallRuleAction,
@@ -15015,7 +19610,7 @@ pub struct VpcFirewallRule {
 
 impl VpcFirewallRule {
     pub fn builder() -> builder::VpcFirewallRule {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -15040,6 +19635,22 @@ pub enum VpcFirewallRuleAction {
     Deny,
 }
 
+impl ::std::convert::TryFrom<&str> for VpcFirewallRuleAction {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for VpcFirewallRuleAction {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for VpcFirewallRuleAction {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -15057,22 +19668,6 @@ impl ::std::str::FromStr for VpcFirewallRuleAction {
             "deny" => Ok(Self::Deny),
             _ => Err("invalid value".into()),
         }
-    }
-}
-
-impl ::std::convert::TryFrom<&str> for VpcFirewallRuleAction {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for VpcFirewallRuleAction {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
     }
 }
 
@@ -15097,6 +19692,22 @@ pub enum VpcFirewallRuleDirection {
     Outbound,
 }
 
+impl ::std::convert::TryFrom<&str> for VpcFirewallRuleDirection {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for VpcFirewallRuleDirection {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for VpcFirewallRuleDirection {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -15117,28 +19728,22 @@ impl ::std::str::FromStr for VpcFirewallRuleDirection {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for VpcFirewallRuleDirection {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for VpcFirewallRuleDirection {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// Filters reduce the scope of a firewall rule. Without filters, the rule
 /// applies to all packets to the targets (or from the targets, if it's an
 /// outbound rule). With multiple filters, the rule applies only to packets
 /// matching ALL filters. The maximum number of each type of filter is 256.
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 pub struct VpcFirewallRuleFilter {
     /// If present, host filters match the "other end" of traffic from the
@@ -15156,13 +19761,24 @@ pub struct VpcFirewallRuleFilter {
 
 impl VpcFirewallRuleFilter {
     pub fn builder() -> builder::VpcFirewallRuleFilter {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// The `VpcFirewallRuleHostFilter` is used to filter traffic on the basis of
 /// its source or destination host.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type", content = "value")]
 pub enum VpcFirewallRuleHostFilter {
     /// The rule applies to traffic from/to all instances in the VPC
@@ -15195,7 +19811,18 @@ impl ::std::convert::From<IpNet> for VpcFirewallRuleHostFilter {
 }
 
 /// The protocols that may be specified in a firewall rule's filter
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type", content = "value")]
 pub enum VpcFirewallRuleProtocol {
     #[serde(rename = "tcp")]
@@ -15229,6 +19856,22 @@ pub enum VpcFirewallRuleStatus {
     Enabled,
 }
 
+impl ::std::convert::TryFrom<&str> for VpcFirewallRuleStatus {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for VpcFirewallRuleStatus {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for VpcFirewallRuleStatus {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -15249,28 +19892,23 @@ impl ::std::str::FromStr for VpcFirewallRuleStatus {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for VpcFirewallRuleStatus {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for VpcFirewallRuleStatus {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// A `VpcFirewallRuleTarget` is used to specify the set of instances to which a
 /// firewall rule applies. You can target instances directly by name, or specify
 /// a VPC, VPC subnet, IP, or IP subnet, which will apply the rule to traffic
 /// going to all matching instances. Targets are additive: the rule applies to
 /// instances matching ANY target.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type", content = "value")]
 pub enum VpcFirewallRuleTarget {
     /// The rule applies to all instances in the VPC
@@ -15303,7 +19941,18 @@ impl ::std::convert::From<IpNet> for VpcFirewallRuleTarget {
 }
 
 /// A single rule in a VPC firewall
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct VpcFirewallRuleUpdate {
     /// Whether traffic matching the rule should be allowed or dropped
     pub action: VpcFirewallRuleAction,
@@ -15325,13 +19974,23 @@ pub struct VpcFirewallRuleUpdate {
 
 impl VpcFirewallRuleUpdate {
     pub fn builder() -> builder::VpcFirewallRuleUpdate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Updated list of firewall rules. Will replace all existing rules.
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 pub struct VpcFirewallRuleUpdateParams {
     #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
@@ -15340,24 +19999,46 @@ pub struct VpcFirewallRuleUpdateParams {
 
 impl VpcFirewallRuleUpdateParams {
     pub fn builder() -> builder::VpcFirewallRuleUpdateParams {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Collection of a Vpc's firewall rules
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct VpcFirewallRules {
     pub rules: ::std::vec::Vec<VpcFirewallRule>,
 }
 
 impl VpcFirewallRules {
     pub fn builder() -> builder::VpcFirewallRules {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct VpcResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<Vpc>,
@@ -15368,13 +20049,24 @@ pub struct VpcResultsPage {
 
 impl VpcResultsPage {
     pub fn builder() -> builder::VpcResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A VPC router defines a series of rules that indicate where traffic should be
 /// sent depending on its destination.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct VpcRouter {
     /// Human-readable free-form text about a resource
     pub description: ::std::string::String,
@@ -15393,12 +20085,23 @@ pub struct VpcRouter {
 
 impl VpcRouter {
     pub fn builder() -> builder::VpcRouter {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Create-time parameters for a `VpcRouter`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct VpcRouterCreate {
     pub description: ::std::string::String,
     pub name: Name,
@@ -15406,7 +20109,7 @@ pub struct VpcRouterCreate {
 
 impl VpcRouterCreate {
     pub fn builder() -> builder::VpcRouterCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -15431,6 +20134,22 @@ pub enum VpcRouterKind {
     Custom,
 }
 
+impl ::std::convert::TryFrom<&str> for VpcRouterKind {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for VpcRouterKind {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for VpcRouterKind {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -15451,24 +20170,19 @@ impl ::std::str::FromStr for VpcRouterKind {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for VpcRouterKind {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for VpcRouterKind {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct VpcRouterResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<VpcRouter>,
@@ -15479,13 +20193,23 @@ pub struct VpcRouterResultsPage {
 
 impl VpcRouterResultsPage {
     pub fn builder() -> builder::VpcRouterResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Updateable properties of a `VpcRouter`
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 pub struct VpcRouterUpdate {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -15496,14 +20220,25 @@ pub struct VpcRouterUpdate {
 
 impl VpcRouterUpdate {
     pub fn builder() -> builder::VpcRouterUpdate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A VPC subnet represents a logical grouping for instances that allows network
 /// traffic between them, within an IPv4 subnetwork or optionally an IPv6
 /// subnetwork.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct VpcSubnet {
     /// ID for an attached custom router.
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -15528,12 +20263,23 @@ pub struct VpcSubnet {
 
 impl VpcSubnet {
     pub fn builder() -> builder::VpcSubnet {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Create-time parameters for a `VpcSubnet`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct VpcSubnetCreate {
     /// An optional router, used to direct packets sent from hosts in this
     /// subnet to any destination address.
@@ -15562,12 +20308,23 @@ pub struct VpcSubnetCreate {
 
 impl VpcSubnetCreate {
     pub fn builder() -> builder::VpcSubnetCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A single page of results
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct VpcSubnetResultsPage {
     /// list of items on this page of results
     pub items: ::std::vec::Vec<VpcSubnet>,
@@ -15578,13 +20335,23 @@ pub struct VpcSubnetResultsPage {
 
 impl VpcSubnetResultsPage {
     pub fn builder() -> builder::VpcSubnetResultsPage {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Updateable properties of a `VpcSubnet`
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 pub struct VpcSubnetUpdate {
     /// An optional router, used to direct packets sent from hosts in this
@@ -15599,13 +20366,23 @@ pub struct VpcSubnetUpdate {
 
 impl VpcSubnetUpdate {
     pub fn builder() -> builder::VpcSubnetUpdate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Updateable properties of a `Vpc`
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 pub struct VpcUpdate {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -15618,12 +20395,23 @@ pub struct VpcUpdate {
 
 impl VpcUpdate {
     pub fn builder() -> builder::VpcUpdate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Create-time identity-related parameters
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct WebhookCreate {
     pub description: ::std::string::String,
     /// The URL that webhook notification requests should be sent to
@@ -15641,7 +20429,7 @@ pub struct WebhookCreate {
 
 impl WebhookCreate {
     pub fn builder() -> builder::WebhookCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -15649,7 +20437,18 @@ impl WebhookCreate {
 ///
 /// This represents a single HTTP request that was sent to the receiver, and its
 /// outcome.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct WebhookDeliveryAttempt {
     /// The attempt number.
     pub attempt: u32,
@@ -15664,7 +20463,7 @@ pub struct WebhookDeliveryAttempt {
 
 impl WebhookDeliveryAttempt {
     pub fn builder() -> builder::WebhookDeliveryAttempt {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -15699,6 +20498,22 @@ pub enum WebhookDeliveryAttemptResult {
     FailedTimeout,
 }
 
+impl ::std::convert::TryFrom<&str> for WebhookDeliveryAttemptResult {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for WebhookDeliveryAttemptResult {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
 impl ::std::fmt::Display for WebhookDeliveryAttemptResult {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
@@ -15723,24 +20538,20 @@ impl ::std::str::FromStr for WebhookDeliveryAttemptResult {
     }
 }
 
-impl ::std::convert::TryFrom<&str> for WebhookDeliveryAttemptResult {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
-impl ::std::convert::TryFrom<::std::string::String> for WebhookDeliveryAttemptResult {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-
 /// The response received from a webhook receiver endpoint.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct WebhookDeliveryResponse {
     /// The response time of the webhook endpoint, in milliseconds.
     pub duration_ms: u32,
@@ -15750,12 +20561,23 @@ pub struct WebhookDeliveryResponse {
 
 impl WebhookDeliveryResponse {
     pub fn builder() -> builder::WebhookDeliveryResponse {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// The configuration for a webhook alert receiver.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct WebhookReceiver {
     /// Human-readable free-form text about a resource
     pub description: ::std::string::String,
@@ -15778,13 +20600,23 @@ pub struct WebhookReceiver {
 
 impl WebhookReceiver {
     pub fn builder() -> builder::WebhookReceiver {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Parameters to update a webhook configuration.
 #[derive(
-    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Default,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
 )]
 pub struct WebhookReceiverUpdate {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -15798,7 +20630,7 @@ pub struct WebhookReceiverUpdate {
 
 impl WebhookReceiverUpdate {
     pub fn builder() -> builder::WebhookReceiverUpdate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
@@ -15807,7 +20639,18 @@ impl WebhookReceiverUpdate {
 /// Once a secret is created, the value of the secret is not available in the
 /// API, as it must remain secret. Instead, secrets are referenced by their
 /// unique IDs assigned when they are created.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct WebhookSecret {
     /// The public unique ID of the secret.
     pub id: ::uuid::Uuid,
@@ -15817,12 +20660,23 @@ pub struct WebhookSecret {
 
 impl WebhookSecret {
     pub fn builder() -> builder::WebhookSecret {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// `WebhookSecretCreate`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct WebhookSecretCreate {
     /// The value of the shared secret key.
     pub secret: ::std::string::String,
@@ -15830,24 +20684,46 @@ pub struct WebhookSecretCreate {
 
 impl WebhookSecretCreate {
     pub fn builder() -> builder::WebhookSecretCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// A list of the IDs of secrets associated with a webhook receiver.
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct WebhookSecrets {
     pub secrets: ::std::vec::Vec<WebhookSecret>,
 }
 
 impl WebhookSecrets {
     pub fn builder() -> builder::WebhookSecrets {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Description of a `wicket` SSH authentication setting
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct WicketSshAuth {
     /// Human-readable free-form text for this setting
     pub description: ::std::string::String,
@@ -15861,13 +20737,24 @@ pub struct WicketSshAuth {
 
 impl WicketSshAuth {
     pub fn builder() -> builder::WicketSshAuth {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Specification of how SSH access to `wicket` on the rack technician port is
 /// authenticated
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct WicketSshAuthCreate {
     /// Human-readable free-form text for this setting
     pub description: ::std::string::String,
@@ -15877,12 +20764,23 @@ pub struct WicketSshAuthCreate {
 
 impl WicketSshAuthCreate {
     pub fn builder() -> builder::WicketSshAuthCreate {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// All supported kinds of `wicket` SSH authentication
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "type")]
 pub enum WicketSshAuthKind {
     /// `wicket` is accessible without any particular key
@@ -15909,7 +20807,18 @@ pub enum WicketSshAuthKind {
 }
 
 /// Overall status of `wicket` SSH authentication on this system
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct WicketSshAuthStatus {
     /// Generation of the setting that is currently in effect
     ///
@@ -15940,12 +20849,23 @@ pub struct WicketSshAuthStatus {
 
 impl WicketSshAuthStatus {
     pub fn builder() -> builder::WicketSshAuthStatus {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Status of `wicket` SSH authentication for a single sled
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct WicketSshAuthStatusSled {
     /// The generation that the control plane has configured for this sled
     ///
@@ -15960,12 +20880,23 @@ pub struct WicketSshAuthStatusSled {
 
 impl WicketSshAuthStatusSled {
     pub fn builder() -> builder::WicketSshAuthStatusSled {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
 
 /// Status of `wicket` SSH authentication collected from a single sled
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "status")]
 pub enum WicketSshAuthStatusSledLatest {
     /// Status could not be collected from this sled
@@ -15991,7 +20922,18 @@ pub enum WicketSshAuthStatusSledLatest {
 
 /// Status of `wicket`'s SSH auth settings in a sled's switch zone, if it has
 /// one
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 #[serde(tag = "status")]
 pub enum WicketSshAuthSwitchZoneStatus {
     /// This sled has no active switch zone
@@ -16016,7 +20958,18 @@ pub enum WicketSshAuthSwitchZoneStatus {
 }
 
 /// A single SSH key that allows access to `wicket`
-#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
 pub struct WicketSshKey {
     /// Human-readable free-form text for this key
     ///
@@ -16035,6 +20988,6 @@ pub struct WicketSshKey {
 
 impl WicketSshKey {
     pub fn builder() -> builder::WicketSshKey {
-        Default::default()
+        ::std::default::Default::default()
     }
 }
