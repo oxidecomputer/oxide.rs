@@ -725,6 +725,9 @@ fn xxx<'a>(command: CliCommand) -> Option<&'a str> {
         CliCommand::SledView => Some("system hardware sled view"),
         CliCommand::SledSetProvisionPolicy => Some("system hardware sled set-provision-policy"),
         CliCommand::SledInstanceList => Some("system hardware sled instance-list"),
+        CliCommand::SledExpunge => Some("system hardware sled expunge"),
+        CliCommand::SledExpungeRequestList => Some("system hardware sled expunge-request list"),
+        CliCommand::SledExpungeRequestView => Some("system hardware sled expunge-request view"),
         CliCommand::PhysicalDiskList => Some("system hardware disk list"),
         CliCommand::PhysicalDiskView => Some("system hardware disk view"),
         CliCommand::PhysicalDiskDisableAdoption => Some("system hardware disk disable-adoption"),
@@ -846,6 +849,7 @@ fn xxx<'a>(command: CliCommand) -> Option<&'a str> {
         | CliCommand::DeviceAuthConfirm
         | CliCommand::DeviceAuthRequest
         | CliCommand::GroupView
+        | CliCommand::LoginAgreement
         | CliCommand::LoginLocal
         | CliCommand::LoginSaml
         | CliCommand::Logout

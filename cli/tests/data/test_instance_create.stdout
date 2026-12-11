@@ -1,7 +1,7 @@
 {
   "auto_restart_enabled": false,
   "auto_restart_policy": "never",
-  "cpu_platform": "amd_turin",
+  "cpu_platform": "amd_turin_v2",
   "description": "description is required for some reason",
   "enable_jumbo_frames": false,
   "hostname": "hostname",
