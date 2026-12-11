@@ -5529,22 +5529,22 @@ impl ::std::str::FromStr for InstanceCpuCount {
 ///
 /// When an instance specifies a required CPU platform:
 ///
-/// - The system may expose (to the VM) new CPU features that are only present
-///   on that platform (or on newer platforms of the same lineage that also
-///   support those features). - The instance must run on hosts that have CPUs
-///   that support all the features of the supplied platform.
+/// - The system may present CPU features to the instance that are only
+///   supported on that platform (or on newer platforms of the same lineage that
+///   also support those features). - The instance must run on hosts that have
+///   CPUs that support all the features of the required platform.
 ///
-/// That is, the instance is restricted to hosts that have the CPUs which
-/// support all features of the required platform, but in exchange the CPU
-/// features exposed by the platform are available for the guest to use. Note
-/// that this may prevent an instance from starting (if the hosts that could run
-/// it are full but there is capacity on other incompatible hosts).
+/// That is, the instance is restricted to hosts that have CPUs which support
+/// all features of the required platform, but in exchange the instance is able
+/// to use additional CPU features associated with the platform. Note that this
+/// may prevent an instance from starting (if the hosts that could run it are
+/// full but there is capacity on other incompatible hosts).
 ///
-/// If an instance does not specify a required CPU platform, then when it
-/// starts, the control plane selects a host for the instance and then supplies
-/// the guest with the "minimum" CPU platform supported by that host. This
-/// maximizes the number of hosts that can run the VM if it later needs to
-/// migrate to another host.
+/// If an instance does not specify a required CPU platform, then a host is
+/// chosen in accordance with any other placement constraints. Until that
+/// instance is stopped, it runs as if requiring the "minimum" CPU platform
+/// supported by that host. This maximizes the number of hosts that can run the
+/// VM if it later needs to migrate.
 ///
 /// In all cases, the CPU features presented by a given CPU platform are a
 /// subset of what the corresponding hardware may actually support; features
@@ -5567,20 +5567,46 @@ pub enum InstanceCpuPlatform {
     /// An AMD Milan-like CPU platform.
     #[serde(rename = "amd_milan")]
     AmdMilan,
-    /// An AMD Turin-like CPU platform. Prefer `amd_turin_v2` over this; this
+    /// An AMD Turin-like CPU platform. Prefer `amd_turin_v3` over this; this
     /// CPU platform is retained for instances that specifically requested it
-    /// before `amd_turin_v2` was added.
+    /// before `amd_turin_v3` was added.
     ///
     /// This initial version of the Turin CPU platform includes no cache or TLB information in CPUID leaf `8000_0006`. While this was intentional, Oxide later discovered some guest software interprets the zeroed leaves as reporting cache sizes of 0 bytes and behaves incorrectly and unpredictably as a result (see [Propolis#1152](https://github.com/oxidecomputer/propolis/issues/1152)).
     #[serde(rename = "amd_turin")]
     AmdTurin,
-    /// An AMD Turin-like CPU platform.
+    /// An AMD Turin-like CPU platform. Consider moving instances that
+    /// explicitly require this platform to `amd_turin_v3` to avoid guest
+    /// application crashes, numerical incorrectness, and degraded performance
+    /// for certain workloads.
     ///
-    /// This version of the Turin CPU platform includes cache and TLB
-    /// information in CPUID leaf `8000_0006`, similar to the cache information
-    /// included in the initial Milan-like CPU platform.
+    /// Compared to the previous `amd_turin`, this version of the Turin CPU
+    /// platform presents cache and TLB information in CPUID leaf `8000_0006`,
+    /// similar to the cache information presented by the initial Milan-like CPU
+    /// platform.
+    ///
+    /// `amd_turin_v2` and `amd_turin` present all-zeros for extended cache topology CUPID leaf `8000_001D`. Some guest software incorrectly interprets these zeros as meaningful values despite leaf `8000_0001`'s `TopologyExtensions` bit indicating that leaf `8000_001D` is reserved. See [Propolis#1258](https://github.com/oxidecomputer/propolis/issues/1258) for some known-affected software and versions.
+    ///
+    /// Finally, L2 cache associativity is presented incorrectly in this CPU
+    /// version, and L2 TLB sizes are scaled by 32 without the corresponding
+    /// `L2TlbSizeX32` bit set in the "Extended Feature Identification 2" leaf.
+    /// These errors are both resolved in `amd_turin_v3` and later, but neither
+    /// is known to cause issues for guest software.
     #[serde(rename = "amd_turin_v2")]
     AmdTurinV2,
+    /// An AMD Turin-like CPU platform.
+    ///
+    /// This version of the Turin CPU platform supports x2APIC, which can result
+    /// in improved guest performance and reduced latencies for some workloads.
+    ///
+    /// This version of the Turin CPU platform also presents cache information
+    /// in both CPUID leaves `8000_0006` and `8000_001D`, addressing some guest
+    /// software incompatibilities seen in prior versions of the Turin CPU
+    /// platform.
+    ///
+    /// L3 caches as presented in `amd_turin_v3` more closely resemble hardware:
+    /// L3 caches are up to 32 MiB, each shared across up to 16 vCPUs.
+    #[serde(rename = "amd_turin_v3")]
+    AmdTurinV3,
 }
 
 impl ::std::fmt::Display for InstanceCpuPlatform {
@@ -5589,6 +5615,7 @@ impl ::std::fmt::Display for InstanceCpuPlatform {
             Self::AmdMilan => f.write_str("amd_milan"),
             Self::AmdTurin => f.write_str("amd_turin"),
             Self::AmdTurinV2 => f.write_str("amd_turin_v2"),
+            Self::AmdTurinV3 => f.write_str("amd_turin_v3"),
         }
     }
 }
@@ -5600,6 +5627,7 @@ impl ::std::str::FromStr for InstanceCpuPlatform {
             "amd_milan" => Ok(Self::AmdMilan),
             "amd_turin" => Ok(Self::AmdTurin),
             "amd_turin_v2" => Ok(Self::AmdTurinV2),
+            "amd_turin_v3" => Ok(Self::AmdTurinV3),
             _ => Err("invalid value".into()),
         }
     }
@@ -10683,6 +10711,11 @@ impl Silo {
 /// View of silo authentication settings
 #[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
 pub struct SiloAuthSettings {
+    /// Agreement text to display on local login pages. Users must agree before
+    /// proceeding. Not intended to be shown on SAML login pages, as we expect
+    /// the identity provider's login page to provide this text.
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub agreement_text: ::std::option::Option<::std::string::String>,
     /// Maximum lifetime of a device token in seconds. If set to null, users
     /// will be able to create tokens that do not expire.
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -10699,6 +10732,13 @@ impl SiloAuthSettings {
 /// Updateable properties of a silo's settings.
 #[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
 pub struct SiloAuthSettingsUpdate {
+    /// Agreement text to display on local login pages. Users must agree before
+    /// proceeding. Not intended to be shown on SAML login pages, as we expect
+    /// the identity provider's login page to provide this text.
+    ///
+    /// Changes may take up to about a minute to appear on login pages.
+    #[serde(deserialize_with = "::std::option::Option::deserialize")]
+    pub agreement_text: ::std::option::Option<::std::string::String>,
     /// Maximum lifetime of a device token in seconds. If set to null, users
     /// will be able to create tokens that do not expire.
     #[serde(deserialize_with = "::std::option::Option::deserialize")]
@@ -10864,6 +10904,24 @@ pub struct SiloIpPoolResultsPage {
 
 impl SiloIpPoolResultsPage {
     pub fn builder() -> builder::SiloIpPoolResultsPage {
+        Default::default()
+    }
+}
+
+/// Login agreement for a silo.
+#[derive(
+    :: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, Default, schemars :: JsonSchema,
+)]
+pub struct SiloLoginAgreement {
+    /// Agreement text to display on local login pages. Users must agree before
+    /// proceeding. Not intended to be shown on SAML login pages, as we expect
+    /// the identity provider's login page to provide this text.
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub agreement_text: ::std::option::Option<::std::string::String>,
+}
+
+impl SiloLoginAgreement {
+    pub fn builder() -> builder::SiloLoginAgreement {
         Default::default()
     }
 }
@@ -11210,6 +11268,500 @@ pub struct SledAddPrecheckOverrides {
 impl SledAddPrecheckOverrides {
     pub fn builder() -> builder::SledAddPrecheckOverrides {
         Default::default()
+    }
+}
+
+/// Cubby where the sled being expunged was last known to be, and how the system
+/// learned that
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+pub struct SledExpungeCubby {
+    /// Physical slot in the rack
+    pub slot: u16,
+    /// How the system learned that the sled is in this cubby
+    pub source: SledExpungeCubbySource,
+}
+
+impl SledExpungeCubby {
+    pub fn builder() -> builder::SledExpungeCubby {
+        Default::default()
+    }
+}
+
+/// How the system learned which cubby the sled of an expunge request is in
+///
+/// Only the most recent source is kept. For example, if a sled is found in a
+/// different cubby after it was found in inventory, the source becomes
+/// `relocated`.
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
+pub enum SledExpungeCubbySource {
+    /// When the request was created, the sled was found in the latest inventory
+    /// collection.
+    #[serde(rename = "inventory")]
+    Inventory,
+    /// When the request was created, the sled was not in the latest inventory
+    /// collection. It was found later, while it was being powered off.
+    #[serde(rename = "found_after_absent")]
+    FoundAfterAbsent,
+    /// While the sled was being powered off, it was found in a different cubby
+    /// from the one recorded before.
+    #[serde(rename = "relocated")]
+    Relocated,
+}
+
+impl ::std::fmt::Display for SledExpungeCubbySource {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Inventory => f.write_str("inventory"),
+            Self::FoundAfterAbsent => f.write_str("found_after_absent"),
+            Self::Relocated => f.write_str("relocated"),
+        }
+    }
+}
+
+impl ::std::str::FromStr for SledExpungeCubbySource {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "inventory" => Ok(Self::Inventory),
+            "found_after_absent" => Ok(Self::FoundAfterAbsent),
+            "relocated" => Ok(Self::Relocated),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+
+impl ::std::convert::TryFrom<&str> for SledExpungeCubbySource {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for SledExpungeCubbySource {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+/// Overrides for limits on expunging a sled
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+pub struct SledExpungeLimitOverrides {
+    /// Maximum number of distributed storage regions and region snapshots that
+    /// may be stored on the sled's in-service physical disks and still expunge
+    /// that sled via the external API
+    ///
+    /// Overriding this limit can result in allowing expunge operations that
+    /// overload the control plane, requiring Oxide support over the technician
+    /// port to restore service. This override is provided for working around
+    /// problems at the direction of Oxide support. It should not generally be
+    /// used.
+    #[serde(default = "defaults::default_u64::<u32, 50>")]
+    pub max_crucible_resources: u32,
+}
+
+impl ::std::default::Default for SledExpungeLimitOverrides {
+    fn default() -> Self {
+        Self {
+            max_crucible_resources: defaults::default_u64::<u32, 50>(),
+        }
+    }
+}
+
+impl SledExpungeLimitOverrides {
+    pub fn builder() -> builder::SledExpungeLimitOverrides {
+        Default::default()
+    }
+}
+
+/// Parameters for expunging a sled
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+pub struct SledExpungeParams {
+    /// Optional overrides for limits on this operation
+    ///
+    /// Overriding limits is dangerous and should only be done at the direction
+    /// of Oxide support.
+    #[serde(default = "defaults::sled_expunge_params_override_limits")]
+    pub override_limits: SledExpungeLimitOverrides,
+    /// Serial number of the sled to expunge
+    ///
+    /// This must exactly match the serial number of the sled in the path. It
+    /// confirms that the caller means to expunge that sled.
+    pub serial: ::std::string::String,
+}
+
+impl SledExpungeParams {
+    pub fn builder() -> builder::SledExpungeParams {
+        Default::default()
+    }
+}
+
+/// Result of powering off the sled of an expunge request
+///
+/// The system powers a sled off before it expunges the sled. It first looks in
+/// the cubby where the sled was last seen. If the sled isn't there, it checks
+/// every sled cubby in the rack that holds a powered-on sled. The system keeps
+/// retrying until it has powered the sled off, has found it already powered
+/// off, or has identified every powered-on sled in the rack as some other sled.
+///
+/// Every outcome except `not_found` names the cubby the sled was found in.
+/// `not_found` names the cubby the sled was last known to be in, if there is
+/// one.
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[serde(tag = "type")]
+pub enum SledExpungePowerOffOutcome {
+    /// The sled was found powered on in its cubby, and the system powered it
+    /// off through Ignition.
+    #[serde(rename = "powered_off")]
+    PoweredOff {
+        /// The sled's cubby
+        cubby: SledExpungeCubby,
+    },
+    /// The sled was found in its cubby, already powered off, so nothing was
+    /// done.
+    #[serde(rename = "already_off")]
+    AlreadyOff {
+        /// The sled's cubby
+        cubby: SledExpungeCubby,
+    },
+    /// The sled was not found in its last known cubby, or powered on in any
+    /// sled cubby in the rack, so nothing was done.
+    ///
+    /// Only cubbies that hold a powered-on sled are checked. The sled may have
+    /// been removed from the rack, or it may still be sitting in a cubby,
+    /// powered off.
+    #[serde(rename = "not_found")]
+    NotFound {
+        /// Cubby the sled was last known to be in
+        ///
+        /// This is absent if the sled was never found.
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        last_known_cubby: ::std::option::Option<SledExpungeCubby>,
+    },
+}
+
+/// For a failed request, whether the power-off step finished before the request
+/// failed
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[serde(tag = "type")]
+pub enum SledExpungePowerOffProgress {
+    /// The request failed before the power-off step finished.
+    ///
+    /// The system had not finished powering the sled off, so the sled may still
+    /// be running.
+    #[serde(rename = "pending")]
+    Pending {
+        /// Cubby the sled was last known to be in
+        ///
+        /// This is absent if no cubby is known.
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        cubby: ::std::option::Option<SledExpungeCubby>,
+    },
+    /// The power-off step finished before the request failed.
+    #[serde(rename = "settled")]
+    Settled {
+        /// Result of powering the sled off
+        outcome: SledExpungePowerOffOutcome,
+    },
+}
+
+/// A request to expunge a sled
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+pub struct SledExpungeRequest {
+    /// Part number and serial number of the sled being expunged
+    pub baseboard_id: BaseboardId,
+    /// Unique, immutable, system-controlled identifier for the request
+    pub id: SledExpungeRequestUuid,
+    /// ID of the rack that the sled is in
+    pub rack_id: RackUuid,
+    /// Version of the rack membership change that removes the sled
+    ///
+    /// Use this with `rack_membership_status` to check on that change, or with
+    /// `rack_membership_abort` to abort it.
+    pub rack_membership_version: RackMembershipVersion,
+    /// ID of the sled being expunged
+    pub sled_id: SledUuid,
+    /// Current state of the request, with the details specific to that state
+    pub status: SledExpungeRequestState,
+    /// Timestamp when the request was created
+    pub time_created: ::chrono::DateTime<::chrono::offset::Utc>,
+    /// Timestamp when the request was last modified
+    pub time_modified: ::chrono::DateTime<::chrono::offset::Utc>,
+    /// Timestamp when the request's state last changed, or when the request was
+    /// created if its state hasn't changed since
+    ///
+    /// Use this to see how long the request has been in its current state.
+    /// Unlike `time_modified`, this doesn't change when only `last_error` or
+    /// the recorded cubby changes. For a finished request, this is the same as
+    /// its `time_completed`.
+    pub time_state_updated: ::chrono::DateTime<::chrono::offset::Utc>,
+}
+
+impl SledExpungeRequest {
+    pub fn builder() -> builder::SledExpungeRequest {
+        Default::default()
+    }
+}
+
+/// A single page of results
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+pub struct SledExpungeRequestResultsPage {
+    /// list of items on this page of results
+    pub items: ::std::vec::Vec<SledExpungeRequest>,
+    /// token used to fetch the next page of results (if any)
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub next_page: ::std::option::Option<::std::string::String>,
+}
+
+impl SledExpungeRequestResultsPage {
+    pub fn builder() -> builder::SledExpungeRequestResultsPage {
+        Default::default()
+    }
+}
+
+/// State of a sled expunge request, with the details specific to that state
+///
+/// A request starts in `waiting_for_rack_membership_change`, and then moves
+/// through `powering_off` and `expunging` to `done`. A request can instead end
+/// as `aborted` or `failed`. The `done`, `aborted` and `failed` states are
+/// final.
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[serde(tag = "state")]
+pub enum SledExpungeRequestState {
+    /// The request is waiting for the rack membership change that removes the
+    /// sled to start committing.
+    ///
+    /// The sled has not been powered off or expunged yet. Aborting the rack
+    /// membership change while the request is in this state also aborts the
+    /// request.
+    #[serde(rename = "waiting_for_rack_membership_change")]
+    WaitingForRackMembershipChange {
+        /// Cubby where the sled's service processor was found when the request
+        /// was created
+        ///
+        /// This is absent if the sled was not found at that time.
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        cubby: ::std::option::Option<SledExpungeCubby>,
+        /// Why the request needs attention, if it does
+        ///
+        /// This is set when the rack membership change has taken much longer
+        /// than expected to start committing. The message says how to abort the
+        /// change. The system keeps waiting for the change while this is set.
+        /// It is cleared when the request moves to its next state.
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        last_error: ::std::option::Option<::std::string::String>,
+    },
+    /// The rack membership change that removes the sled has started committing,
+    /// and the system is powering the sled off.
+    #[serde(rename = "powering_off")]
+    PoweringOff {
+        /// Cubby the sled was last known to be in
+        ///
+        /// This is absent if no cubby is known.
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        cubby: ::std::option::Option<SledExpungeCubby>,
+        /// Why the request needs attention, if it does
+        ///
+        /// This is set when the system couldn't power the sled off, or couldn't
+        /// confirm where the sled is. The system keeps retrying while this is
+        /// set. It is cleared when the request moves to its next state.
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        last_error: ::std::option::Option<::std::string::String>,
+    },
+    /// The power-off step has finished, and the system is marking the sled and
+    /// its physical disks as expunged.
+    #[serde(rename = "expunging")]
+    Expunging {
+        /// Why the request needs attention, if it does
+        ///
+        /// The system keeps retrying while this is set. It is cleared when the
+        /// request moves to its next state.
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        last_error: ::std::option::Option<::std::string::String>,
+        /// Result of powering the sled off
+        power_off: SledExpungePowerOffOutcome,
+    },
+    /// The sled and its physical disks have been marked as expunged.
+    ///
+    /// Recovery from the expungement may not have finished yet. When automatic
+    /// planning is enabled, the system goes on to remove the control plane
+    /// services that were on the sled and to deploy replacements on other
+    /// sleds.
+    #[serde(rename = "done")]
+    Done {
+        /// Result of powering the sled off
+        power_off: SledExpungePowerOffOutcome,
+        /// Timestamp when the request completed
+        time_completed: ::chrono::DateTime<::chrono::offset::Utc>,
+    },
+    /// The request was aborted.
+    ///
+    /// An operator aborted the rack membership change that would have removed
+    /// the sled, with `rack_membership_abort`, while the request was waiting
+    /// for it.
+    ///
+    /// The sled was not powered off or expunged, and it is still a member of
+    /// the rack.
+    ///
+    /// To retry the expunge, submit a new expunge request.
+    #[serde(rename = "aborted")]
+    Aborted {
+        /// Cubby where the sled's service processor was found when the request
+        /// was created
+        ///
+        /// This is absent if the sled was not found at that time.
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        cubby: ::std::option::Option<SledExpungeCubby>,
+        /// Timestamp when the request moved to `aborted`
+        ///
+        /// This can be later than when the rack membership change was aborted.
+        time_completed: ::chrono::DateTime<::chrono::offset::Utc>,
+    },
+    /// The request can't continue, because the system found a problem that it
+    /// can't handle on its own.
+    ///
+    /// This doesn't happen in normal operation. Contact Oxide support.
+    ///
+    /// A failed request doesn't mean that the sled was left untouched. The sled
+    /// may have been powered off, and it may have been expunged outside this
+    /// request. `failure_reason` and `power_off` say how far the request got.
+    ///
+    /// Requests never fail for operational reasons, such as an unreachable
+    /// service processor, because the system keeps retrying those.
+    #[serde(rename = "failed")]
+    Failed {
+        /// Why the request failed
+        failure_reason: ::std::string::String,
+        /// Whether the power-off step finished before the request failed, and
+        /// if so, its result
+        power_off: SledExpungePowerOffProgress,
+        /// Timestamp when the request failed
+        time_completed: ::chrono::DateTime<::chrono::offset::Utc>,
+    },
+}
+
+/// `SledExpungeRequestUuid`
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+#[serde(transparent)]
+pub struct SledExpungeRequestUuid(pub ::uuid::Uuid);
+impl ::std::ops::Deref for SledExpungeRequestUuid {
+    type Target = ::uuid::Uuid;
+    fn deref(&self) -> &::uuid::Uuid {
+        &self.0
+    }
+}
+
+impl ::std::convert::From<SledExpungeRequestUuid> for ::uuid::Uuid {
+    fn from(value: SledExpungeRequestUuid) -> Self {
+        value.0
+    }
+}
+
+impl ::std::convert::From<::uuid::Uuid> for SledExpungeRequestUuid {
+    fn from(value: ::uuid::Uuid) -> Self {
+        Self(value)
+    }
+}
+
+impl ::std::fmt::Display for SledExpungeRequestUuid {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
+impl ::std::str::FromStr for SledExpungeRequestUuid {
+    type Err = <::uuid::Uuid as ::std::str::FromStr>::Err;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.parse()?))
+    }
+}
+
+/// Response to a call to expunge a sled
+#[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug, schemars :: JsonSchema)]
+pub struct SledExpungeResponse {
+    /// Whether this call created the request or found an existing one
+    pub outcome: SledExpungeResponseOutcome,
+    /// The sled's expunge request
+    pub request: SledExpungeRequest,
+}
+
+impl SledExpungeResponse {
+    pub fn builder() -> builder::SledExpungeResponse {
+        Default::default()
+    }
+}
+
+/// Whether a call to expunge a sled created a request or found an existing one
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
+pub enum SledExpungeResponseOutcome {
+    /// This call created a new request, and proposed the rack membership change
+    /// that removes the sled.
+    #[serde(rename = "created")]
+    Created,
+    /// The sled already had an unfinished request, which is returned unchanged.
+    #[serde(rename = "existing")]
+    Existing,
+}
+
+impl ::std::fmt::Display for SledExpungeResponseOutcome {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Created => f.write_str("created"),
+            Self::Existing => f.write_str("existing"),
+        }
+    }
+}
+
+impl ::std::str::FromStr for SledExpungeResponseOutcome {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "created" => Ok(Self::Created),
+            "existing" => Ok(Self::Existing),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+
+impl ::std::convert::TryFrom<&str> for SledExpungeResponseOutcome {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for SledExpungeResponseOutcome {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
     }
 }
 

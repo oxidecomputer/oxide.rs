@@ -54,7 +54,7 @@ pub mod prelude {
 ///
 /// API for interacting with the Oxide control plane
 ///
-/// Version: 2026120700.0.0
+/// Version: 2026121001.0.0
 pub struct Client {
     pub(crate) baseurl: String,
     pub(crate) client: reqwest::Client,
@@ -98,7 +98,7 @@ impl Client {
 
 impl ClientInfo<()> for Client {
     fn api_version() -> &'static str {
-        "2026120700.0.0"
+        "2026121001.0.0"
     }
 
     fn baseurl(&self) -> &str {
@@ -2380,6 +2380,20 @@ pub trait ClientLoginExt {
     ///    .await;
     /// ```
     fn login_local(&self) -> builder::LoginLocal<'_>;
+    /// Fetch silo login agreement
+    ///
+    /// Returns the terms users must agree to before logging in with
+    /// username/password (with SAML, IdPs provide the text). No authentication
+    /// required, so this endpoint can be called to show on login pages.
+    ///
+    /// Sends a `GET` request to `/v1/login-agreement`
+    ///
+    /// ```ignore
+    /// let response = client.login_agreement()
+    ///    .send()
+    ///    .await;
+    /// ```
+    fn login_agreement(&self) -> builder::LoginAgreement<'_>;
 }
 
 impl ClientLoginExt for Client {
@@ -2389,6 +2403,10 @@ impl ClientLoginExt for Client {
 
     fn login_local(&self) -> builder::LoginLocal<'_> {
         builder::LoginLocal::new(self)
+    }
+
+    fn login_agreement(&self) -> builder::LoginAgreement<'_> {
+        builder::LoginAgreement::new(self)
     }
 }
 
@@ -3645,6 +3663,40 @@ pub trait ClientSystemHardwareExt {
     ///    .await;
     /// ```
     fn rack_list_unadopted(&self) -> builder::RackListUnadopted<'_>;
+    /// List sled expunge requests
+    ///
+    /// Requests in every state are listed, oldest first by default.
+    ///
+    /// Sends a `GET` request to `/v1/system/hardware/sled-expunge-requests`
+    ///
+    /// Arguments:
+    /// - `limit`: Maximum number of items returned by a single call
+    /// - `page_token`: Token returned by previous call to retrieve the
+    ///   subsequent page
+    /// - `sort_by`
+    /// ```ignore
+    /// let response = client.sled_expunge_request_list()
+    ///    .limit(limit)
+    ///    .page_token(page_token)
+    ///    .sort_by(sort_by)
+    ///    .send()
+    ///    .await;
+    /// ```
+    fn sled_expunge_request_list(&self) -> builder::SledExpungeRequestList<'_>;
+    /// Fetch sled expunge request
+    ///
+    /// Sends a `GET` request to
+    /// `/v1/system/hardware/sled-expunge-requests/{sled_expunge_request_id}`
+    ///
+    /// Arguments:
+    /// - `sled_expunge_request_id`: ID of the sled expunge request
+    /// ```ignore
+    /// let response = client.sled_expunge_request_view()
+    ///    .sled_expunge_request_id(sled_expunge_request_id)
+    ///    .send()
+    ///    .await;
+    /// ```
+    fn sled_expunge_request_view(&self) -> builder::SledExpungeRequestView<'_>;
     /// List sleds
     ///
     /// Sends a `GET` request to `/v1/system/hardware/sleds`
@@ -3696,6 +3748,44 @@ pub trait ClientSystemHardwareExt {
     ///    .await;
     /// ```
     fn sled_physical_disk_list(&self) -> builder::SledPhysicalDiskList<'_>;
+    /// Expunge sled
+    ///
+    /// Instructs the system to permanently stop using the specified sled and
+    /// its physical disks, and to begin recovery. Use this operation if the
+    /// sled has failed, or if it needs to be removed from the system for some
+    /// other reason. A sled can be expunged whether or not it has already been
+    /// physically removed from the rack. Expunging a sled can't be undone. To
+    /// use the sled again, it must be wiped and added as a new sled.
+    ///
+    /// The expunge is carried out asynchronously, through a sled expunge
+    /// request that this call creates and returns. To follow the request, poll
+    /// `sled_expunge_request_view` until its state is `done`, `aborted` or
+    /// `failed`. The request can be aborted with `rack_membership_abort`, but
+    /// only until the rack membership change that removes the sled starts
+    /// committing.
+    ///
+    /// Each expunged sled counts as one failure until recovery finishes, so check `expunge_precheck_view` before expunging a sled that may still be working. This operation does not run that check itself. The effects on disks and control plane services are described in the [operator documentation](https://docs.oxide.computer/guides/operator/sled-removal).
+    ///
+    /// The system imposes a limit on how many storage resources can be expunged
+    /// at once using this API. This limit assumes that there are no in-progress
+    /// repairs when the expunge operation happens (see
+    /// `expunge_precheck_view`). Oxide support may be required to expunge disks
+    /// with more storage resources or when repairs are ongoing from a previous
+    /// expungement.
+    ///
+    /// Sends a `POST` request to `/v1/system/hardware/sleds/{sled_id}/expunge`
+    ///
+    /// Arguments:
+    /// - `sled_id`: ID of the sled
+    /// - `body`
+    /// ```ignore
+    /// let response = client.sled_expunge()
+    ///    .sled_id(sled_id)
+    ///    .body(body)
+    ///    .send()
+    ///    .await;
+    /// ```
+    fn sled_expunge(&self) -> builder::SledExpunge<'_>;
     /// List instances running on given sled
     ///
     /// Sends a `GET` request to `/v1/system/hardware/sleds/{sled_id}/instances`
@@ -3907,6 +3997,14 @@ impl ClientSystemHardwareExt for Client {
         builder::RackListUnadopted::new(self)
     }
 
+    fn sled_expunge_request_list(&self) -> builder::SledExpungeRequestList<'_> {
+        builder::SledExpungeRequestList::new(self)
+    }
+
+    fn sled_expunge_request_view(&self) -> builder::SledExpungeRequestView<'_> {
+        builder::SledExpungeRequestView::new(self)
+    }
+
     fn sled_list(&self) -> builder::SledList<'_> {
         builder::SledList::new(self)
     }
@@ -3917,6 +4015,10 @@ impl ClientSystemHardwareExt for Client {
 
     fn sled_physical_disk_list(&self) -> builder::SledPhysicalDiskList<'_> {
         builder::SledPhysicalDiskList::new(self)
+    }
+
+    fn sled_expunge(&self) -> builder::SledExpunge<'_> {
+        builder::SledExpunge::new(self)
     }
 
     fn sled_instance_list(&self) -> builder::SledInstanceList<'_> {

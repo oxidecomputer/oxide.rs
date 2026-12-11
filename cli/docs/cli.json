@@ -677,6 +677,10 @@
           "operation_id": "auth_settings_update",
           "args": [
             {
+              "long": "agreement-text",
+              "help": "Agreement text to display on local login pages. Users must agree before proceeding. Not intended to be shown on SAML login pages, as we expect the identity provider's login page to provide this text.\n\nChanges may take up to about a minute to appear on login pages."
+            },
+            {
               "long": "device-token-max-ttl-seconds",
               "help": "Maximum lifetime of a device token in seconds. If set to null, users will be able to create tokens that do not expire."
             },
@@ -3124,7 +3128,8 @@
               "values": [
                 "amd_milan",
                 "amd_turin",
-                "amd_turin_v2"
+                "amd_turin_v2",
+                "amd_turin_v3"
               ],
               "help": "The CPU platform to be used for this instance. If this is `null`, the instance requires no particular CPU platform; when it is started the instance will have the most general CPU platform supported by the sled it is initially placed on."
             },
@@ -4009,7 +4014,8 @@
               "values": [
                 "amd_milan",
                 "amd_turin",
-                "amd_turin_v2"
+                "amd_turin_v2",
+                "amd_turin_v3"
               ],
               "help": "The CPU platform to be used for this instance. If this is `null`, the instance requires no particular CPU platform; when it is started the instance will have the most general CPU platform supported by the sled it is initially placed on."
             },
@@ -6403,6 +6409,85 @@
                       "long": "sort-by",
                       "values": [
                         "id_ascending"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "expunge",
+                  "about": "Expunge sled\n\nInstructs the system to permanently stop using the specified sled and its physical disks, and to begin recovery. Use this operation if the sled has failed, or if it needs to be removed from the system for some other reason. A sled can be expunged whether or not it has already been physically removed from the rack. Expunging a sled can't be undone. To use the sled again, it must be wiped and added as a new sled.\n\nThe expunge is carried out asynchronously, through a sled expunge request that this call creates and returns. To follow the request, poll `sled_expunge_request_view` until its state is `done`, `aborted` or `failed`. The request can be aborted with `rack_membership_abort`, but only until the rack membership change that removes the sled starts committing.\n\nEach expunged sled counts as one failure until recovery finishes, so check `expunge_precheck_view` before expunging a sled that may still be working. This operation does not run that check itself. The effects on disks and control plane services are described in the [operator documentation](https://docs.oxide.computer/guides/operator/sled-removal).\n\nThe system imposes a limit on how many storage resources can be expunged at once using this API. This limit assumes that there are no in-progress repairs when the expunge operation happens (see `expunge_precheck_view`). Oxide support may be required to expunge disks with more storage resources or when repairs are ongoing from a previous expungement.",
+                  "operation_id": "sled_expunge",
+                  "args": [
+                    {
+                      "long": "json-body",
+                      "help": "Path to a file that contains the full json body."
+                    },
+                    {
+                      "long": "json-body-schema",
+                      "help": "Print the schema for the JSON body and exit."
+                    },
+                    {
+                      "long": "profile",
+                      "help": "Configuration profile to use for commands",
+                      "global": true
+                    },
+                    {
+                      "long": "serial",
+                      "help": "Serial number of the sled to expunge\n\nThis must exactly match the serial number of the sled in the path. It confirms that the caller means to expunge that sled."
+                    },
+                    {
+                      "long": "sled-id",
+                      "help": "ID of the sled"
+                    }
+                  ]
+                },
+                {
+                  "name": "expunge-request",
+                  "args": [
+                    {
+                      "long": "profile",
+                      "help": "Configuration profile to use for commands",
+                      "global": true
+                    }
+                  ],
+                  "subcommands": [
+                    {
+                      "name": "list",
+                      "about": "List sled expunge requests\n\nRequests in every state are listed, oldest first by default.",
+                      "operation_id": "sled_expunge_request_list",
+                      "args": [
+                        {
+                          "long": "limit",
+                          "help": "Maximum number of items returned by a single call"
+                        },
+                        {
+                          "long": "profile",
+                          "help": "Configuration profile to use for commands",
+                          "global": true
+                        },
+                        {
+                          "long": "sort-by",
+                          "values": [
+                            "time_and_id_ascending",
+                            "time_and_id_descending"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "view",
+                      "about": "Fetch sled expunge request",
+                      "operation_id": "sled_expunge_request_view",
+                      "args": [
+                        {
+                          "long": "profile",
+                          "help": "Configuration profile to use for commands",
+                          "global": true
+                        },
+                        {
+                          "long": "sled-expunge-request-id",
+                          "help": "ID of the sled expunge request"
+                        }
                       ]
                     }
                   ]

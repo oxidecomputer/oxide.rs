@@ -21184,6 +21184,8 @@ impl ::std::convert::From<super::Silo> for Silo {
 
 #[derive(Clone, Debug)]
 pub struct SiloAuthSettings {
+    agreement_text:
+        ::std::result::Result<::std::option::Option<::std::string::String>, ::std::string::String>,
     device_token_max_ttl_seconds:
         ::std::result::Result<::std::option::Option<u32>, ::std::string::String>,
     silo_id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
@@ -21192,6 +21194,7 @@ pub struct SiloAuthSettings {
 impl ::std::default::Default for SiloAuthSettings {
     fn default() -> Self {
         Self {
+            agreement_text: Ok(Default::default()),
             device_token_max_ttl_seconds: Ok(Default::default()),
             silo_id: Err("no value supplied for silo_id".to_string()),
         }
@@ -21199,6 +21202,17 @@ impl ::std::default::Default for SiloAuthSettings {
 }
 
 impl SiloAuthSettings {
+    pub fn agreement_text<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.agreement_text = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for agreement_text: {e}"));
+        self
+    }
+
     pub fn device_token_max_ttl_seconds<T>(mut self, value: T) -> Self
     where
         T: ::std::convert::TryInto<::std::option::Option<u32>>,
@@ -21228,6 +21242,7 @@ impl ::std::convert::TryFrom<SiloAuthSettings> for super::SiloAuthSettings {
         value: SiloAuthSettings,
     ) -> ::std::result::Result<Self, super::error::ConversionError> {
         Ok(Self {
+            agreement_text: value.agreement_text?,
             device_token_max_ttl_seconds: value.device_token_max_ttl_seconds?,
             silo_id: value.silo_id?,
         })
@@ -21237,6 +21252,7 @@ impl ::std::convert::TryFrom<SiloAuthSettings> for super::SiloAuthSettings {
 impl ::std::convert::From<super::SiloAuthSettings> for SiloAuthSettings {
     fn from(value: super::SiloAuthSettings) -> Self {
         Self {
+            agreement_text: Ok(value.agreement_text),
             device_token_max_ttl_seconds: Ok(value.device_token_max_ttl_seconds),
             silo_id: Ok(value.silo_id),
         }
@@ -21245,6 +21261,8 @@ impl ::std::convert::From<super::SiloAuthSettings> for SiloAuthSettings {
 
 #[derive(Clone, Debug)]
 pub struct SiloAuthSettingsUpdate {
+    agreement_text:
+        ::std::result::Result<::std::option::Option<::std::string::String>, ::std::string::String>,
     device_token_max_ttl_seconds:
         ::std::result::Result<::std::option::Option<::std::num::NonZeroU32>, ::std::string::String>,
 }
@@ -21252,6 +21270,7 @@ pub struct SiloAuthSettingsUpdate {
 impl ::std::default::Default for SiloAuthSettingsUpdate {
     fn default() -> Self {
         Self {
+            agreement_text: Err("no value supplied for agreement_text".to_string()),
             device_token_max_ttl_seconds: Err(
                 "no value supplied for device_token_max_ttl_seconds".to_string()
             ),
@@ -21260,6 +21279,17 @@ impl ::std::default::Default for SiloAuthSettingsUpdate {
 }
 
 impl SiloAuthSettingsUpdate {
+    pub fn agreement_text<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.agreement_text = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for agreement_text: {e}"));
+        self
+    }
+
     pub fn device_token_max_ttl_seconds<T>(mut self, value: T) -> Self
     where
         T: ::std::convert::TryInto<::std::option::Option<::std::num::NonZeroU32>>,
@@ -21278,6 +21308,7 @@ impl ::std::convert::TryFrom<SiloAuthSettingsUpdate> for super::SiloAuthSettings
         value: SiloAuthSettingsUpdate,
     ) -> ::std::result::Result<Self, super::error::ConversionError> {
         Ok(Self {
+            agreement_text: value.agreement_text?,
             device_token_max_ttl_seconds: value.device_token_max_ttl_seconds?,
         })
     }
@@ -21286,6 +21317,7 @@ impl ::std::convert::TryFrom<SiloAuthSettingsUpdate> for super::SiloAuthSettings
 impl ::std::convert::From<super::SiloAuthSettingsUpdate> for SiloAuthSettingsUpdate {
     fn from(value: super::SiloAuthSettingsUpdate) -> Self {
         Self {
+            agreement_text: Ok(value.agreement_text),
             device_token_max_ttl_seconds: Ok(value.device_token_max_ttl_seconds),
         }
     }
@@ -21638,6 +21670,52 @@ impl ::std::convert::From<super::SiloIpPoolResultsPage> for SiloIpPoolResultsPag
         Self {
             items: Ok(value.items),
             next_page: Ok(value.next_page),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct SiloLoginAgreement {
+    agreement_text:
+        ::std::result::Result<::std::option::Option<::std::string::String>, ::std::string::String>,
+}
+
+impl ::std::default::Default for SiloLoginAgreement {
+    fn default() -> Self {
+        Self {
+            agreement_text: Ok(Default::default()),
+        }
+    }
+}
+
+impl SiloLoginAgreement {
+    pub fn agreement_text<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.agreement_text = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for agreement_text: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<SiloLoginAgreement> for super::SiloLoginAgreement {
+    type Error = super::error::ConversionError;
+    fn try_from(
+        value: SiloLoginAgreement,
+    ) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            agreement_text: value.agreement_text?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::SiloLoginAgreement> for SiloLoginAgreement {
+    fn from(value: super::SiloLoginAgreement) -> Self {
+        Self {
+            agreement_text: Ok(value.agreement_text),
         }
     }
 }
@@ -22712,6 +22790,465 @@ impl ::std::convert::From<super::SledAddPrecheckOverrides> for SledAddPrecheckOv
         Self {
             allow_unverified_sled_software: Ok(value.allow_unverified_sled_software),
             allow_without_settled_target_release: Ok(value.allow_without_settled_target_release),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct SledExpungeCubby {
+    slot: ::std::result::Result<u16, ::std::string::String>,
+    source: ::std::result::Result<super::SledExpungeCubbySource, ::std::string::String>,
+}
+
+impl ::std::default::Default for SledExpungeCubby {
+    fn default() -> Self {
+        Self {
+            slot: Err("no value supplied for slot".to_string()),
+            source: Err("no value supplied for source".to_string()),
+        }
+    }
+}
+
+impl SledExpungeCubby {
+    pub fn slot<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<u16>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.slot = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for slot: {e}"));
+        self
+    }
+
+    pub fn source<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::SledExpungeCubbySource>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.source = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for source: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<SledExpungeCubby> for super::SledExpungeCubby {
+    type Error = super::error::ConversionError;
+    fn try_from(
+        value: SledExpungeCubby,
+    ) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            slot: value.slot?,
+            source: value.source?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::SledExpungeCubby> for SledExpungeCubby {
+    fn from(value: super::SledExpungeCubby) -> Self {
+        Self {
+            slot: Ok(value.slot),
+            source: Ok(value.source),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct SledExpungeLimitOverrides {
+    max_crucible_resources: ::std::result::Result<u32, ::std::string::String>,
+}
+
+impl ::std::default::Default for SledExpungeLimitOverrides {
+    fn default() -> Self {
+        Self {
+            max_crucible_resources: Ok(super::defaults::default_u64::<u32, 50>()),
+        }
+    }
+}
+
+impl SledExpungeLimitOverrides {
+    pub fn max_crucible_resources<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<u32>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.max_crucible_resources = value.try_into().map_err(|e| {
+            format!("error converting supplied value for max_crucible_resources: {e}")
+        });
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<SledExpungeLimitOverrides> for super::SledExpungeLimitOverrides {
+    type Error = super::error::ConversionError;
+    fn try_from(
+        value: SledExpungeLimitOverrides,
+    ) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            max_crucible_resources: value.max_crucible_resources?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::SledExpungeLimitOverrides> for SledExpungeLimitOverrides {
+    fn from(value: super::SledExpungeLimitOverrides) -> Self {
+        Self {
+            max_crucible_resources: Ok(value.max_crucible_resources),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct SledExpungeParams {
+    override_limits: ::std::result::Result<super::SledExpungeLimitOverrides, ::std::string::String>,
+    serial: ::std::result::Result<::std::string::String, ::std::string::String>,
+}
+
+impl ::std::default::Default for SledExpungeParams {
+    fn default() -> Self {
+        Self {
+            override_limits: Ok(super::defaults::sled_expunge_params_override_limits()),
+            serial: Err("no value supplied for serial".to_string()),
+        }
+    }
+}
+
+impl SledExpungeParams {
+    pub fn override_limits<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::SledExpungeLimitOverrides>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.override_limits = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for override_limits: {e}"));
+        self
+    }
+
+    pub fn serial<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::string::String>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.serial = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for serial: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<SledExpungeParams> for super::SledExpungeParams {
+    type Error = super::error::ConversionError;
+    fn try_from(
+        value: SledExpungeParams,
+    ) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            override_limits: value.override_limits?,
+            serial: value.serial?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::SledExpungeParams> for SledExpungeParams {
+    fn from(value: super::SledExpungeParams) -> Self {
+        Self {
+            override_limits: Ok(value.override_limits),
+            serial: Ok(value.serial),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct SledExpungeRequest {
+    baseboard_id: ::std::result::Result<super::BaseboardId, ::std::string::String>,
+    id: ::std::result::Result<super::SledExpungeRequestUuid, ::std::string::String>,
+    rack_id: ::std::result::Result<super::RackUuid, ::std::string::String>,
+    rack_membership_version:
+        ::std::result::Result<super::RackMembershipVersion, ::std::string::String>,
+    sled_id: ::std::result::Result<super::SledUuid, ::std::string::String>,
+    status: ::std::result::Result<super::SledExpungeRequestState, ::std::string::String>,
+    time_created:
+        ::std::result::Result<::chrono::DateTime<::chrono::offset::Utc>, ::std::string::String>,
+    time_modified:
+        ::std::result::Result<::chrono::DateTime<::chrono::offset::Utc>, ::std::string::String>,
+    time_state_updated:
+        ::std::result::Result<::chrono::DateTime<::chrono::offset::Utc>, ::std::string::String>,
+}
+
+impl ::std::default::Default for SledExpungeRequest {
+    fn default() -> Self {
+        Self {
+            baseboard_id: Err("no value supplied for baseboard_id".to_string()),
+            id: Err("no value supplied for id".to_string()),
+            rack_id: Err("no value supplied for rack_id".to_string()),
+            rack_membership_version: Err(
+                "no value supplied for rack_membership_version".to_string()
+            ),
+            sled_id: Err("no value supplied for sled_id".to_string()),
+            status: Err("no value supplied for status".to_string()),
+            time_created: Err("no value supplied for time_created".to_string()),
+            time_modified: Err("no value supplied for time_modified".to_string()),
+            time_state_updated: Err("no value supplied for time_state_updated".to_string()),
+        }
+    }
+}
+
+impl SledExpungeRequest {
+    pub fn baseboard_id<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::BaseboardId>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.baseboard_id = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for baseboard_id: {e}"));
+        self
+    }
+
+    pub fn id<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::SledExpungeRequestUuid>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.id = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for id: {e}"));
+        self
+    }
+
+    pub fn rack_id<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::RackUuid>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.rack_id = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for rack_id: {e}"));
+        self
+    }
+
+    pub fn rack_membership_version<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::RackMembershipVersion>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.rack_membership_version = value.try_into().map_err(|e| {
+            format!("error converting supplied value for rack_membership_version: {e}")
+        });
+        self
+    }
+
+    pub fn sled_id<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::SledUuid>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.sled_id = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for sled_id: {e}"));
+        self
+    }
+
+    pub fn status<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::SledExpungeRequestState>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.status = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for status: {e}"));
+        self
+    }
+
+    pub fn time_created<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::chrono::DateTime<::chrono::offset::Utc>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.time_created = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for time_created: {e}"));
+        self
+    }
+
+    pub fn time_modified<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::chrono::DateTime<::chrono::offset::Utc>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.time_modified = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for time_modified: {e}"));
+        self
+    }
+
+    pub fn time_state_updated<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::chrono::DateTime<::chrono::offset::Utc>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.time_state_updated = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for time_state_updated: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<SledExpungeRequest> for super::SledExpungeRequest {
+    type Error = super::error::ConversionError;
+    fn try_from(
+        value: SledExpungeRequest,
+    ) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            baseboard_id: value.baseboard_id?,
+            id: value.id?,
+            rack_id: value.rack_id?,
+            rack_membership_version: value.rack_membership_version?,
+            sled_id: value.sled_id?,
+            status: value.status?,
+            time_created: value.time_created?,
+            time_modified: value.time_modified?,
+            time_state_updated: value.time_state_updated?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::SledExpungeRequest> for SledExpungeRequest {
+    fn from(value: super::SledExpungeRequest) -> Self {
+        Self {
+            baseboard_id: Ok(value.baseboard_id),
+            id: Ok(value.id),
+            rack_id: Ok(value.rack_id),
+            rack_membership_version: Ok(value.rack_membership_version),
+            sled_id: Ok(value.sled_id),
+            status: Ok(value.status),
+            time_created: Ok(value.time_created),
+            time_modified: Ok(value.time_modified),
+            time_state_updated: Ok(value.time_state_updated),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct SledExpungeRequestResultsPage {
+    items: ::std::result::Result<::std::vec::Vec<super::SledExpungeRequest>, ::std::string::String>,
+    next_page:
+        ::std::result::Result<::std::option::Option<::std::string::String>, ::std::string::String>,
+}
+
+impl ::std::default::Default for SledExpungeRequestResultsPage {
+    fn default() -> Self {
+        Self {
+            items: Err("no value supplied for items".to_string()),
+            next_page: Ok(Default::default()),
+        }
+    }
+}
+
+impl SledExpungeRequestResultsPage {
+    pub fn items<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::vec::Vec<super::SledExpungeRequest>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.items = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for items: {e}"));
+        self
+    }
+
+    pub fn next_page<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.next_page = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for next_page: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<SledExpungeRequestResultsPage>
+    for super::SledExpungeRequestResultsPage
+{
+    type Error = super::error::ConversionError;
+    fn try_from(
+        value: SledExpungeRequestResultsPage,
+    ) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            items: value.items?,
+            next_page: value.next_page?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::SledExpungeRequestResultsPage> for SledExpungeRequestResultsPage {
+    fn from(value: super::SledExpungeRequestResultsPage) -> Self {
+        Self {
+            items: Ok(value.items),
+            next_page: Ok(value.next_page),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct SledExpungeResponse {
+    outcome: ::std::result::Result<super::SledExpungeResponseOutcome, ::std::string::String>,
+    request: ::std::result::Result<super::SledExpungeRequest, ::std::string::String>,
+}
+
+impl ::std::default::Default for SledExpungeResponse {
+    fn default() -> Self {
+        Self {
+            outcome: Err("no value supplied for outcome".to_string()),
+            request: Err("no value supplied for request".to_string()),
+        }
+    }
+}
+
+impl SledExpungeResponse {
+    pub fn outcome<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::SledExpungeResponseOutcome>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.outcome = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for outcome: {e}"));
+        self
+    }
+
+    pub fn request<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::SledExpungeRequest>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.request = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for request: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<SledExpungeResponse> for super::SledExpungeResponse {
+    type Error = super::error::ConversionError;
+    fn try_from(
+        value: SledExpungeResponse,
+    ) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            outcome: value.outcome?,
+            request: value.request?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::SledExpungeResponse> for SledExpungeResponse {
+    fn from(value: super::SledExpungeResponse) -> Self {
+        Self {
+            outcome: Ok(value.outcome),
+            request: Ok(value.request),
         }
     }
 }

@@ -145,6 +145,7 @@ impl<T: CliConfig> Cli<T> {
             CliCommand::IpPoolList => Self::cli_ip_pool_list(),
             CliCommand::IpPoolView => Self::cli_ip_pool_view(),
             CliCommand::LoginLocal => Self::cli_login_local(),
+            CliCommand::LoginAgreement => Self::cli_login_agreement(),
             CliCommand::Logout => Self::cli_logout(),
             CliCommand::CurrentUserView => Self::cli_current_user_view(),
             CliCommand::CurrentUserAccessTokenList => Self::cli_current_user_access_token_list(),
@@ -211,9 +212,12 @@ impl<T: CliConfig> Cli<T> {
             CliCommand::RackMembershipAbort => Self::cli_rack_membership_abort(),
             CliCommand::RackMembershipAddSleds => Self::cli_rack_membership_add_sleds(),
             CliCommand::RackListUnadopted => Self::cli_rack_list_unadopted(),
+            CliCommand::SledExpungeRequestList => Self::cli_sled_expunge_request_list(),
+            CliCommand::SledExpungeRequestView => Self::cli_sled_expunge_request_view(),
             CliCommand::SledList => Self::cli_sled_list(),
             CliCommand::SledView => Self::cli_sled_view(),
             CliCommand::SledPhysicalDiskList => Self::cli_sled_physical_disk_list(),
+            CliCommand::SledExpunge => Self::cli_sled_expunge(),
             CliCommand::SledInstanceList => Self::cli_sled_instance_list(),
             CliCommand::SledSetProvisionPolicy => Self::cli_sled_set_provision_policy(),
             CliCommand::SledListUninitialized => Self::cli_sled_list_uninitialized(),
@@ -1607,6 +1611,18 @@ impl<T: CliConfig> Cli<T> {
     pub fn cli_auth_settings_update() -> ::clap::Command {
         ::clap::Command::new("")
             .arg(
+                ::clap::Arg::new("agreement-text")
+                    .long("agreement-text")
+                    .value_parser(::clap::value_parser!(::std::string::String))
+                    .required_unless_present("json-body")
+                    .help(
+                        "Agreement text to display on local login pages. Users must agree before \
+                         proceeding. Not intended to be shown on SAML login pages, as we expect \
+                         the identity provider's login page to provide this text.\n\nChanges may \
+                         take up to about a minute to appear on login pages.",
+                    ),
+            )
+            .arg(
                 ::clap::Arg::new("device-token-max-ttl-seconds")
                     .long("device-token-max-ttl-seconds")
                     .value_parser(::clap::value_parser!(::std::num::NonZeroU32))
@@ -2720,6 +2736,7 @@ impl<T: CliConfig> Cli<T> {
                             types::InstanceCpuPlatform::AmdMilan.to_string(),
                             types::InstanceCpuPlatform::AmdTurin.to_string(),
                             types::InstanceCpuPlatform::AmdTurinV2.to_string(),
+                            types::InstanceCpuPlatform::AmdTurinV3.to_string(),
                         ]),
                         |s| types::InstanceCpuPlatform::try_from(s).unwrap(),
                     ))
@@ -2908,6 +2925,7 @@ impl<T: CliConfig> Cli<T> {
                             types::InstanceCpuPlatform::AmdMilan.to_string(),
                             types::InstanceCpuPlatform::AmdTurin.to_string(),
                             types::InstanceCpuPlatform::AmdTurinV2.to_string(),
+                            types::InstanceCpuPlatform::AmdTurinV3.to_string(),
                         ]),
                         |s| types::InstanceCpuPlatform::try_from(s).unwrap(),
                     ))
@@ -4237,6 +4255,14 @@ impl<T: CliConfig> Cli<T> {
                     .help("Print the schema for the JSON body and exit."),
             )
             .about("Authenticate user via username and password")
+    }
+
+    pub fn cli_login_agreement() -> ::clap::Command {
+        ::clap::Command::new("").about(
+            "Fetch silo login agreement\n\nReturns the terms users must agree to before logging \
+             in with username/password (with SAML, IdPs provide the text). No authentication \
+             required, so this endpoint can be called to show on login pages.",
+        )
     }
 
     pub fn cli_logout() -> ::clap::Command {
@@ -5684,6 +5710,45 @@ impl<T: CliConfig> Cli<T> {
             )
     }
 
+    pub fn cli_sled_expunge_request_list() -> ::clap::Command {
+        ::clap::Command::new("")
+            .arg(
+                ::clap::Arg::new("limit")
+                    .long("limit")
+                    .value_parser(::clap::value_parser!(::std::num::NonZeroU32))
+                    .required(false)
+                    .help("Maximum number of items returned by a single call"),
+            )
+            .arg(
+                ::clap::Arg::new("sort-by")
+                    .long("sort-by")
+                    .value_parser(::clap::builder::TypedValueParser::map(
+                        ::clap::builder::PossibleValuesParser::new([
+                            types::TimeAndIdSortMode::TimeAndIdAscending.to_string(),
+                            types::TimeAndIdSortMode::TimeAndIdDescending.to_string(),
+                        ]),
+                        |s| types::TimeAndIdSortMode::try_from(s).unwrap(),
+                    ))
+                    .required(false),
+            )
+            .about(
+                "List sled expunge requests\n\nRequests in every state are listed, oldest first \
+                 by default.",
+            )
+    }
+
+    pub fn cli_sled_expunge_request_view() -> ::clap::Command {
+        ::clap::Command::new("")
+            .arg(
+                ::clap::Arg::new("sled-expunge-request-id")
+                    .long("sled-expunge-request-id")
+                    .value_parser(::clap::value_parser!(::uuid::Uuid))
+                    .required(true)
+                    .help("ID of the sled expunge request"),
+            )
+            .about("Fetch sled expunge request")
+    }
+
     pub fn cli_sled_list() -> ::clap::Command {
         ::clap::Command::new("")
             .arg(
@@ -5747,6 +5812,10 @@ impl<T: CliConfig> Cli<T> {
                     .required(false),
             )
             .about("List physical disks attached to sleds")
+    }
+
+    pub fn cli_sled_expunge() -> ::clap::Command {
+        :: clap :: Command :: new ("") . arg (:: clap :: Arg :: new ("serial") . long ("serial") . value_parser (:: clap :: value_parser ! (:: std :: string :: String)) . required_unless_present ("json-body") . help ("Serial number of the sled to expunge\n\nThis must exactly match the serial number of the sled in the path. It confirms that the caller means to expunge that sled.")) . arg (:: clap :: Arg :: new ("sled-id") . long ("sled-id") . value_parser (:: clap :: value_parser ! (:: uuid :: Uuid)) . required (true) . help ("ID of the sled")) . arg (:: clap :: Arg :: new ("json-body") . long ("json-body") . value_name ("JSON-FILE") . required (false) . value_parser (:: clap :: value_parser ! (std :: path :: PathBuf)) . help ("Path to a file that contains the full json body.")) . arg (:: clap :: Arg :: new ("json-body-schema") . long ("json-body-schema") . exclusive (true) . action (:: clap :: ArgAction :: SetTrue) . help ("Print the schema for the JSON body and exit.")) . about ("Expunge sled\n\nInstructs the system to permanently stop using the specified sled and its physical disks, and to begin recovery. Use this operation if the sled has failed, or if it needs to be removed from the system for some other reason. A sled can be expunged whether or not it has already been physically removed from the rack. Expunging a sled can't be undone. To use the sled again, it must be wiped and added as a new sled.\n\nThe expunge is carried out asynchronously, through a sled expunge request that this call creates and returns. To follow the request, poll `sled_expunge_request_view` until its state is `done`, `aborted` or `failed`. The request can be aborted with `rack_membership_abort`, but only until the rack membership change that removes the sled starts committing.\n\nEach expunged sled counts as one failure until recovery finishes, so check `expunge_precheck_view` before expunging a sled that may still be working. This operation does not run that check itself. The effects on disks and control plane services are described in the [operator documentation](https://docs.oxide.computer/guides/operator/sled-removal).\n\nThe system imposes a limit on how many storage resources can be expunged at once using this API. This limit assumes that there are no in-progress repairs when the expunge operation happens (see `expunge_precheck_view`). Oxide support may be required to expunge disks with more storage resources or when repairs are ongoing from a previous expungement.")
     }
 
     pub fn cli_sled_instance_list() -> ::clap::Command {
@@ -10981,6 +11050,7 @@ impl<T: CliConfig> Cli<T> {
             CliCommand::IpPoolList => self.execute_ip_pool_list(matches).await,
             CliCommand::IpPoolView => self.execute_ip_pool_view(matches).await,
             CliCommand::LoginLocal => self.execute_login_local(matches).await,
+            CliCommand::LoginAgreement => self.execute_login_agreement(matches).await,
             CliCommand::Logout => self.execute_logout(matches).await,
             CliCommand::CurrentUserView => self.execute_current_user_view(matches).await,
             CliCommand::CurrentUserAccessTokenList => {
@@ -11080,9 +11150,16 @@ impl<T: CliConfig> Cli<T> {
                 self.execute_rack_membership_add_sleds(matches).await
             }
             CliCommand::RackListUnadopted => self.execute_rack_list_unadopted(matches).await,
+            CliCommand::SledExpungeRequestList => {
+                self.execute_sled_expunge_request_list(matches).await
+            }
+            CliCommand::SledExpungeRequestView => {
+                self.execute_sled_expunge_request_view(matches).await
+            }
             CliCommand::SledList => self.execute_sled_list(matches).await,
             CliCommand::SledView => self.execute_sled_view(matches).await,
             CliCommand::SledPhysicalDiskList => self.execute_sled_physical_disk_list(matches).await,
+            CliCommand::SledExpunge => self.execute_sled_expunge(matches).await,
             CliCommand::SledInstanceList => self.execute_sled_instance_list(matches).await,
             CliCommand::SledSetProvisionPolicy => {
                 self.execute_sled_set_provision_policy(matches).await
@@ -12808,6 +12885,10 @@ impl<T: CliConfig> Cli<T> {
         matches: &::clap::ArgMatches,
     ) -> anyhow::Result<()> {
         let mut request = self.client.auth_settings_update();
+        if let Some(value) = matches.get_one::<::std::string::String>("agreement-text") {
+            request = request.body_map(|body| body.agreement_text(value.clone()))
+        }
+
         if let Some(value) =
             matches.get_one::<::std::num::NonZeroU32>("device-token-max-ttl-seconds")
         {
@@ -15560,6 +15641,25 @@ impl<T: CliConfig> Cli<T> {
         }
     }
 
+    pub async fn execute_login_agreement(
+        &self,
+        matches: &::clap::ArgMatches,
+    ) -> anyhow::Result<()> {
+        let mut request = self.client.login_agreement();
+        self.config.execute_login_agreement(matches, &mut request)?;
+        let result = request.send().await;
+        match result {
+            Ok(r) => {
+                self.config.success_item(&r);
+                Ok(())
+            }
+            Err(r) => {
+                self.config.error(&r);
+                Err(anyhow::Error::new(r))
+            }
+        }
+    }
+
     pub async fn execute_logout(&self, matches: &::clap::ArgMatches) -> anyhow::Result<()> {
         let mut request = self.client.logout();
         self.config.execute_logout(matches, &mut request)?;
@@ -17418,6 +17518,71 @@ impl<T: CliConfig> Cli<T> {
         }
     }
 
+    pub async fn execute_sled_expunge_request_list(
+        &self,
+        matches: &::clap::ArgMatches,
+    ) -> anyhow::Result<()> {
+        let mut request = self.client.sled_expunge_request_list();
+        if let Some(value) = matches.get_one::<::std::num::NonZeroU32>("limit") {
+            request = request.limit(value.clone());
+        }
+
+        if let Some(value) = matches.get_one::<types::TimeAndIdSortMode>("sort-by") {
+            request = request.sort_by(value.clone());
+        }
+
+        self.config
+            .execute_sled_expunge_request_list(matches, &mut request)?;
+        self.config
+            .list_start::<types::SledExpungeRequestResultsPage>();
+        let mut stream = futures::StreamExt::take(
+            request.stream(),
+            matches
+                .get_one::<std::num::NonZeroU32>("limit")
+                .map_or(usize::MAX, |x| x.get() as usize),
+        );
+        loop {
+            match futures::TryStreamExt::try_next(&mut stream).await {
+                Err(r) => {
+                    self.config.list_end_error(&r);
+                    return Err(anyhow::Error::new(r));
+                }
+                Ok(None) => {
+                    self.config
+                        .list_end_success::<types::SledExpungeRequestResultsPage>();
+                    return Ok(());
+                }
+                Ok(Some(value)) => {
+                    self.config.list_item(&value);
+                }
+            }
+        }
+    }
+
+    pub async fn execute_sled_expunge_request_view(
+        &self,
+        matches: &::clap::ArgMatches,
+    ) -> anyhow::Result<()> {
+        let mut request = self.client.sled_expunge_request_view();
+        if let Some(value) = matches.get_one::<::uuid::Uuid>("sled-expunge-request-id") {
+            request = request.sled_expunge_request_id(value.clone());
+        }
+
+        self.config
+            .execute_sled_expunge_request_view(matches, &mut request)?;
+        let result = request.send().await;
+        match result {
+            Ok(r) => {
+                self.config.success_item(&r);
+                Ok(())
+            }
+            Err(r) => {
+                self.config.error(&r);
+                Err(anyhow::Error::new(r))
+            }
+        }
+    }
+
     pub async fn execute_sled_list(&self, matches: &::clap::ArgMatches) -> anyhow::Result<()> {
         let mut request = self.client.sled_list();
         if let Some(value) = matches.get_one::<::std::num::NonZeroU32>("limit") {
@@ -17513,6 +17678,43 @@ impl<T: CliConfig> Cli<T> {
                 Ok(Some(value)) => {
                     self.config.list_item(&value);
                 }
+            }
+        }
+    }
+
+    pub async fn execute_sled_expunge(&self, matches: &::clap::ArgMatches) -> anyhow::Result<()> {
+        let mut request = self.client.sled_expunge();
+        if let Some(value) = matches.get_one::<::std::string::String>("serial") {
+            request = request.body_map(|body| body.serial(value.clone()))
+        }
+
+        if let Some(value) = matches.get_one::<::uuid::Uuid>("sled-id") {
+            request = request.sled_id(value.clone());
+        }
+
+        if matches.get_flag("json-body-schema") {
+            self.config.json_body_schema::<types::SledExpungeParams>();
+            return Ok(());
+        }
+
+        if let Some(value) = matches.get_one::<std::path::PathBuf>("json-body") {
+            let body_txt = std::fs::read_to_string(value)
+                .with_context(|| format!("failed to read {}", value.display()))?;
+            let body_value = serde_json::from_str::<types::SledExpungeParams>(&body_txt)
+                .with_context(|| format!("failed to parse {}", value.display()))?;
+            request = request.body(body_value);
+        }
+
+        self.config.execute_sled_expunge(matches, &mut request)?;
+        let result = request.send().await;
+        match result {
+            Ok(r) => {
+                self.config.success_item(&r);
+                Ok(())
+            }
+            Err(r) => {
+                self.config.error(&r);
+                Err(anyhow::Error::new(r))
             }
         }
     }
@@ -24540,6 +24742,14 @@ pub trait CliConfig {
         Ok(())
     }
 
+    fn execute_login_agreement(
+        &self,
+        matches: &::clap::ArgMatches,
+        request: &mut builder::LoginAgreement,
+    ) -> anyhow::Result<()> {
+        Ok(())
+    }
+
     fn execute_logout(
         &self,
         matches: &::clap::ArgMatches,
@@ -24972,6 +25182,22 @@ pub trait CliConfig {
         Ok(())
     }
 
+    fn execute_sled_expunge_request_list(
+        &self,
+        matches: &::clap::ArgMatches,
+        request: &mut builder::SledExpungeRequestList,
+    ) -> anyhow::Result<()> {
+        Ok(())
+    }
+
+    fn execute_sled_expunge_request_view(
+        &self,
+        matches: &::clap::ArgMatches,
+        request: &mut builder::SledExpungeRequestView,
+    ) -> anyhow::Result<()> {
+        Ok(())
+    }
+
     fn execute_sled_list(
         &self,
         matches: &::clap::ArgMatches,
@@ -24992,6 +25218,14 @@ pub trait CliConfig {
         &self,
         matches: &::clap::ArgMatches,
         request: &mut builder::SledPhysicalDiskList,
+    ) -> anyhow::Result<()> {
+        Ok(())
+    }
+
+    fn execute_sled_expunge(
+        &self,
+        matches: &::clap::ArgMatches,
+        request: &mut builder::SledExpunge,
     ) -> anyhow::Result<()> {
         Ok(())
     }
@@ -26460,6 +26694,7 @@ pub enum CliCommand {
     IpPoolList,
     IpPoolView,
     LoginLocal,
+    LoginAgreement,
     Logout,
     CurrentUserView,
     CurrentUserAccessTokenList,
@@ -26514,9 +26749,12 @@ pub enum CliCommand {
     RackMembershipAbort,
     RackMembershipAddSleds,
     RackListUnadopted,
+    SledExpungeRequestList,
+    SledExpungeRequestView,
     SledList,
     SledView,
     SledPhysicalDiskList,
+    SledExpunge,
     SledInstanceList,
     SledSetProvisionPolicy,
     SledListUninitialized,
@@ -26800,6 +27038,7 @@ impl CliCommand {
             CliCommand::IpPoolList,
             CliCommand::IpPoolView,
             CliCommand::LoginLocal,
+            CliCommand::LoginAgreement,
             CliCommand::Logout,
             CliCommand::CurrentUserView,
             CliCommand::CurrentUserAccessTokenList,
@@ -26854,9 +27093,12 @@ impl CliCommand {
             CliCommand::RackMembershipAbort,
             CliCommand::RackMembershipAddSleds,
             CliCommand::RackListUnadopted,
+            CliCommand::SledExpungeRequestList,
+            CliCommand::SledExpungeRequestView,
             CliCommand::SledList,
             CliCommand::SledView,
             CliCommand::SledPhysicalDiskList,
+            CliCommand::SledExpunge,
             CliCommand::SledInstanceList,
             CliCommand::SledSetProvisionPolicy,
             CliCommand::SledListUninitialized,
@@ -27149,6 +27391,7 @@ impl CliCommand {
             CliCommand::IpPoolList => "ip_pool_list",
             CliCommand::IpPoolView => "ip_pool_view",
             CliCommand::LoginLocal => "login_local",
+            CliCommand::LoginAgreement => "login_agreement",
             CliCommand::Logout => "logout",
             CliCommand::CurrentUserView => "current_user_view",
             CliCommand::CurrentUserAccessTokenList => "current_user_access_token_list",
@@ -27205,9 +27448,12 @@ impl CliCommand {
             CliCommand::RackMembershipAbort => "rack_membership_abort",
             CliCommand::RackMembershipAddSleds => "rack_membership_add_sleds",
             CliCommand::RackListUnadopted => "rack_list_unadopted",
+            CliCommand::SledExpungeRequestList => "sled_expunge_request_list",
+            CliCommand::SledExpungeRequestView => "sled_expunge_request_view",
             CliCommand::SledList => "sled_list",
             CliCommand::SledView => "sled_view",
             CliCommand::SledPhysicalDiskList => "sled_physical_disk_list",
+            CliCommand::SledExpunge => "sled_expunge",
             CliCommand::SledInstanceList => "sled_instance_list",
             CliCommand::SledSetProvisionPolicy => "sled_set_provision_policy",
             CliCommand::SledListUninitialized => "sled_list_uninitialized",

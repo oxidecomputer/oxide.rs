@@ -12795,6 +12795,60 @@ impl<'a> LoginLocal<'a> {
     }
 }
 
+/// Builder for [`ClientLoginExt::login_agreement`]
+///
+/// [`ClientLoginExt::login_agreement`]: super::ClientLoginExt::login_agreement
+#[derive(Debug, Clone)]
+pub struct LoginAgreement<'a> {
+    client: &'a super::Client,
+}
+
+impl<'a> LoginAgreement<'a> {
+    pub fn new(client: &'a super::Client) -> Self {
+        Self { client: client }
+    }
+
+    /// Sends a `GET` request to `/v1/login-agreement`
+    pub async fn send(
+        self,
+    ) -> Result<ResponseValue<types::SiloLoginAgreement>, Error<types::Error>> {
+        let Self { client } = self;
+        let url = format!("{}/v1/login-agreement", client.baseurl,);
+        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+        header_map.append(
+            ::reqwest::header::HeaderName::from_static("api-version"),
+            ::reqwest::header::HeaderValue::from_static(super::Client::api_version()),
+        );
+        #[allow(unused_mut)]
+        let mut request = client
+            .client
+            .get(url)
+            .header(
+                ::reqwest::header::ACCEPT,
+                ::reqwest::header::HeaderValue::from_static("application/json"),
+            )
+            .headers(header_map)
+            .build()?;
+        let info = OperationInfo {
+            operation_id: "login_agreement",
+        };
+        client.pre(&mut request, &info).await?;
+        let result = client.exec(request, &info).await;
+        client.post(&result, &info).await?;
+        let response = result?;
+        match response.status().as_u16() {
+            200u16 => ResponseValue::from_response(response).await,
+            400u16..=499u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            500u16..=599u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            _ => Err(Error::UnexpectedResponse(response)),
+        }
+    }
+}
+
 /// Builder for [`ClientConsoleAuthExt::logout`]
 ///
 /// [`ClientConsoleAuthExt::logout`]: super::ClientConsoleAuthExt::logout
@@ -18725,6 +18779,236 @@ impl<'a> RackListUnadopted<'a> {
     }
 }
 
+/// Builder for [`ClientSystemHardwareExt::sled_expunge_request_list`]
+///
+/// [`ClientSystemHardwareExt::sled_expunge_request_list`]: super::ClientSystemHardwareExt::sled_expunge_request_list
+#[derive(Debug, Clone)]
+pub struct SledExpungeRequestList<'a> {
+    client: &'a super::Client,
+    limit: Result<Option<::std::num::NonZeroU32>, String>,
+    page_token: Result<Option<::std::string::String>, String>,
+    sort_by: Result<Option<types::TimeAndIdSortMode>, String>,
+}
+
+impl<'a> SledExpungeRequestList<'a> {
+    pub fn new(client: &'a super::Client) -> Self {
+        Self {
+            client: client,
+            limit: Ok(None),
+            page_token: Ok(None),
+            sort_by: Ok(None),
+        }
+    }
+
+    pub fn limit<V>(mut self, value: V) -> Self
+    where
+        V: std::convert::TryInto<::std::num::NonZeroU32>,
+    {
+        self.limit = value.try_into().map(Some).map_err(|_| {
+            "conversion to `:: std :: num :: NonZeroU32` for limit failed".to_string()
+        });
+        self
+    }
+
+    pub fn page_token<V>(mut self, value: V) -> Self
+    where
+        V: std::convert::TryInto<::std::string::String>,
+    {
+        self.page_token = value.try_into().map(Some).map_err(|_| {
+            "conversion to `:: std :: string :: String` for page_token failed".to_string()
+        });
+        self
+    }
+
+    pub fn sort_by<V>(mut self, value: V) -> Self
+    where
+        V: std::convert::TryInto<types::TimeAndIdSortMode>,
+    {
+        self.sort_by = value
+            .try_into()
+            .map(Some)
+            .map_err(|_| "conversion to `TimeAndIdSortMode` for sort_by failed".to_string());
+        self
+    }
+
+    /// Sends a `GET` request to `/v1/system/hardware/sled-expunge-requests`
+    pub async fn send(
+        self,
+    ) -> Result<ResponseValue<types::SledExpungeRequestResultsPage>, Error<types::Error>> {
+        let Self {
+            client,
+            limit,
+            page_token,
+            sort_by,
+        } = self;
+        let limit = limit.map_err(Error::InvalidRequest)?;
+        let page_token = page_token.map_err(Error::InvalidRequest)?;
+        let sort_by = sort_by.map_err(Error::InvalidRequest)?;
+        let url = format!(
+            "{}/v1/system/hardware/sled-expunge-requests",
+            client.baseurl,
+        );
+        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+        header_map.append(
+            ::reqwest::header::HeaderName::from_static("api-version"),
+            ::reqwest::header::HeaderValue::from_static(super::Client::api_version()),
+        );
+        #[allow(unused_mut)]
+        let mut request = client
+            .client
+            .get(url)
+            .header(
+                ::reqwest::header::ACCEPT,
+                ::reqwest::header::HeaderValue::from_static("application/json"),
+            )
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("page_token", &page_token))
+            .query(&QueryParam::new("sort_by", &sort_by))
+            .headers(header_map)
+            .build()?;
+        let info = OperationInfo {
+            operation_id: "sled_expunge_request_list",
+        };
+        client.pre(&mut request, &info).await?;
+        let result = client.exec(request, &info).await;
+        client.post(&result, &info).await?;
+        let response = result?;
+        match response.status().as_u16() {
+            200u16 => ResponseValue::from_response(response).await,
+            400u16..=499u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            500u16..=599u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            _ => Err(Error::UnexpectedResponse(response)),
+        }
+    }
+
+    /// Streams `GET` requests to `/v1/system/hardware/sled-expunge-requests`
+    pub fn stream(
+        self,
+    ) -> impl futures::Stream<Item = Result<types::SledExpungeRequest, Error<types::Error>>> + Unpin + 'a
+    {
+        use ::futures::StreamExt;
+        use ::futures::TryFutureExt;
+        use ::futures::TryStreamExt;
+        let next = Self {
+            page_token: Ok(None),
+            sort_by: Ok(None),
+            ..self.clone()
+        };
+        self.send()
+            .map_ok(move |page| {
+                let page = page.into_inner();
+                let first = futures::stream::iter(page.items).map(Ok);
+                let rest = futures::stream::try_unfold(
+                    (page.next_page, next),
+                    |(next_page, next)| async {
+                        if next_page.is_none() {
+                            Ok(None)
+                        } else {
+                            Self {
+                                page_token: Ok(next_page),
+                                ..next.clone()
+                            }
+                            .send()
+                            .map_ok(|page| {
+                                let page = page.into_inner();
+                                Some((
+                                    futures::stream::iter(page.items).map(Ok),
+                                    (page.next_page, next),
+                                ))
+                            })
+                            .await
+                        }
+                    },
+                )
+                .try_flatten();
+                first.chain(rest)
+            })
+            .try_flatten_stream()
+            .boxed()
+    }
+}
+
+/// Builder for [`ClientSystemHardwareExt::sled_expunge_request_view`]
+///
+/// [`ClientSystemHardwareExt::sled_expunge_request_view`]: super::ClientSystemHardwareExt::sled_expunge_request_view
+#[derive(Debug, Clone)]
+pub struct SledExpungeRequestView<'a> {
+    client: &'a super::Client,
+    sled_expunge_request_id: Result<::uuid::Uuid, String>,
+}
+
+impl<'a> SledExpungeRequestView<'a> {
+    pub fn new(client: &'a super::Client) -> Self {
+        Self {
+            client: client,
+            sled_expunge_request_id: Err("sled_expunge_request_id was not initialized".to_string()),
+        }
+    }
+
+    pub fn sled_expunge_request_id<V>(mut self, value: V) -> Self
+    where
+        V: std::convert::TryInto<::uuid::Uuid>,
+    {
+        self.sled_expunge_request_id = value.try_into().map_err(|_| {
+            "conversion to `:: uuid :: Uuid` for sled_expunge_request_id failed".to_string()
+        });
+        self
+    }
+
+    /// Sends a `GET` request to
+    /// `/v1/system/hardware/sled-expunge-requests/{sled_expunge_request_id}`
+    pub async fn send(
+        self,
+    ) -> Result<ResponseValue<types::SledExpungeRequest>, Error<types::Error>> {
+        let Self {
+            client,
+            sled_expunge_request_id,
+        } = self;
+        let sled_expunge_request_id = sled_expunge_request_id.map_err(Error::InvalidRequest)?;
+        let url = format!(
+            "{}/v1/system/hardware/sled-expunge-requests/{}",
+            client.baseurl,
+            encode_path(&sled_expunge_request_id.to_string()),
+        );
+        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+        header_map.append(
+            ::reqwest::header::HeaderName::from_static("api-version"),
+            ::reqwest::header::HeaderValue::from_static(super::Client::api_version()),
+        );
+        #[allow(unused_mut)]
+        let mut request = client
+            .client
+            .get(url)
+            .header(
+                ::reqwest::header::ACCEPT,
+                ::reqwest::header::HeaderValue::from_static("application/json"),
+            )
+            .headers(header_map)
+            .build()?;
+        let info = OperationInfo {
+            operation_id: "sled_expunge_request_view",
+        };
+        client.pre(&mut request, &info).await?;
+        let result = client.exec(request, &info).await;
+        client.post(&result, &info).await?;
+        let response = result?;
+        match response.status().as_u16() {
+            200u16 => ResponseValue::from_response(response).await,
+            400u16..=499u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            500u16..=599u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            _ => Err(Error::UnexpectedResponse(response)),
+        }
+    }
+}
+
 /// Builder for [`ClientSystemHardwareExt::sled_list`]
 ///
 /// [`ClientSystemHardwareExt::sled_list`]: super::ClientSystemHardwareExt::sled_list
@@ -19108,6 +19392,109 @@ impl<'a> SledPhysicalDiskList<'a> {
             })
             .try_flatten_stream()
             .boxed()
+    }
+}
+
+/// Builder for [`ClientSystemHardwareExt::sled_expunge`]
+///
+/// [`ClientSystemHardwareExt::sled_expunge`]: super::ClientSystemHardwareExt::sled_expunge
+#[derive(Debug, Clone)]
+pub struct SledExpunge<'a> {
+    client: &'a super::Client,
+    sled_id: Result<::uuid::Uuid, String>,
+    body: Result<types::builder::SledExpungeParams, String>,
+}
+
+impl<'a> SledExpunge<'a> {
+    pub fn new(client: &'a super::Client) -> Self {
+        Self {
+            client: client,
+            sled_id: Err("sled_id was not initialized".to_string()),
+            body: Ok(::std::default::Default::default()),
+        }
+    }
+
+    pub fn sled_id<V>(mut self, value: V) -> Self
+    where
+        V: std::convert::TryInto<::uuid::Uuid>,
+    {
+        self.sled_id = value
+            .try_into()
+            .map_err(|_| "conversion to `:: uuid :: Uuid` for sled_id failed".to_string());
+        self
+    }
+
+    pub fn body<V>(mut self, value: V) -> Self
+    where
+        V: std::convert::TryInto<types::SledExpungeParams>,
+        <V as std::convert::TryInto<types::SledExpungeParams>>::Error: std::fmt::Display,
+    {
+        self.body = value
+            .try_into()
+            .map(From::from)
+            .map_err(|s| format!("conversion to `SledExpungeParams` for body failed: {}", s));
+        self
+    }
+
+    pub fn body_map<F>(mut self, f: F) -> Self
+    where
+        F: std::ops::FnOnce(types::builder::SledExpungeParams) -> types::builder::SledExpungeParams,
+    {
+        self.body = self.body.map(f);
+        self
+    }
+
+    /// Sends a `POST` request to `/v1/system/hardware/sleds/{sled_id}/expunge`
+    pub async fn send(
+        self,
+    ) -> Result<ResponseValue<types::SledExpungeResponse>, Error<types::Error>> {
+        let Self {
+            client,
+            sled_id,
+            body,
+        } = self;
+        let sled_id = sled_id.map_err(Error::InvalidRequest)?;
+        let body = body
+            .and_then(|v| types::SledExpungeParams::try_from(v).map_err(|e| e.to_string()))
+            .map_err(Error::InvalidRequest)?;
+        let url = format!(
+            "{}/v1/system/hardware/sleds/{}/expunge",
+            client.baseurl,
+            encode_path(&sled_id.to_string()),
+        );
+        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+        header_map.append(
+            ::reqwest::header::HeaderName::from_static("api-version"),
+            ::reqwest::header::HeaderValue::from_static(super::Client::api_version()),
+        );
+        #[allow(unused_mut)]
+        let mut request = client
+            .client
+            .post(url)
+            .header(
+                ::reqwest::header::ACCEPT,
+                ::reqwest::header::HeaderValue::from_static("application/json"),
+            )
+            .json(&body)
+            .headers(header_map)
+            .build()?;
+        let info = OperationInfo {
+            operation_id: "sled_expunge",
+        };
+        client.pre(&mut request, &info).await?;
+        let result = client.exec(request, &info).await;
+        client.post(&result, &info).await?;
+        let response = result?;
+        match response.status().as_u16() {
+            202u16 => ResponseValue::from_response(response).await,
+            400u16..=499u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            500u16..=599u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            _ => Err(Error::UnexpectedResponse(response)),
+        }
     }
 }
 
