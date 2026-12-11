@@ -14667,6 +14667,39 @@ impl SledAddPrecheckOverrides {
     }
 }
 
+/// Parameters for expunging a sled
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
+pub struct SledExpunge {
+    /// Optional overrides for limits on this operation
+    ///
+    /// Overriding limits is dangerous and should only be done at the direction
+    /// of Oxide support.
+    #[serde(default = "defaults::sled_expunge_override_limits")]
+    pub override_limits: SledExpungeLimitOverrides,
+    /// Serial number of the sled to expunge
+    ///
+    /// This must exactly match the serial number of the sled in the path. It
+    /// confirms that the caller means to expunge that sled.
+    pub serial: ::std::string::String,
+}
+
+impl SledExpunge {
+    pub fn builder() -> builder::SledExpunge {
+        ::std::default::Default::default()
+    }
+}
+
 /// Cubby where the sled being expunged was last known to be, and how the system
 /// learned that
 #[derive(
@@ -14805,39 +14838,6 @@ impl ::std::default::Default for SledExpungeLimitOverrides {
         Self {
             max_crucible_resources: defaults::default_u64::<u32, 50>(),
         }
-    }
-}
-
-/// Parameters for expunging a sled
-#[derive(
-    :: serde :: Deserialize,
-    :: serde :: Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars :: JsonSchema,
-)]
-pub struct SledExpungeParams {
-    /// Optional overrides for limits on this operation
-    ///
-    /// Overriding limits is dangerous and should only be done at the direction
-    /// of Oxide support.
-    #[serde(default = "defaults::sled_expunge_params_override_limits")]
-    pub override_limits: SledExpungeLimitOverrides,
-    /// Serial number of the sled to expunge
-    ///
-    /// This must exactly match the serial number of the sled in the path. It
-    /// confirms that the caller means to expunge that sled.
-    pub serial: ::std::string::String,
-}
-
-impl SledExpungeParams {
-    pub fn builder() -> builder::SledExpungeParams {
-        ::std::default::Default::default()
     }
 }
 

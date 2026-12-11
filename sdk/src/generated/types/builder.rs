@@ -22795,6 +22795,64 @@ impl ::std::convert::From<super::SledAddPrecheckOverrides> for SledAddPrecheckOv
 }
 
 #[derive(Clone, Debug)]
+pub struct SledExpunge {
+    override_limits: ::std::result::Result<super::SledExpungeLimitOverrides, ::std::string::String>,
+    serial: ::std::result::Result<::std::string::String, ::std::string::String>,
+}
+
+impl ::std::default::Default for SledExpunge {
+    fn default() -> Self {
+        Self {
+            override_limits: Ok(super::defaults::sled_expunge_override_limits()),
+            serial: Err("no value supplied for serial".to_string()),
+        }
+    }
+}
+
+impl SledExpunge {
+    pub fn override_limits<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::SledExpungeLimitOverrides>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.override_limits = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for override_limits: {e}"));
+        self
+    }
+
+    pub fn serial<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::string::String>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.serial = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for serial: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<SledExpunge> for super::SledExpunge {
+    type Error = super::error::ConversionError;
+    fn try_from(value: SledExpunge) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            override_limits: value.override_limits?,
+            serial: value.serial?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::SledExpunge> for SledExpunge {
+    fn from(value: super::SledExpunge) -> Self {
+        Self {
+            override_limits: Ok(value.override_limits),
+            serial: Ok(value.serial),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
 pub struct SledExpungeCubby {
     slot: ::std::result::Result<u16, ::std::string::String>,
     source: ::std::result::Result<super::SledExpungeCubbySource, ::std::string::String>,
@@ -22895,66 +22953,6 @@ impl ::std::convert::From<super::SledExpungeLimitOverrides> for SledExpungeLimit
     fn from(value: super::SledExpungeLimitOverrides) -> Self {
         Self {
             max_crucible_resources: Ok(value.max_crucible_resources),
-        }
-    }
-}
-
-#[derive(Clone, Debug)]
-pub struct SledExpungeParams {
-    override_limits: ::std::result::Result<super::SledExpungeLimitOverrides, ::std::string::String>,
-    serial: ::std::result::Result<::std::string::String, ::std::string::String>,
-}
-
-impl ::std::default::Default for SledExpungeParams {
-    fn default() -> Self {
-        Self {
-            override_limits: Ok(super::defaults::sled_expunge_params_override_limits()),
-            serial: Err("no value supplied for serial".to_string()),
-        }
-    }
-}
-
-impl SledExpungeParams {
-    pub fn override_limits<T>(mut self, value: T) -> Self
-    where
-        T: ::std::convert::TryInto<super::SledExpungeLimitOverrides>,
-        T::Error: ::std::fmt::Display,
-    {
-        self.override_limits = value
-            .try_into()
-            .map_err(|e| format!("error converting supplied value for override_limits: {e}"));
-        self
-    }
-
-    pub fn serial<T>(mut self, value: T) -> Self
-    where
-        T: ::std::convert::TryInto<::std::string::String>,
-        T::Error: ::std::fmt::Display,
-    {
-        self.serial = value
-            .try_into()
-            .map_err(|e| format!("error converting supplied value for serial: {e}"));
-        self
-    }
-}
-
-impl ::std::convert::TryFrom<SledExpungeParams> for super::SledExpungeParams {
-    type Error = super::error::ConversionError;
-    fn try_from(
-        value: SledExpungeParams,
-    ) -> ::std::result::Result<Self, super::error::ConversionError> {
-        Ok(Self {
-            override_limits: value.override_limits?,
-            serial: value.serial?,
-        })
-    }
-}
-
-impl ::std::convert::From<super::SledExpungeParams> for SledExpungeParams {
-    fn from(value: super::SledExpungeParams) -> Self {
-        Self {
-            override_limits: Ok(value.override_limits),
-            serial: Ok(value.serial),
         }
     }
 }

@@ -95,7 +95,7 @@ pub(super) fn rack_membership_add_sleds_request_override_prechecks(
     }
 }
 
-pub(super) fn sled_expunge_params_override_limits() -> super::SledExpungeLimitOverrides {
+pub(super) fn sled_expunge_override_limits() -> super::SledExpungeLimitOverrides {
     super::SledExpungeLimitOverrides {
         max_crucible_resources: 50_u32,
     }
