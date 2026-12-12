@@ -29,9 +29,9 @@ fn test_instance_create() {
         then.created(&oxide::types::Instance {
             description: body.description.clone(),
             hostname: body.hostname.to_string(),
-            memory: body.memory.clone(),
+            memory: body.memory,
             name: body.name.clone(),
-            ncpus: body.ncpus.clone(),
+            ncpus: body.ncpus,
             run_state: oxide::types::InstanceState::Creating,
             ..JsonMock::mock_value(&mut src).unwrap()
         });
@@ -173,8 +173,8 @@ fn test_instance_from_image() {
                     },
                 }])
                 .hostname(instance_response.hostname.clone())
-                .memory(instance_response.memory.clone())
-                .ncpus(instance_response.ncpus.clone())
+                .memory(instance_response.memory)
+                .ncpus(instance_response.ncpus)
                 .start(false)
                 .try_into()
                 .unwrap(),

@@ -1894,7 +1894,7 @@ async fn create_current(settings_id: Uuid, client: &Client) -> Result<SwitchPort
                     management_ip: None,
                 },
             },
-            tx_eq: x.tx_eq_config.clone(),
+            tx_eq: x.tx_eq_config,
         })
         .collect();
 

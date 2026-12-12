@@ -74,7 +74,7 @@ fn generate(
         GenerationSettings::default()
             .with_interface(progenitor::InterfaceStyle::Builder)
             .with_tag(TagStyle::Separate)
-            .map_typespace_settings(|s| s.with_required_trait(TypespaceTrait::JsonSchema)),
+            .map_typespace_settings(|s| s.with_required_trait(TypespaceTrait::JsonSchema08)),
         &spec,
     )
     .unwrap();

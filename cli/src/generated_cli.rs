@@ -17693,14 +17693,14 @@ impl<T: CliConfig> Cli<T> {
         }
 
         if matches.get_flag("json-body-schema") {
-            self.config.json_body_schema::<types::SledExpungeParams>();
+            self.config.json_body_schema::<types::SledExpunge>();
             return Ok(());
         }
 
         if let Some(value) = matches.get_one::<std::path::PathBuf>("json-body") {
             let body_txt = std::fs::read_to_string(value)
                 .with_context(|| format!("failed to read {}", value.display()))?;
-            let body_value = serde_json::from_str::<types::SledExpungeParams>(&body_txt)
+            let body_value = serde_json::from_str::<types::SledExpunge>(&body_txt)
                 .with_context(|| format!("failed to parse {}", value.display()))?;
             request = request.body(body_value);
         }

@@ -13075,7 +13075,7 @@ pub mod operations {
             Self(self.0.path_matches(re))
         }
 
-        pub fn body(self, value: &types::SledExpungeParams) -> Self {
+        pub fn body(self, value: &types::SledExpunge) -> Self {
             Self(self.0.json_body_obj(value))
         }
     }

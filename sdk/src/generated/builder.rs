@@ -19402,7 +19402,7 @@ impl<'a> SledPhysicalDiskList<'a> {
 pub struct SledExpunge<'a> {
     client: &'a super::Client,
     sled_id: Result<::uuid::Uuid, String>,
-    body: Result<types::builder::SledExpungeParams, String>,
+    body: Result<types::builder::SledExpunge, String>,
 }
 
 impl<'a> SledExpunge<'a> {
@@ -19426,19 +19426,19 @@ impl<'a> SledExpunge<'a> {
 
     pub fn body<V>(mut self, value: V) -> Self
     where
-        V: std::convert::TryInto<types::SledExpungeParams>,
-        <V as std::convert::TryInto<types::SledExpungeParams>>::Error: std::fmt::Display,
+        V: std::convert::TryInto<types::SledExpunge>,
+        <V as std::convert::TryInto<types::SledExpunge>>::Error: std::fmt::Display,
     {
         self.body = value
             .try_into()
             .map(From::from)
-            .map_err(|s| format!("conversion to `SledExpungeParams` for body failed: {}", s));
+            .map_err(|s| format!("conversion to `SledExpunge` for body failed: {}", s));
         self
     }
 
     pub fn body_map<F>(mut self, f: F) -> Self
     where
-        F: std::ops::FnOnce(types::builder::SledExpungeParams) -> types::builder::SledExpungeParams,
+        F: std::ops::FnOnce(types::builder::SledExpunge) -> types::builder::SledExpunge,
     {
         self.body = self.body.map(f);
         self
@@ -19455,7 +19455,7 @@ impl<'a> SledExpunge<'a> {
         } = self;
         let sled_id = sled_id.map_err(Error::InvalidRequest)?;
         let body = body
-            .and_then(|v| types::SledExpungeParams::try_from(v).map_err(|e| e.to_string()))
+            .and_then(|v| types::SledExpunge::try_from(v).map_err(|e| e.to_string()))
             .map_err(Error::InvalidRequest)?;
         let url = format!(
             "{}/v1/system/hardware/sleds/{}/expunge",
