@@ -239,7 +239,7 @@ impl TestPort {
                 .interfaces
                 .iter()
                 .map(|i| SwitchInterfaceConfigCreate {
-                    kind: i.kind.clone(),
+                    kind: i.kind,
                     link_name: i.interface_name.clone(),
                     v6_enabled: i.v6_enabled,
                 })
@@ -266,7 +266,7 @@ impl TestPort {
                         .unwrap_or_else(lldp_disabled),
                     mtu: l.mtu,
                     speed: l.speed,
-                    tx_eq: l.tx_eq_config.clone(),
+                    tx_eq: l.tx_eq_config,
                 })
                 .collect(),
             name: s.name.clone(),

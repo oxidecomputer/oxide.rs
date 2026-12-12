@@ -2,7 +2,7 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
-// Copyright 2025 Oxide Computer Company
+// Copyright 2026 Oxide Computer Company
 
 //! Types in service of the [ClientExtraDiskExt] trait.
 
@@ -319,9 +319,9 @@ pub mod types {
                     name: self.disk.clone(),
                     description: self.description.clone(),
                     disk_backend: DiskBackend::Distributed(DiskSource::ImportingBlocks {
-                        block_size: self.disk_info.disk_block_size.clone(),
+                        block_size: self.disk_info.disk_block_size,
                     }),
-                    size: self.disk_info.disk_size.clone(),
+                    size: self.disk_info.disk_size,
                 })
                 .send()
                 .await
@@ -725,7 +725,7 @@ pub mod types {
             let disk_size = Self::get_disk_size(file_size, requested_disk_size.map(|x| **x)).into();
 
             let disk_block_size = match requested_disk_block_size {
-                Some(v) => v.clone(),
+                Some(v) => *v,
                 None => BlockSize::try_from(512)?,
             };
 

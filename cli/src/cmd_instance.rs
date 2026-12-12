@@ -306,12 +306,12 @@ impl crate::AuthenticatedCmd for CmdInstanceFromImage {
                         name: format!("{}-disk", *self.name)
                             .parse()
                             .expect("valid disk name"),
-                        size: self.size.clone(),
+                        size: self.size,
                     })
                     .external_ips(vec![ExternalIpCreate::Ephemeral { pool_selector }])
                     .hostname(self.hostname.clone())
-                    .memory(self.memory.clone())
-                    .ncpus(self.ncpus.clone())
+                    .memory(self.memory)
+                    .ncpus(self.ncpus)
                     .cpu_platform(self.cpu_platform)
                     .anti_affinity_groups(self.anti_affinity_groups.clone())
                     .enable_jumbo_frames(self.enable_jumbo_frames)
