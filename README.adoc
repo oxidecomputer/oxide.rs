@@ -34,8 +34,6 @@ The Oxide OpenAPI description is in `oxide.json`. To re-generate the CLI and
 SDK from an updated API document, run `cargo xtask generate`. CI ensures that
 the API description and generated code are in sync.
 
-NOTE: generation requires that a nightly version of `rustfmt` is installed.
-
 ## Hand-written code
 
 While both the SDK and CLI are *mostly* generated, both include some hand-
