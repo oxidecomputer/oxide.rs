@@ -8072,29 +8072,6 @@ impl InstanceUpdate {
     }
 }
 
-/// `InterfaceNum`
-#[derive(
-    :: serde :: Deserialize,
-    :: serde :: Serialize,
-    Clone,
-    Copy,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars :: JsonSchema,
-)]
-pub enum InterfaceNum {
-    #[serde(rename = "unknown")]
-    Unknown(u32),
-    #[serde(rename = "if_index")]
-    IfIndex(u32),
-    #[serde(rename = "port_number")]
-    PortNumber(u32),
-}
-
 /// An internet gateway provides a path between VPC networks and external
 /// networks.
 #[derive(
@@ -9447,6 +9424,35 @@ impl LinkConfigCreate {
     }
 }
 
+/// Contextualizes a link's failure mode.
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
+#[serde(tag = "type", content = "value")]
+pub enum LinkFault {
+    /// The link is excessively toggling between "Up" and "Down" states. This
+    /// may indicate marginal hardware or an unstable peer.
+    #[serde(rename = "flap")]
+    Flap(::std::string::String),
+    /// The link's auto-negotiation / link training state machine is frequently
+    /// restarting. Try inspecting the cable, transceiver, and peer
+    /// configuration.
+    #[serde(rename = "autoneg")]
+    Autoneg(::std::string::String),
+    /// The failure was artificially injected, likely for testing purposes.
+    #[serde(rename = "injected")]
+    Injected(::std::string::String),
+}
+
 /// The forward error correction mode of a link.
 #[derive(
     :: serde :: Deserialize,
@@ -9605,6 +9611,116 @@ impl ::std::str::FromStr for LinkSpeed {
     }
 }
 
+/// The state of a data link with a peer.
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
+#[serde(tag = "type", content = "value")]
+pub enum LinkState {
+    /// An error was encountered while trying to configure the link in the
+    /// switch hardware.
+    #[serde(rename = "config_error")]
+    ConfigError(::std::string::String),
+    /// The link is up.
+    #[serde(rename = "up")]
+    Up,
+    /// The link is down.
+    #[serde(rename = "down")]
+    Down,
+    /// The link is offline due to a fault.
+    #[serde(rename = "faulted")]
+    Faulted(LinkFault),
+    /// The link's state is not known.
+    #[serde(rename = "unknown")]
+    Unknown,
+}
+
+impl ::std::convert::From<LinkFault> for LinkState {
+    fn from(value: LinkFault) -> Self {
+        Self::Faulted(value)
+    }
+}
+
+/// Summarizes properties of an ethernet-capable link within a switch port.
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
+pub struct LinkView {
+    /// True if this link is configured to autonegotiate with its peer.
+    pub autoneg: bool,
+    /// True if this link is enabled.
+    pub enabled: bool,
+    /// The error-correction scheme for this link.
+    ///
+    /// Absent if a default scheme was requested, but that default has not yet
+    /// been determined for the link.
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub fec: ::std::option::Option<LinkFec>,
+    /// Current state in the autonegotiation/link-training finite state machine.
+    pub fsm_state: ::std::string::String,
+    /// True if this link is in KR mode, i.e., is on a cabled backplane.
+    pub kr: bool,
+    /// The link's current operational status.
+    pub link_state: LinkState,
+    /// The link's MAC address.
+    pub mac: MacAddr,
+    /// The physical media underlying this link.
+    pub media: PortMedia,
+    /// True if the transceiver module has detected a media presence.
+    pub presence: bool,
+    /// The speed of the link.
+    pub speed: LinkSpeed,
+}
+
+impl LinkView {
+    pub fn builder() -> builder::LinkView {
+        ::std::default::Default::default()
+    }
+}
+
+/// The port or interface through which an LLDP neighbor's address may be
+/// reached.
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
+#[serde(tag = "type", content = "value")]
+pub enum LldpInterfaceNum {
+    #[serde(rename = "unknown")]
+    Unknown(u32),
+    #[serde(rename = "if_index")]
+    IfIndex(u32),
+    #[serde(rename = "port_number")]
+    PortNumber(u32),
+}
+
 /// A link layer discovery protocol (LLDP) service configuration.
 #[derive(
     :: serde :: Deserialize,
@@ -9691,10 +9807,36 @@ impl LldpLinkConfigCreate {
     }
 }
 
+/// Identifies the address and port/interface by which an LLDP peer may be
+/// reached.
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
+pub struct LldpManagementAddress {
+    pub addr: LldpNetworkAddress,
+    pub interface_num: LldpInterfaceNum,
+    pub oid: ::std::vec::Vec<u8>,
+}
+
+impl LldpManagementAddress {
+    pub fn builder() -> builder::LldpManagementAddress {
+        ::std::default::Default::default()
+    }
+}
+
 /// Information about LLDP advertisements from other network entities directly
-/// connected to a switch port.  This structure contains both metadata about
-/// when and where the neighbor was seen, as well as the specific information
-/// the neighbor was advertising.
+/// connected to a switch port. This structure contains both metadata about when
+/// and where the neighbor was seen, as well as the specific information the
+/// neighbor was advertising.
 #[derive(
     :: serde :: Deserialize,
     :: serde :: Serialize,
@@ -9721,8 +9863,8 @@ pub struct LldpNeighbor {
     pub link_name: ::std::string::String,
     /// The port on which the neighbor was seen
     pub local_port: ::std::string::String,
-    /// The LLDP management IP(s) advertised by the neighbor
-    pub management_ip: ::std::vec::Vec<ManagementAddress>,
+    /// The LLDP management address(es) advertised by the neighbor
+    pub management_addrs: ::std::vec::Vec<LldpManagementAddress>,
     /// The LLDP system description advertised by the neighbor
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub system_description: ::std::option::Option<::std::string::String>,
@@ -9761,6 +9903,40 @@ pub struct LldpNeighborResultsPage {
 impl LldpNeighborResultsPage {
     pub fn builder() -> builder::LldpNeighborResultsPage {
         ::std::default::Default::default()
+    }
+}
+
+/// The address by which an LLDP neighbor may be reached.
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
+#[serde(tag = "type", content = "value")]
+pub enum LldpNetworkAddress {
+    #[serde(rename = "ip_addr")]
+    IpAddr(::std::net::IpAddr),
+    /// Includes all 802 media plus Ethernet "canonical format".
+    #[serde(rename = "ieee802")]
+    Ieee802(::std::vec::Vec<u8>),
+}
+
+impl ::std::convert::From<::std::net::IpAddr> for LldpNetworkAddress {
+    fn from(value: ::std::net::IpAddr) -> Self {
+        Self::IpAddr(value)
+    }
+}
+
+impl ::std::convert::From<::std::vec::Vec<u8>> for LldpNetworkAddress {
+    fn from(value: ::std::vec::Vec<u8>) -> Self {
+        Self::Ieee802(value)
     }
 }
 
@@ -9955,32 +10131,6 @@ impl ::schemars::JsonSchema for MacAddr {
         schema.string().pattern =
             ::std::option::Option::Some("^([0-9a-fA-F]{0,2}:){5}[0-9a-fA-F]{0,2}$".to_string());
         schema.into()
-    }
-}
-
-/// `ManagementAddress`
-#[derive(
-    :: serde :: Deserialize,
-    :: serde :: Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars :: JsonSchema,
-)]
-pub struct ManagementAddress {
-    pub addr: NetworkAddress,
-    pub interface_num: InterfaceNum,
-    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
-    pub oid: ::std::option::Option<::std::vec::Vec<u8>>,
-}
-
-impl ManagementAddress {
-    pub fn builder() -> builder::ManagementAddress {
-        ::std::default::Default::default()
     }
 }
 
@@ -10679,38 +10829,6 @@ impl ::std::str::FromStr for NameSortMode {
             "name_ascending" => Ok(Self::NameAscending),
             _ => Err("invalid value".into()),
         }
-    }
-}
-
-/// `NetworkAddress`
-#[derive(
-    :: serde :: Deserialize,
-    :: serde :: Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars :: JsonSchema,
-)]
-pub enum NetworkAddress {
-    #[serde(rename = "ip_addr")]
-    IpAddr(::std::net::IpAddr),
-    #[serde(rename = "i_e_e_e802")]
-    IEEE802(::std::vec::Vec<u8>),
-}
-
-impl ::std::convert::From<::std::net::IpAddr> for NetworkAddress {
-    fn from(value: ::std::net::IpAddr) -> Self {
-        Self::IpAddr(value)
-    }
-}
-
-impl ::std::convert::From<::std::vec::Vec<u8>> for NetworkAddress {
-    fn from(value: ::std::vec::Vec<u8>) -> Self {
-        Self::IEEE802(value)
     }
 }
 
@@ -11573,6 +11691,75 @@ pub enum PoolSelector {
         #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         ip_version: ::std::option::Option<IpVersion>,
     },
+}
+
+/// Physical medium for the link.
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
+pub enum PortMedia {
+    #[serde(rename = "copper")]
+    Copper,
+    #[serde(rename = "optical")]
+    Optical,
+    #[serde(rename = "cpu")]
+    Cpu,
+    #[serde(rename = "none")]
+    None,
+    #[serde(rename = "unknown")]
+    Unknown,
+}
+
+impl ::std::convert::TryFrom<&str> for PortMedia {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for PortMedia {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::fmt::Display for PortMedia {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Copper => f.write_str("copper"),
+            Self::Optical => f.write_str("optical"),
+            Self::Cpu => f.write_str("cpu"),
+            Self::None => f.write_str("none"),
+            Self::Unknown => f.write_str("unknown"),
+        }
+    }
+}
+
+impl ::std::str::FromStr for PortMedia {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "copper" => Ok(Self::Copper),
+            "optical" => Ok(Self::Optical),
+            "cpu" => Ok(Self::Cpu),
+            "none" => Ok(Self::None),
+            "unknown" => Ok(Self::Unknown),
+            _ => Err("invalid value".into()),
+        }
+    }
 }
 
 /// VPC-private IP address configuration for a network interface.
@@ -12962,6 +13149,32 @@ impl ::std::str::FromStr for RackUuid {
     fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
         Ok(Self(value.parse()?))
     }
+}
+
+/// A transceiver power measurement.
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
+#[serde(tag = "type", content = "value")]
+pub enum ReceiverPower {
+    /// Average optical power in milliwatts.
+    #[serde(rename = "average")]
+    Average(f32),
+    /// Peak to peak "Optical Modulation Amplitude" measurement in milliwatts.
+    ///
+    /// A value of zero may actually mean there is no measurement. The SFF-8636
+    /// spec uses the same flag for both cases: "If the bit is set, the average
+    /// power is monitored. If not, received power measurement is not supported,
+    /// or OMA is monitored."
+    #[serde(rename = "peak_to_peak")]
+    PeakToPeak(f32),
 }
 
 /// A problem that is a cause or consequence of another problem
@@ -16626,49 +16839,27 @@ impl ::std::convert::From<u16> for SwitchInterfaceKind {
     }
 }
 
-/// `SwitchLinkState`
+/// Summarizes the current configuration and state of a switch data link.
 #[derive(
     :: serde :: Deserialize,
     :: serde :: Serialize,
     Clone,
     Debug,
-    Default,
-    Eq,
-    Hash,
     PartialEq,
+    PartialOrd,
     schemars :: JsonSchema,
 )]
-#[serde(transparent)]
-pub struct SwitchLinkState(pub ::serde_json::Value);
-impl ::std::ops::Deref for SwitchLinkState {
-    type Target = ::serde_json::Value;
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
+pub struct SwitchLinkState {
+    /// Link summary info.
+    pub link: LinkView,
+    /// Transceiver summary info.
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub monitors: ::std::option::Option<XcvrMonitors>,
 }
 
-impl ::std::convert::From<SwitchLinkState> for ::serde_json::Value {
-    fn from(value: SwitchLinkState) -> Self {
-        value.0
-    }
-}
-
-impl ::std::convert::From<::serde_json::Value> for SwitchLinkState {
-    fn from(value: ::serde_json::Value) -> Self {
-        Self(value)
-    }
-}
-
-impl ::std::fmt::Display for SwitchLinkState {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
-        self.0.fmt(f)
-    }
-}
-
-impl ::std::str::FromStr for SwitchLinkState {
-    type Err = <::serde_json::Value as ::std::str::FromStr>::Err;
-    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
-        Ok(Self(value.parse()?))
+impl SwitchLinkState {
+    pub fn builder() -> builder::SwitchLinkState {
+        ::std::default::Default::default()
     }
 }
 
@@ -20915,6 +21106,37 @@ pub struct WicketSshKey {
 
 impl WicketSshKey {
     pub fn builder() -> builder::WicketSshKey {
+        ::std::default::Default::default()
+    }
+}
+
+/// Transceiver monitor information.
+///
+/// A field may be omitted if the module doesn't implement it.
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Default,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
+pub struct XcvrMonitors {
+    /// The measured input optical power in milliwatts.
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub receiver_power: ::std::option::Option<::std::vec::Vec<ReceiverPower>>,
+    /// The output laser bias current in milliamps.
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub transmitter_bias_current: ::std::option::Option<::std::vec::Vec<f32>>,
+    /// The measured output optical power in milliwatts.
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub transmitter_power: ::std::option::Option<::std::vec::Vec<f32>>,
+}
+
+impl XcvrMonitors {
+    pub fn builder() -> builder::XcvrMonitors {
         ::std::default::Default::default()
     }
 }
