@@ -6,11 +6,11 @@
 
 use httpmock::MockServer;
 use oxide::types::{
-    BgpPeerState, BgpPeerStatus, SwitchLinkState, SwitchPort, SwitchPortResultsPage, SwitchSlot,
+    BgpPeerState, BgpPeerStatus, LinkFault, LinkFec, LinkSpeed, LinkState, LinkView, PortMedia,
+    ReceiverPower, SwitchLinkState, SwitchPort, SwitchPortResultsPage, SwitchSlot, XcvrMonitors,
 };
 use oxide_httpmock::MockServerExt;
 use rand::SeedableRng;
-use serde_json::json;
 use test_common::JsonMock;
 
 // Each peer appears under its switch, in the order the API returns them.
@@ -125,27 +125,29 @@ fn test_switch_port_show_status() {
         .map(|(ii, port)| {
             let n = ii as u8;
             let link_state = if ii % 2 == 0 {
-                json!("Up")
+                LinkState::Up
             } else {
-                json!({ "Faulted": format!("fault{ii}") })
+                LinkState::Faulted(LinkFault::Flap(format!("fault{ii}")))
             };
-            let status = SwitchLinkState(json!({
-                "link": {
-                    "address": { "a": [0xa8, 0x40, 0x25, 0x00, n, 0x01] },
-                    "enabled": ii % 2 == 0,
-                    "autoneg": ii % 3 == 0,
-                    "fec": format!("Fec{ii}"),
-                    "link_state": link_state,
-                    "fsm_state": format!("Fsm{ii}"),
-                    "media": format!("Media{ii}"),
-                    "speed": format!("Speed{ii}00G"),
+            let status = SwitchLinkState {
+                link: LinkView {
+                    mac: format!("a8:40:25:00:{n:02x}:01").parse().unwrap(),
+                    enabled: ii % 2 == 0,
+                    autoneg: ii % 3 == 0,
+                    fec: (ii % 2 == 0).then_some(LinkFec::Rs),
+                    link_state,
+                    fsm_state: format!("Fsm{ii}"),
+                    kr: false,
+                    media: PortMedia::Optical,
+                    presence: true,
+                    speed: LinkSpeed::Speed100G,
                 },
-                "monitors": {
-                    "receiver_power": [{ "average": ii as f32 + 0.5 }],
-                    "transmitter_bias_current": [ii as f32 + 0.25],
-                    "transmitter_power": [ii as f32 + 0.75],
-                },
-            }));
+                monitors: (ii != 3).then(|| XcvrMonitors {
+                    receiver_power: Some(vec![ReceiverPower::Average(ii as f32 + 0.5)]),
+                    transmitter_bias_current: Some(vec![ii as f32 + 0.25]),
+                    transmitter_power: (ii != 1).then(|| vec![ii as f32 + 0.75]),
+                }),
+            };
             server.networking_switch_port_status(|when, then| {
                 when.port(&port.port_name)
                     .rack_id(&rack_id)
