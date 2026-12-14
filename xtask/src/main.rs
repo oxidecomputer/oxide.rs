@@ -6,7 +6,13 @@
 
 #![forbid(unsafe_code)]
 
-use std::{fs::File, io::Write, path::PathBuf, time::Instant};
+use std::{
+    fs::File,
+    io::Write,
+    path::PathBuf,
+    process::{Command, Stdio},
+    time::Instant,
+};
 
 use clap::Parser;
 use newline_converter::dos2unix;
@@ -171,49 +177,50 @@ fn format_code(code: String) -> String {
         "// The contents of this file are generated; do not modify them.\n\n{}",
         code,
     );
-    let contents = match rustfmt_wrapper::rustfmt_config(
-        rustfmt_wrapper::config::Config {
-            format_strings: Some(true),
-            normalize_doc_attributes: Some(true),
-            wrap_comments: Some(true),
-            ..Default::default()
-        },
-        contents,
-    ) {
-        Ok(contents) => contents,
-        Err(rustfmt_wrapper::Error::Unstable(msg)) => {
-            // rustfmt_wrapper uses `toolchain_find` to get a recent rustfmt.
-            // `toolchain_find`, then, picks the latest version (by date
-            // reported in `<component> -V`) as the path to return. This means
-            // that not only does `cargo xtask generate` require *a* nightly to
-            // be installed, it requires the installed nightly to be more recent
-            // than the latest stable toolchain.
-            //
-            // This is subtle, but it means that upgrading the stable toolchain
-            // used in oxide.rs can break some developers' environments by
-            // moving stable to a more recent version than their latest nightly.
-            //
-            // Even if that is not the case, one may reasonably use a nightly
-            // toolchain to `cargo +nightly xtask generate`, only for the most
-            // recent toolchain to be stable and for us to error below.
-            //
-            // Hopefully this is enough information to help users figure out
-            // what to investigate with their local toolchains, or if a nightly
-            // is not installed at all.
-            let rustc_version = rustc_version::version_meta().expect("can get rustc version meta");
+    // Format with the rustfmt of the toolchain running this xtask, so the
+    // formatting changes only when rust-toolchain.toml does. Cargo sets
+    // CARGO to its own binary at runtime; rustfmt lives beside it. Fall
+    // back to the PATH when that is not the case. The options below are
+    // unstable, but rustfmt applies options given on the command line
+    // regardless of channel (see rust-lang/rustfmt#4081 and the discussion
+    // on rust-lang/rustfmt#5379); only a config file is gated.
+    let rustfmt = std::env::var_os("CARGO")
+        .map(|cargo| {
+            PathBuf::from(cargo).with_file_name(format!("rustfmt{}", std::env::consts::EXE_SUFFIX))
+        })
+        .filter(|path| path.exists())
+        .unwrap_or_else(|| PathBuf::from("rustfmt"));
+    let mut rustfmt = Command::new(&rustfmt)
+        .args([
+            "--edition=2021",
+            "--config=format_strings=true,normalize_doc_attributes=true,wrap_comments=true",
+        ])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .unwrap_or_else(|e| {
             panic!(
-                "\"generate\" xtask requires a nightly rustfmt more recent \
-                than {} to be installed, as it uses the following features: {}",
-                rustc_version
-                    .commit_date
-                    .expect("version has a commit date"),
-                msg
-            );
-        }
-        Err(other) => {
-            panic!("unexpected issue formatting generated code: {}", other);
-        }
-    };
+                "failed to run {}: {e}\n\
+                \"generate\" needs the rustfmt component of the current \
+                toolchain: rustup component add rustfmt",
+                rustfmt.display()
+            )
+        });
+    let mut stdin = rustfmt.stdin.take().unwrap();
+    let writer = std::thread::spawn(move || stdin.write_all(contents.as_bytes()));
+    let output = rustfmt
+        .wait_with_output()
+        .expect("failed to wait for rustfmt");
+    let written = writer.join().unwrap();
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    // rustfmt reports an option it did not apply as a warning and exits 0;
+    // treat that as a failure, since the output would not match.
+    if !output.status.success() || stderr.contains("Warning") {
+        panic!("rustfmt failed ({}):\n{}", output.status, stderr);
+    }
+    written.expect("failed to write to rustfmt");
+    let contents = String::from_utf8(output.stdout).expect("rustfmt output is utf8");
 
     // rustfmt has a bug where it can sometimes leave trailing whitespace on
     // wrapped comments. Fix it up. (See rust-lang/rustfmt#7069)

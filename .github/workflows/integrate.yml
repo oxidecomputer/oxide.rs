@@ -75,12 +75,6 @@ jobs:
           fi
 
       # Configure Rust tools
-      - name: Install nightly rustfmt
-        uses: actions-rs/toolchain@v1
-        with:
-          toolchain: nightly
-          components: rustfmt
-          default: false
       - name: Report cargo version
         run: cargo --version
       - name: Report rustfmt version
