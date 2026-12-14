@@ -12259,7 +12259,7 @@ impl ProbeInfoResultsPage {
 /// Problems describe conditions in which some aspect of the system's operation
 /// is degraded. A problem is either *active*, if the condition is still
 /// ongoing, or *resolved*, once the fault management system has determined that
-/// the system is no longer impacted. The `state` field indicates whether a
+/// the system is no longer impacted. The `status` field indicates whether a
 /// given problem is active or has been resolved. Resolved problems remain
 /// accessible for historical purposes.
 ///
@@ -12343,7 +12343,7 @@ pub struct Problem {
     /// other problems all increment the revision number.
     pub revision: u64,
     /// The current state of this problem.
-    pub state: ProblemState,
+    pub status: ProblemStatus,
     /// A brief, human-readable summary of the problem.
     ///
     /// This is short enough to be used as a title. It is intended for display
@@ -12354,12 +12354,6 @@ pub struct Problem {
     pub time_created: ::chrono::DateTime<::chrono::offset::Utc>,
     /// Timestamp when this resource was last modified
     pub time_modified: ::chrono::DateTime<::chrono::offset::Utc>,
-    /// The time at which this problem entered its current `state`.
-    ///
-    /// For an active problem, this is the time at which the problem was first
-    /// detected. For a resolved problem, this is the time at which the problem
-    /// was determined to be resolved.
-    pub time_state_changed: ::chrono::DateTime<::chrono::offset::Utc>,
 }
 
 impl Problem {
@@ -12530,6 +12524,44 @@ impl ::std::str::FromStr for ProblemState {
             _ => Err("invalid value".into()),
         }
     }
+}
+
+/// The state of a problem, and any details specific to that state.
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
+#[serde(tag = "state")]
+pub enum ProblemStatus {
+    /// The condition represented by the problem is still ongoing.
+    #[serde(rename = "active")]
+    Active,
+    /// The system has determined that the problem no longer exists.
+    ///
+    /// A resolved problem never becomes active again. If a similar condition is
+    /// detected again, a new problem with a new ID is created.
+    ///
+    /// Resolved problems are retained for historical purposes.
+    #[serde(rename = "resolved")]
+    Resolved {
+        /// A human-readable description of why the system determined that this
+        /// problem has been resolved.
+        resolution: ::std::string::String,
+        /// The system's best estimate of the time at which the condition
+        /// represented by this problem ended.
+        ///
+        /// This may be earlier than the problem's `time_modified`, which is the
+        /// time at which the system *recorded* that the problem was resolved.
+        time_resolved: ::chrono::DateTime<::chrono::offset::Utc>,
+    },
 }
 
 /// View of a Project

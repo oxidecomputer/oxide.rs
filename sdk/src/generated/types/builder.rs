@@ -18400,13 +18400,11 @@ pub struct Problem {
     description: ::std::result::Result<::std::string::String, ::std::string::String>,
     id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
     revision: ::std::result::Result<u64, ::std::string::String>,
-    state: ::std::result::Result<super::ProblemState, ::std::string::String>,
+    status: ::std::result::Result<super::ProblemStatus, ::std::string::String>,
     summary: ::std::result::Result<::std::string::String, ::std::string::String>,
     time_created:
         ::std::result::Result<::chrono::DateTime<::chrono::offset::Utc>, ::std::string::String>,
     time_modified:
-        ::std::result::Result<::chrono::DateTime<::chrono::offset::Utc>, ::std::string::String>,
-    time_state_changed:
         ::std::result::Result<::chrono::DateTime<::chrono::offset::Utc>, ::std::string::String>,
 }
 
@@ -18419,11 +18417,10 @@ impl ::std::default::Default for Problem {
             description: Err("no value supplied for description".to_string()),
             id: Err("no value supplied for id".to_string()),
             revision: Err("no value supplied for revision".to_string()),
-            state: Err("no value supplied for state".to_string()),
+            status: Err("no value supplied for status".to_string()),
             summary: Err("no value supplied for summary".to_string()),
             time_created: Err("no value supplied for time_created".to_string()),
             time_modified: Err("no value supplied for time_modified".to_string()),
-            time_state_changed: Err("no value supplied for time_state_changed".to_string()),
         }
     }
 }
@@ -18495,14 +18492,14 @@ impl Problem {
         self
     }
 
-    pub fn state<T>(mut self, value: T) -> Self
+    pub fn status<T>(mut self, value: T) -> Self
     where
-        T: ::std::convert::TryInto<super::ProblemState>,
+        T: ::std::convert::TryInto<super::ProblemStatus>,
         T::Error: ::std::fmt::Display,
     {
-        self.state = value
+        self.status = value
             .try_into()
-            .map_err(|e| format!("error converting supplied value for state: {e}"));
+            .map_err(|e| format!("error converting supplied value for status: {e}"));
         self
     }
 
@@ -18538,17 +18535,6 @@ impl Problem {
             .map_err(|e| format!("error converting supplied value for time_modified: {e}"));
         self
     }
-
-    pub fn time_state_changed<T>(mut self, value: T) -> Self
-    where
-        T: ::std::convert::TryInto<::chrono::DateTime<::chrono::offset::Utc>>,
-        T::Error: ::std::fmt::Display,
-    {
-        self.time_state_changed = value
-            .try_into()
-            .map_err(|e| format!("error converting supplied value for time_state_changed: {e}"));
-        self
-    }
 }
 
 impl ::std::convert::TryFrom<Problem> for super::Problem {
@@ -18561,11 +18547,10 @@ impl ::std::convert::TryFrom<Problem> for super::Problem {
             description: value.description?,
             id: value.id?,
             revision: value.revision?,
-            state: value.state?,
+            status: value.status?,
             summary: value.summary?,
             time_created: value.time_created?,
             time_modified: value.time_modified?,
-            time_state_changed: value.time_state_changed?,
         })
     }
 }
@@ -18579,11 +18564,10 @@ impl ::std::convert::From<super::Problem> for Problem {
             description: Ok(value.description),
             id: Ok(value.id),
             revision: Ok(value.revision),
-            state: Ok(value.state),
+            status: Ok(value.status),
             summary: Ok(value.summary),
             time_created: Ok(value.time_created),
             time_modified: Ok(value.time_modified),
-            time_state_changed: Ok(value.time_state_changed),
         }
     }
 }
