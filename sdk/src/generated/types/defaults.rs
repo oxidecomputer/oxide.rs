@@ -56,6 +56,10 @@ pub(super) fn instance_create_stop_timeout_seconds() -> super::StopTimeoutSecond
     super::StopTimeoutSeconds(0_u64)
 }
 
+pub(super) fn instance_create_virtual_platform() -> super::InstanceVirtualPlatform {
+    super::InstanceVirtualPlatform::GenericV0Latest
+}
+
 pub(super) fn instance_network_interface_create_ip_config() -> super::PrivateIpStackCreate {
     super::PrivateIpStackCreate::DualStack {
         v4: super::PrivateIpv4StackCreate {

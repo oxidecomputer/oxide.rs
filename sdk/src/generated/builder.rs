@@ -9855,7 +9855,7 @@ impl<'a> InstanceMulticastGroupList<'a> {
     /// Sends a `GET` request to `/v1/instances/{instance}/multicast-groups`
     pub async fn send(
         self,
-    ) -> Result<ResponseValue<types::MulticastGroupMemberResultsPage>, Error<types::Error>> {
+    ) -> Result<ResponseValue<types::InstanceMulticastMemberResultsPage>, Error<types::Error>> {
         let Self {
             client,
             instance,
@@ -9915,8 +9915,9 @@ impl<'a> InstanceMulticastGroupList<'a> {
     /// Streams `GET` requests to `/v1/instances/{instance}/multicast-groups`
     pub fn stream(
         self,
-    ) -> impl futures::Stream<Item = Result<types::MulticastGroupMember, Error<types::Error>>> + Unpin + 'a
-    {
+    ) -> impl futures::Stream<Item = Result<types::InstanceMulticastMember, Error<types::Error>>>
+           + Unpin
+           + 'a {
         use ::futures::StreamExt;
         use ::futures::TryFutureExt;
         use ::futures::TryStreamExt;
@@ -10042,7 +10043,7 @@ impl<'a> InstanceMulticastGroupJoin<'a> {
     /// `/v1/instances/{instance}/multicast-groups/{multicast_group}`
     pub async fn send(
         self,
-    ) -> Result<ResponseValue<types::MulticastGroupMember>, Error<types::Error>> {
+    ) -> Result<ResponseValue<types::InstanceMulticastMember>, Error<types::Error>> {
         let Self {
             client,
             instance,

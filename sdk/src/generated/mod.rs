@@ -54,7 +54,7 @@ pub mod prelude {
 ///
 /// API for interacting with the Oxide control plane
 ///
-/// Version: 2026121400.0.0
+/// Version: 2026121500.0.0
 pub struct Client {
     pub(crate) baseurl: String,
     pub(crate) client: reqwest::Client,
@@ -98,7 +98,7 @@ impl Client {
 
 impl ClientInfo<()> for Client {
     fn api_version() -> &'static str {
-        "2026121400.0.0"
+        "2026121500.0.0"
     }
 
     fn baseurl(&self) -> &str {
@@ -986,14 +986,14 @@ pub trait ClientExperimentalExt {
     fn instance_multicast_group_list(&self) -> builder::InstanceMulticastGroupList<'_>;
     /// Join multicast group by name, IP address, or UUID
     ///
-    /// Groups can be referenced by name, IP address, or UUID. If the group
-    /// doesn't exist, it's implicitly created with an auto-allocated IP from a
-    /// multicast pool linked to the caller's silo. When referencing by UUID,
-    /// the group must already exist.
+    /// Groups can be referenced by name, IP address, or UUID. A missing group
+    /// referenced by name is created with an IP allocated from a multicast pool
+    /// linked to the caller's silo. A missing group referenced by IP is created
+    /// at that address if a linked pool contains it. A UUID must refer to an
+    /// existing group.
     ///
     /// Source IPs are optional for ASM addresses but required for SSM addresses
-    /// (232.0.0.0/8 for IPv4, ff3x::/32 for IPv6). Duplicate IPs in the request
-    /// are automatically deduplicated, with a maximum of 64 source IPs allowed.
+    /// (232.0.0.0/8 for IPv4, ff3x::/32 for IPv6).
     ///
     /// Sends a `PUT` request to
     /// `/v1/instances/{instance}/multicast-groups/{multicast_group}`

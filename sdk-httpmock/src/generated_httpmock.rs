@@ -6678,7 +6678,7 @@ pub mod operations {
             self.0
         }
 
-        pub fn ok(self, value: &types::MulticastGroupMemberResultsPage) -> Self {
+        pub fn ok(self, value: &types::InstanceMulticastMemberResultsPage) -> Self {
             Self(
                 self.0
                     .status(200u16)
@@ -6764,7 +6764,7 @@ pub mod operations {
             self.0
         }
 
-        pub fn created(self, value: &types::MulticastGroupMember) -> Self {
+        pub fn created(self, value: &types::InstanceMulticastMember) -> Self {
             Self(
                 self.0
                     .status(201u16)
