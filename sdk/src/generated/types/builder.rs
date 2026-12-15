@@ -11430,6 +11430,7 @@ pub struct Instance {
         ::std::result::Result<::chrono::DateTime<::chrono::offset::Utc>, ::std::string::String>,
     time_run_state_updated:
         ::std::result::Result<::chrono::DateTime<::chrono::offset::Utc>, ::std::string::String>,
+    virtual_platform: ::std::result::Result<super::InstanceVirtualPlatform, ::std::string::String>,
 }
 
 impl ::std::default::Default for Instance {
@@ -11454,6 +11455,7 @@ impl ::std::default::Default for Instance {
             time_last_auto_restarted: Ok(::std::default::Default::default()),
             time_modified: Err("no value supplied for time_modified".to_string()),
             time_run_state_updated: Err("no value supplied for time_run_state_updated".to_string()),
+            virtual_platform: Err("no value supplied for virtual_platform".to_string()),
         }
     }
 }
@@ -11671,6 +11673,17 @@ impl Instance {
         });
         self
     }
+
+    pub fn virtual_platform<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::InstanceVirtualPlatform>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.virtual_platform = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for virtual_platform: {e}"));
+        self
+    }
 }
 
 impl ::std::convert::TryFrom<Instance> for super::Instance {
@@ -11696,6 +11709,7 @@ impl ::std::convert::TryFrom<Instance> for super::Instance {
             time_last_auto_restarted: value.time_last_auto_restarted?,
             time_modified: value.time_modified?,
             time_run_state_updated: value.time_run_state_updated?,
+            virtual_platform: value.virtual_platform?,
         })
     }
 }
@@ -11722,6 +11736,7 @@ impl ::std::convert::From<super::Instance> for Instance {
             time_last_auto_restarted: Ok(value.time_last_auto_restarted),
             time_modified: Ok(value.time_modified),
             time_run_state_updated: Ok(value.time_run_state_updated),
+            virtual_platform: Ok(value.virtual_platform),
         }
     }
 }
@@ -11767,6 +11782,7 @@ pub struct InstanceCreate {
     start: ::std::result::Result<bool, ::std::string::String>,
     stop_timeout_seconds: ::std::result::Result<super::StopTimeoutSeconds, ::std::string::String>,
     user_data: ::std::result::Result<::std::string::String, ::std::string::String>,
+    virtual_platform: ::std::result::Result<super::InstanceVirtualPlatform, ::std::string::String>,
 }
 
 impl ::std::default::Default for InstanceCreate {
@@ -11790,6 +11806,7 @@ impl ::std::default::Default for InstanceCreate {
             start: Ok(super::defaults::default_bool::<true>()),
             stop_timeout_seconds: Ok(super::defaults::instance_create_stop_timeout_seconds()),
             user_data: Ok(::std::default::Default::default()),
+            virtual_platform: Ok(super::defaults::instance_create_virtual_platform()),
         }
     }
 }
@@ -11992,6 +12009,17 @@ impl InstanceCreate {
             .map_err(|e| format!("error converting supplied value for user_data: {e}"));
         self
     }
+
+    pub fn virtual_platform<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::InstanceVirtualPlatform>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.virtual_platform = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for virtual_platform: {e}"));
+        self
+    }
 }
 
 impl ::std::convert::TryFrom<InstanceCreate> for super::InstanceCreate {
@@ -12018,6 +12046,7 @@ impl ::std::convert::TryFrom<InstanceCreate> for super::InstanceCreate {
             start: value.start?,
             stop_timeout_seconds: value.stop_timeout_seconds?,
             user_data: value.user_data?,
+            virtual_platform: value.virtual_platform?,
         })
     }
 }
@@ -12043,6 +12072,7 @@ impl ::std::convert::From<super::InstanceCreate> for InstanceCreate {
             start: Ok(value.start),
             stop_timeout_seconds: Ok(value.stop_timeout_seconds),
             user_data: Ok(value.user_data),
+            virtual_platform: Ok(value.virtual_platform),
         }
     }
 }
@@ -12970,6 +13000,7 @@ pub struct InstanceUpdate {
     >,
     ncpus: ::std::result::Result<super::InstanceCpuCount, ::std::string::String>,
     stop_timeout_seconds: ::std::result::Result<super::StopTimeoutSeconds, ::std::string::String>,
+    virtual_platform: ::std::result::Result<super::InstanceVirtualPlatform, ::std::string::String>,
 }
 
 impl ::std::default::Default for InstanceUpdate {
@@ -12983,6 +13014,7 @@ impl ::std::default::Default for InstanceUpdate {
             multicast_groups: Ok(::std::default::Default::default()),
             ncpus: Err("no value supplied for ncpus".to_string()),
             stop_timeout_seconds: Err("no value supplied for stop_timeout_seconds".to_string()),
+            virtual_platform: Err("no value supplied for virtual_platform".to_string()),
         }
     }
 }
@@ -13077,6 +13109,17 @@ impl InstanceUpdate {
             .map_err(|e| format!("error converting supplied value for stop_timeout_seconds: {e}"));
         self
     }
+
+    pub fn virtual_platform<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::InstanceVirtualPlatform>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.virtual_platform = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for virtual_platform: {e}"));
+        self
+    }
 }
 
 impl ::std::convert::TryFrom<InstanceUpdate> for super::InstanceUpdate {
@@ -13093,6 +13136,7 @@ impl ::std::convert::TryFrom<InstanceUpdate> for super::InstanceUpdate {
             multicast_groups: value.multicast_groups?,
             ncpus: value.ncpus?,
             stop_timeout_seconds: value.stop_timeout_seconds?,
+            virtual_platform: value.virtual_platform?,
         })
     }
 }
@@ -13108,6 +13152,7 @@ impl ::std::convert::From<super::InstanceUpdate> for InstanceUpdate {
             multicast_groups: Ok(value.multicast_groups),
             ncpus: Ok(value.ncpus),
             stop_timeout_seconds: Ok(value.stop_timeout_seconds),
+            virtual_platform: Ok(value.virtual_platform),
         }
     }
 }

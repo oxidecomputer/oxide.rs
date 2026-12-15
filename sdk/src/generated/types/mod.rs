@@ -7106,7 +7106,7 @@ pub struct Instance {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub auto_restart_policy: ::std::option::Option<InstanceAutoRestartPolicy>,
     /// The ID of the disk used to boot this instance, if a specific one is
-    /// assigned
+    /// assigned.
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub boot_disk_id: ::std::option::Option<::uuid::Uuid>,
     /// The CPU platform for this instance. If this is `null`, the instance
@@ -7121,15 +7121,15 @@ pub struct Instance {
     /// interface uses the default MTU regardless of this value. Changes only
     /// take effect on the next instance restart.
     pub enable_jumbo_frames: bool,
-    /// RFC1035-compliant hostname for the instance
+    /// RFC1035-compliant hostname for the instance.
     pub hostname: ::std::string::String,
     /// Unique, immutable, system-controlled identifier for each resource
     pub id: ::uuid::Uuid,
-    /// Memory allocated for this instance
+    /// Memory allocated for this instance.
     pub memory: ByteCount,
     /// Unique, mutable, user-controlled identifier for each resource
     pub name: Name,
-    /// Number of CPUs allocated for this instance
+    /// Number of CPUs allocated for this instance.
     pub ncpus: InstanceCpuCount,
     /// ID for the project containing this instance
     pub project_id: ::uuid::Uuid,
@@ -7158,6 +7158,12 @@ pub struct Instance {
     /// Timestamp when this resource was last modified
     pub time_modified: ::chrono::DateTime<::chrono::offset::Utc>,
     pub time_run_state_updated: ::chrono::DateTime<::chrono::offset::Utc>,
+    /// The virtual platform for this instance.
+    ///
+    /// An instance's virtual platform specifies guest software's perception of
+    /// emulated hardware's identifiers, features, and in some cases, behavior.
+    /// See the documentation of `InstanceVirtualPlatform` for more details.
+    pub virtual_platform: InstanceVirtualPlatform,
 }
 
 impl Instance {
@@ -7455,8 +7461,8 @@ pub struct InstanceCreate {
     pub boot_disk: ::std::option::Option<InstanceDiskAttachment>,
     /// The CPU platform to be used for this instance. If this is `null`, the
     /// instance requires no particular CPU platform; when it is started the
-    /// instance will have the most general CPU platform supported by the sled
-    /// it is initially placed on.
+    /// instance will have the most broadly-compatible CPU platform supported by
+    /// the sled it is placed on when started.
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub cpu_platform: ::std::option::Option<InstanceCpuPlatform>,
     pub description: ::std::string::String,
@@ -7483,9 +7489,9 @@ pub struct InstanceCreate {
     /// known IP address for making inbound connections to the instance.
     #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
     pub external_ips: ::std::vec::Vec<ExternalIpCreate>,
-    /// The hostname to be assigned to the instance
+    /// The hostname to be assigned to the instance.
     pub hostname: Hostname,
-    /// The amount of RAM (in bytes) to be allocated to the instance
+    /// The amount of RAM (in bytes) to be allocated to the instance.
     pub memory: ByteCount,
     /// Multicast groups this instance should join at creation.
     ///
@@ -7494,7 +7500,7 @@ pub struct InstanceCreate {
     #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
     pub multicast_groups: ::std::vec::Vec<MulticastGroupJoinSpec>,
     pub name: Name,
-    /// The number of vCPUs to be allocated to the instance
+    /// The number of vCPUs to be allocated to the instance.
     pub ncpus: InstanceCpuCount,
     /// The network interfaces to be created for this instance.
     #[serde(default = "defaults::instance_create_network_interfaces")]
@@ -7531,6 +7537,15 @@ pub struct InstanceCreate {
     /// characters with padding). Maximum 32 KiB unencoded data.
     #[serde(default, skip_serializing_if = "::std::string::String::is_empty")]
     pub user_data: ::std::string::String,
+    /// An instance's virtual platform specifies guest software's perception of
+    /// emulated hardware's identifiers, features, and in some cases, behavior.
+    ///
+    /// Some combinations of vCPU count, CPU platform, and memory may require
+    /// specific virtual platforms, or be incompatible with other virtual
+    /// platforms.  See the documentation of `InstanceVirtualPlatform` for more
+    /// details.
+    #[serde(default = "defaults::instance_create_virtual_platform")]
+    pub virtual_platform: InstanceVirtualPlatform,
 }
 
 impl InstanceCreate {
@@ -8101,7 +8116,7 @@ pub struct InstanceUpdate {
     /// requires the fleet-wide jumbo-frames opt-in to be enabled. Changes only
     /// take effect on the next instance restart.
     pub enable_jumbo_frames: bool,
-    /// The amount of RAM (in bytes) to be allocated to the instance
+    /// The amount of RAM (in bytes) to be allocated to the instance.
     pub memory: ByteCount,
     /// Multicast groups this instance should join.
     ///
@@ -8119,7 +8134,7 @@ pub struct InstanceUpdate {
     /// changed.
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub multicast_groups: ::std::option::Option<::std::vec::Vec<MulticastGroupJoinSpec>>,
-    /// The number of vCPUs to be allocated to the instance
+    /// The number of vCPUs to be allocated to the instance.
     pub ncpus: InstanceCpuCount,
     /// How long the guest is given to shut itself down before it is forcibly
     /// powered off, after an ACPI power button press.
@@ -8137,11 +8152,120 @@ pub struct InstanceUpdate {
     /// update completes; if a shutdown is in progress when the instance is
     /// updated, that in-progress shutdown's timeout (if any) is not altered.
     pub stop_timeout_seconds: StopTimeoutSeconds,
+    /// An instance's virtual platform specifies guest software's perception of
+    /// emulated hardware's identifiers, features, and in some cases, behavior.
+    ///
+    /// Some combinations of vCPU count, CPU platform, and memory may require
+    /// specific virtual platforms, or be incompatible with other virtual
+    /// platforms.  See the documentation of `InstanceVirtualPlatform` for more
+    /// details.
+    pub virtual_platform: InstanceVirtualPlatform,
 }
 
 impl InstanceUpdate {
     pub fn builder() -> builder::InstanceUpdate {
         ::std::default::Default::default()
+    }
+}
+
+/// The baseline configuration for an instance's emulated hardware.
+///
+/// Instance virtual platforms specify guest software's perception of emulated
+/// hardware's identifiers, features, and in some cases, behavior. Virtual
+/// platforms are versioned, and a virtual platform of a specific version will
+/// not change across rack software updates.
+///
+/// Virtual platforms are named with three parts, a "kind", and a version number
+/// with "major" and "minor" components. For example, `generic_v1_p0` has a
+/// "kind" (`generic`), with the version `v1_p0` being read like `v1.0` meaning
+/// a "major version" of `1` and a "minor version" of `0`.
+///
+/// The kind of a virtual platform reflects the broad category or unique
+/// capabilities of that platform that will not change between versions. The
+/// only virtual platform kind is currently `generic`, the platforms suitable
+/// for general-purpose x86 virtual machines.
+///
+/// Major versions indicate changes to a virtual platform which may require
+/// guest software changes to understand, but are generally consistent with the
+/// intended use cases for the kind of instance. For example, all versions of
+/// the `generic` kind are general-purpose x86 virtual platforms, but changing
+/// the major version from `generic_v0` to `generic_v1` changes the apparent CPU
+/// topology and NVMe controller identity fields, which guest software may not
+/// anticipate.
+///
+/// Minor versions indicate changes to a virtual platform which are expected to
+/// be compatible with guest software. As an example, support for NVMe
+/// Asynchronous Event Requests is widespread, and will be an eventual minor
+/// version addition to a virtual platform.
+///
+/// Instead of a concrete minor version, an instance can be configured with the
+/// symbolic minor version `latest`. An instance specifying a virtual platform
+/// like `generic_v1_latest` will be instantiated with the most recent
+/// `generic_v1_p*` as of its start time, expecting that minor version changes
+/// of that virtual platform will not introduce incompatibilities. Once such an
+/// instance has started, its virtual platform will remain that specific kind,
+/// major, and minor version until it is stopped.
+#[derive(
+    :: serde :: Deserialize,
+    :: serde :: Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+    schemars :: JsonSchema,
+)]
+pub enum InstanceVirtualPlatform {
+    #[serde(rename = "generic_v0_p0")]
+    GenericV0P0,
+    #[serde(rename = "generic_v0_latest")]
+    GenericV0Latest,
+    #[serde(rename = "generic_v1_p0")]
+    GenericV1P0,
+    #[serde(rename = "generic_v1_latest")]
+    GenericV1Latest,
+}
+
+impl ::std::convert::TryFrom<&str> for InstanceVirtualPlatform {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::convert::TryFrom<::std::string::String> for InstanceVirtualPlatform {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+
+impl ::std::fmt::Display for InstanceVirtualPlatform {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::GenericV0P0 => f.write_str("generic_v0_p0"),
+            Self::GenericV0Latest => f.write_str("generic_v0_latest"),
+            Self::GenericV1P0 => f.write_str("generic_v1_p0"),
+            Self::GenericV1Latest => f.write_str("generic_v1_latest"),
+        }
+    }
+}
+
+impl ::std::str::FromStr for InstanceVirtualPlatform {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "generic_v0_p0" => Ok(Self::GenericV0P0),
+            "generic_v0_latest" => Ok(Self::GenericV0Latest),
+            "generic_v1_p0" => Ok(Self::GenericV1P0),
+            "generic_v1_latest" => Ok(Self::GenericV1Latest),
+            _ => Err("invalid value".into()),
+        }
     }
 }
 

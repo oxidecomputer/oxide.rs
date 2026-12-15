@@ -15,5 +15,6 @@
   "time_created": "1983-04-19T14:12:03Z",
   "time_last_auto_restarted": "2014-03-14T23:05:20Z",
   "time_modified": "1948-10-31T09:57:00Z",
-  "time_run_state_updated": "1997-10-23T13:53:14Z"
+  "time_run_state_updated": "1997-10-23T13:53:14Z",
+  "virtual_platform": "generic_v1_latest"
 }

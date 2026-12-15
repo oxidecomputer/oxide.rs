@@ -3131,7 +3131,7 @@
                 "amd_turin_v2",
                 "amd_turin_v3"
               ],
-              "help": "The CPU platform to be used for this instance. If this is `null`, the instance requires no particular CPU platform; when it is started the instance will have the most general CPU platform supported by the sled it is initially placed on."
+              "help": "The CPU platform to be used for this instance. If this is `null`, the instance requires no particular CPU platform; when it is started the instance will have the most broadly-compatible CPU platform supported by the sled it is placed on when started."
             },
             {
               "long": "description"
@@ -3146,7 +3146,7 @@
             },
             {
               "long": "hostname",
-              "help": "The hostname to be assigned to the instance"
+              "help": "The hostname to be assigned to the instance."
             },
             {
               "long": "json-body",
@@ -3158,14 +3158,14 @@
             },
             {
               "long": "memory",
-              "help": "The amount of RAM to be allocated to the instance; unit suffixes are in powers of two (1k = 1024 bytes) for example: 6GiB, 512k, 2048mib"
+              "help": "The amount of RAM to be allocated to the instance.; unit suffixes are in powers of two (1k = 1024 bytes) for example: 6GiB, 512k, 2048mib"
             },
             {
               "long": "name"
             },
             {
               "long": "ncpus",
-              "help": "The number of vCPUs to be allocated to the instance"
+              "help": "The number of vCPUs to be allocated to the instance."
             },
             {
               "long": "profile",
@@ -3191,6 +3191,16 @@
             {
               "long": "user-data",
               "help": "User data for instance initialization systems (such as cloud-init). Must be a Base64-encoded string, as specified in RFC 4648 § 4 (+ and / characters with padding). Maximum 32 KiB unencoded data."
+            },
+            {
+              "long": "virtual-platform",
+              "values": [
+                "generic_v0_p0",
+                "generic_v0_latest",
+                "generic_v1_p0",
+                "generic_v1_latest"
+              ],
+              "help": "An instance's virtual platform specifies guest software's perception of emulated hardware's identifiers, features, and in some cases, behavior.\n\nSome combinations of vCPU count, CPU platform, and memory may require specific virtual platforms, or be incompatible with other virtual platforms.  See the documentation of `InstanceVirtualPlatform` for more details."
             }
           ]
         },
@@ -4041,11 +4051,11 @@
             },
             {
               "long": "memory",
-              "help": "The amount of RAM to be allocated to the instance; unit suffixes are in powers of two (1k = 1024 bytes) for example: 6GiB, 512k, 2048mib"
+              "help": "The amount of RAM to be allocated to the instance.; unit suffixes are in powers of two (1k = 1024 bytes) for example: 6GiB, 512k, 2048mib"
             },
             {
               "long": "ncpus",
-              "help": "The number of vCPUs to be allocated to the instance"
+              "help": "The number of vCPUs to be allocated to the instance."
             },
             {
               "long": "profile",
@@ -4059,6 +4069,16 @@
             {
               "long": "stop-timeout-seconds",
               "help": "How long the guest is given to shut itself down before it is forcibly powered off, after an ACPI power button press.\n\nIf the timeout period is configured for zero seconds, the instance is stopped as if power was immediately pulled; no notification is sent to the guest.\n\nThis timeout period applies when the instance is non-forcefully stopped for any reason, including when waiting for a guest to stop as part of a call to the `instance_reboot` API. A stop or reboot request with `force: true` bypasses this timeout.\n\nThis timeout applies starting from the next instance stop after the update completes; if a shutdown is in progress when the instance is updated, that in-progress shutdown's timeout (if any) is not altered."
+            },
+            {
+              "long": "virtual-platform",
+              "values": [
+                "generic_v0_p0",
+                "generic_v0_latest",
+                "generic_v1_p0",
+                "generic_v1_latest"
+              ],
+              "help": "An instance's virtual platform specifies guest software's perception of emulated hardware's identifiers, features, and in some cases, behavior.\n\nSome combinations of vCPU count, CPU platform, and memory may require specific virtual platforms, or be incompatible with other virtual platforms.  See the documentation of `InstanceVirtualPlatform` for more details."
             }
           ]
         },

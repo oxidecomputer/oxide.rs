@@ -2744,8 +2744,8 @@ impl<T: CliConfig> Cli<T> {
                     .help(
                         "The CPU platform to be used for this instance. If this is `null`, the \
                          instance requires no particular CPU platform; when it is started the \
-                         instance will have the most general CPU platform supported by the sled \
-                         it is initially placed on.",
+                         instance will have the most broadly-compatible CPU platform supported by \
+                         the sled it is placed on when started.",
                     ),
             )
             .arg(
@@ -2771,14 +2771,14 @@ impl<T: CliConfig> Cli<T> {
                     .long("hostname")
                     .value_parser(::clap::value_parser!(types::Hostname))
                     .required_unless_present("json-body")
-                    .help("The hostname to be assigned to the instance"),
+                    .help("The hostname to be assigned to the instance."),
             )
             .arg(
                 ::clap::Arg::new("memory")
                     .long("memory")
                     .value_parser(::clap::value_parser!(types::ByteCount))
                     .required_unless_present("json-body")
-                    .help("The amount of RAM (in bytes) to be allocated to the instance"),
+                    .help("The amount of RAM (in bytes) to be allocated to the instance."),
             )
             .arg(
                 ::clap::Arg::new("name")
@@ -2791,7 +2791,7 @@ impl<T: CliConfig> Cli<T> {
                     .long("ncpus")
                     .value_parser(::clap::value_parser!(types::InstanceCpuCount))
                     .required_unless_present("json-body")
-                    .help("The number of vCPUs to be allocated to the instance"),
+                    .help("The number of vCPUs to be allocated to the instance."),
             )
             .arg(
                 ::clap::Arg::new("project")
@@ -2834,6 +2834,28 @@ impl<T: CliConfig> Cli<T> {
                         "User data for instance initialization systems (such as cloud-init). Must \
                          be a Base64-encoded string, as specified in RFC 4648 § 4 (+ and / \
                          characters with padding). Maximum 32 KiB unencoded data.",
+                    ),
+            )
+            .arg(
+                ::clap::Arg::new("virtual-platform")
+                    .long("virtual-platform")
+                    .value_parser(::clap::builder::TypedValueParser::map(
+                        ::clap::builder::PossibleValuesParser::new([
+                            types::InstanceVirtualPlatform::GenericV0P0.to_string(),
+                            types::InstanceVirtualPlatform::GenericV0Latest.to_string(),
+                            types::InstanceVirtualPlatform::GenericV1P0.to_string(),
+                            types::InstanceVirtualPlatform::GenericV1Latest.to_string(),
+                        ]),
+                        |s| types::InstanceVirtualPlatform::try_from(s).unwrap(),
+                    ))
+                    .required(false)
+                    .help(
+                        "An instance's virtual platform specifies guest software's perception of \
+                         emulated hardware's identifiers, features, and in some cases, \
+                         behavior.\n\nSome combinations of vCPU count, CPU platform, and memory \
+                         may require specific virtual platforms, or be incompatible with other \
+                         virtual platforms.  See the documentation of `InstanceVirtualPlatform` \
+                         for more details.",
                     ),
             )
             .arg(
@@ -2960,14 +2982,14 @@ impl<T: CliConfig> Cli<T> {
                     .long("memory")
                     .value_parser(::clap::value_parser!(types::ByteCount))
                     .required_unless_present("json-body")
-                    .help("The amount of RAM (in bytes) to be allocated to the instance"),
+                    .help("The amount of RAM (in bytes) to be allocated to the instance."),
             )
             .arg(
                 ::clap::Arg::new("ncpus")
                     .long("ncpus")
                     .value_parser(::clap::value_parser!(types::InstanceCpuCount))
                     .required_unless_present("json-body")
-                    .help("The number of vCPUs to be allocated to the instance"),
+                    .help("The number of vCPUs to be allocated to the instance."),
             )
             .arg(
                 ::clap::Arg::new("project")
@@ -2993,6 +3015,28 @@ impl<T: CliConfig> Cli<T> {
                          next instance stop after the update completes; if a shutdown is in \
                          progress when the instance is updated, that in-progress shutdown's \
                          timeout (if any) is not altered.",
+                    ),
+            )
+            .arg(
+                ::clap::Arg::new("virtual-platform")
+                    .long("virtual-platform")
+                    .value_parser(::clap::builder::TypedValueParser::map(
+                        ::clap::builder::PossibleValuesParser::new([
+                            types::InstanceVirtualPlatform::GenericV0P0.to_string(),
+                            types::InstanceVirtualPlatform::GenericV0Latest.to_string(),
+                            types::InstanceVirtualPlatform::GenericV1P0.to_string(),
+                            types::InstanceVirtualPlatform::GenericV1Latest.to_string(),
+                        ]),
+                        |s| types::InstanceVirtualPlatform::try_from(s).unwrap(),
+                    ))
+                    .required_unless_present("json-body")
+                    .help(
+                        "An instance's virtual platform specifies guest software's perception of \
+                         emulated hardware's identifiers, features, and in some cases, \
+                         behavior.\n\nSome combinations of vCPU count, CPU platform, and memory \
+                         may require specific virtual platforms, or be incompatible with other \
+                         virtual platforms.  See the documentation of `InstanceVirtualPlatform` \
+                         for more details.",
                     ),
             )
             .arg(
@@ -14221,6 +14265,10 @@ impl<T: CliConfig> Cli<T> {
             request = request.body_map(|body| body.user_data(value.clone()))
         }
 
+        if let Some(value) = matches.get_one::<types::InstanceVirtualPlatform>("virtual-platform") {
+            request = request.body_map(|body| body.virtual_platform(value.clone()))
+        }
+
         if matches.get_flag("json-body-schema") {
             self.config.json_body_schema::<types::InstanceCreate>();
             return Ok(());
@@ -14313,6 +14361,10 @@ impl<T: CliConfig> Cli<T> {
 
         if let Some(value) = matches.get_one::<types::StopTimeoutSeconds>("stop-timeout-seconds") {
             request = request.body_map(|body| body.stop_timeout_seconds(value.clone()))
+        }
+
+        if let Some(value) = matches.get_one::<types::InstanceVirtualPlatform>("virtual-platform") {
+            request = request.body_map(|body| body.virtual_platform(value.clone()))
         }
 
         if matches.get_flag("json-body-schema") {
