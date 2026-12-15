@@ -12112,6 +12112,256 @@ impl ::std::convert::From<super::InstanceMulticastGroupJoin> for InstanceMultica
 }
 
 #[derive(Clone, Debug)]
+pub struct InstanceMulticastMember {
+    description: ::std::result::Result<::std::string::String, ::std::string::String>,
+    id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
+    instance_id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
+    multicast_group_id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
+    multicast_ip: ::std::result::Result<::std::net::IpAddr, ::std::string::String>,
+    name: ::std::result::Result<super::Name, ::std::string::String>,
+    source_ips: ::std::result::Result<::std::vec::Vec<::std::net::IpAddr>, ::std::string::String>,
+    state: ::std::result::Result<::std::string::String, ::std::string::String>,
+    time_created:
+        ::std::result::Result<::chrono::DateTime<::chrono::offset::Utc>, ::std::string::String>,
+    time_modified:
+        ::std::result::Result<::chrono::DateTime<::chrono::offset::Utc>, ::std::string::String>,
+}
+
+impl ::std::default::Default for InstanceMulticastMember {
+    fn default() -> Self {
+        Self {
+            description: Err("no value supplied for description".to_string()),
+            id: Err("no value supplied for id".to_string()),
+            instance_id: Err("no value supplied for instance_id".to_string()),
+            multicast_group_id: Err("no value supplied for multicast_group_id".to_string()),
+            multicast_ip: Err("no value supplied for multicast_ip".to_string()),
+            name: Err("no value supplied for name".to_string()),
+            source_ips: Err("no value supplied for source_ips".to_string()),
+            state: Err("no value supplied for state".to_string()),
+            time_created: Err("no value supplied for time_created".to_string()),
+            time_modified: Err("no value supplied for time_modified".to_string()),
+        }
+    }
+}
+
+impl InstanceMulticastMember {
+    pub fn description<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::string::String>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.description = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for description: {e}"));
+        self
+    }
+
+    pub fn id<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::uuid::Uuid>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.id = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for id: {e}"));
+        self
+    }
+
+    pub fn instance_id<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::uuid::Uuid>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.instance_id = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for instance_id: {e}"));
+        self
+    }
+
+    pub fn multicast_group_id<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::uuid::Uuid>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.multicast_group_id = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for multicast_group_id: {e}"));
+        self
+    }
+
+    pub fn multicast_ip<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::net::IpAddr>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.multicast_ip = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for multicast_ip: {e}"));
+        self
+    }
+
+    pub fn name<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::Name>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.name = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for name: {e}"));
+        self
+    }
+
+    pub fn source_ips<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::vec::Vec<::std::net::IpAddr>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.source_ips = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for source_ips: {e}"));
+        self
+    }
+
+    pub fn state<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::string::String>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.state = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for state: {e}"));
+        self
+    }
+
+    pub fn time_created<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::chrono::DateTime<::chrono::offset::Utc>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.time_created = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for time_created: {e}"));
+        self
+    }
+
+    pub fn time_modified<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::chrono::DateTime<::chrono::offset::Utc>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.time_modified = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for time_modified: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<InstanceMulticastMember> for super::InstanceMulticastMember {
+    type Error = super::error::ConversionError;
+    fn try_from(
+        value: InstanceMulticastMember,
+    ) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            description: value.description?,
+            id: value.id?,
+            instance_id: value.instance_id?,
+            multicast_group_id: value.multicast_group_id?,
+            multicast_ip: value.multicast_ip?,
+            name: value.name?,
+            source_ips: value.source_ips?,
+            state: value.state?,
+            time_created: value.time_created?,
+            time_modified: value.time_modified?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::InstanceMulticastMember> for InstanceMulticastMember {
+    fn from(value: super::InstanceMulticastMember) -> Self {
+        Self {
+            description: Ok(value.description),
+            id: Ok(value.id),
+            instance_id: Ok(value.instance_id),
+            multicast_group_id: Ok(value.multicast_group_id),
+            multicast_ip: Ok(value.multicast_ip),
+            name: Ok(value.name),
+            source_ips: Ok(value.source_ips),
+            state: Ok(value.state),
+            time_created: Ok(value.time_created),
+            time_modified: Ok(value.time_modified),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct InstanceMulticastMemberResultsPage {
+    items: ::std::result::Result<
+        ::std::vec::Vec<super::InstanceMulticastMember>,
+        ::std::string::String,
+    >,
+    next_page:
+        ::std::result::Result<::std::option::Option<::std::string::String>, ::std::string::String>,
+}
+
+impl ::std::default::Default for InstanceMulticastMemberResultsPage {
+    fn default() -> Self {
+        Self {
+            items: Err("no value supplied for items".to_string()),
+            next_page: Ok(::std::default::Default::default()),
+        }
+    }
+}
+
+impl InstanceMulticastMemberResultsPage {
+    pub fn items<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::vec::Vec<super::InstanceMulticastMember>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.items = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for items: {e}"));
+        self
+    }
+
+    pub fn next_page<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.next_page = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for next_page: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<InstanceMulticastMemberResultsPage>
+    for super::InstanceMulticastMemberResultsPage
+{
+    type Error = super::error::ConversionError;
+    fn try_from(
+        value: InstanceMulticastMemberResultsPage,
+    ) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            items: value.items?,
+            next_page: value.next_page?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::InstanceMulticastMemberResultsPage>
+    for InstanceMulticastMemberResultsPage
+{
+    fn from(value: super::InstanceMulticastMemberResultsPage) -> Self {
+        Self {
+            items: Ok(value.items),
+            next_page: Ok(value.next_page),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
 pub struct InstanceNetworkInterface {
     description: ::std::result::Result<::std::string::String, ::std::string::String>,
     id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
@@ -16293,188 +16543,6 @@ impl ::std::convert::From<super::MulticastGroupJoinSpec> for MulticastGroupJoinS
             group: Ok(value.group),
             ip_version: Ok(value.ip_version),
             source_ips: Ok(value.source_ips),
-        }
-    }
-}
-
-#[derive(Clone, Debug)]
-pub struct MulticastGroupMember {
-    description: ::std::result::Result<::std::string::String, ::std::string::String>,
-    id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
-    instance_id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
-    multicast_group_id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
-    multicast_ip: ::std::result::Result<::std::net::IpAddr, ::std::string::String>,
-    name: ::std::result::Result<super::Name, ::std::string::String>,
-    source_ips: ::std::result::Result<::std::vec::Vec<::std::net::IpAddr>, ::std::string::String>,
-    state: ::std::result::Result<::std::string::String, ::std::string::String>,
-    time_created:
-        ::std::result::Result<::chrono::DateTime<::chrono::offset::Utc>, ::std::string::String>,
-    time_modified:
-        ::std::result::Result<::chrono::DateTime<::chrono::offset::Utc>, ::std::string::String>,
-}
-
-impl ::std::default::Default for MulticastGroupMember {
-    fn default() -> Self {
-        Self {
-            description: Err("no value supplied for description".to_string()),
-            id: Err("no value supplied for id".to_string()),
-            instance_id: Err("no value supplied for instance_id".to_string()),
-            multicast_group_id: Err("no value supplied for multicast_group_id".to_string()),
-            multicast_ip: Err("no value supplied for multicast_ip".to_string()),
-            name: Err("no value supplied for name".to_string()),
-            source_ips: Err("no value supplied for source_ips".to_string()),
-            state: Err("no value supplied for state".to_string()),
-            time_created: Err("no value supplied for time_created".to_string()),
-            time_modified: Err("no value supplied for time_modified".to_string()),
-        }
-    }
-}
-
-impl MulticastGroupMember {
-    pub fn description<T>(mut self, value: T) -> Self
-    where
-        T: ::std::convert::TryInto<::std::string::String>,
-        T::Error: ::std::fmt::Display,
-    {
-        self.description = value
-            .try_into()
-            .map_err(|e| format!("error converting supplied value for description: {e}"));
-        self
-    }
-
-    pub fn id<T>(mut self, value: T) -> Self
-    where
-        T: ::std::convert::TryInto<::uuid::Uuid>,
-        T::Error: ::std::fmt::Display,
-    {
-        self.id = value
-            .try_into()
-            .map_err(|e| format!("error converting supplied value for id: {e}"));
-        self
-    }
-
-    pub fn instance_id<T>(mut self, value: T) -> Self
-    where
-        T: ::std::convert::TryInto<::uuid::Uuid>,
-        T::Error: ::std::fmt::Display,
-    {
-        self.instance_id = value
-            .try_into()
-            .map_err(|e| format!("error converting supplied value for instance_id: {e}"));
-        self
-    }
-
-    pub fn multicast_group_id<T>(mut self, value: T) -> Self
-    where
-        T: ::std::convert::TryInto<::uuid::Uuid>,
-        T::Error: ::std::fmt::Display,
-    {
-        self.multicast_group_id = value
-            .try_into()
-            .map_err(|e| format!("error converting supplied value for multicast_group_id: {e}"));
-        self
-    }
-
-    pub fn multicast_ip<T>(mut self, value: T) -> Self
-    where
-        T: ::std::convert::TryInto<::std::net::IpAddr>,
-        T::Error: ::std::fmt::Display,
-    {
-        self.multicast_ip = value
-            .try_into()
-            .map_err(|e| format!("error converting supplied value for multicast_ip: {e}"));
-        self
-    }
-
-    pub fn name<T>(mut self, value: T) -> Self
-    where
-        T: ::std::convert::TryInto<super::Name>,
-        T::Error: ::std::fmt::Display,
-    {
-        self.name = value
-            .try_into()
-            .map_err(|e| format!("error converting supplied value for name: {e}"));
-        self
-    }
-
-    pub fn source_ips<T>(mut self, value: T) -> Self
-    where
-        T: ::std::convert::TryInto<::std::vec::Vec<::std::net::IpAddr>>,
-        T::Error: ::std::fmt::Display,
-    {
-        self.source_ips = value
-            .try_into()
-            .map_err(|e| format!("error converting supplied value for source_ips: {e}"));
-        self
-    }
-
-    pub fn state<T>(mut self, value: T) -> Self
-    where
-        T: ::std::convert::TryInto<::std::string::String>,
-        T::Error: ::std::fmt::Display,
-    {
-        self.state = value
-            .try_into()
-            .map_err(|e| format!("error converting supplied value for state: {e}"));
-        self
-    }
-
-    pub fn time_created<T>(mut self, value: T) -> Self
-    where
-        T: ::std::convert::TryInto<::chrono::DateTime<::chrono::offset::Utc>>,
-        T::Error: ::std::fmt::Display,
-    {
-        self.time_created = value
-            .try_into()
-            .map_err(|e| format!("error converting supplied value for time_created: {e}"));
-        self
-    }
-
-    pub fn time_modified<T>(mut self, value: T) -> Self
-    where
-        T: ::std::convert::TryInto<::chrono::DateTime<::chrono::offset::Utc>>,
-        T::Error: ::std::fmt::Display,
-    {
-        self.time_modified = value
-            .try_into()
-            .map_err(|e| format!("error converting supplied value for time_modified: {e}"));
-        self
-    }
-}
-
-impl ::std::convert::TryFrom<MulticastGroupMember> for super::MulticastGroupMember {
-    type Error = super::error::ConversionError;
-    fn try_from(
-        value: MulticastGroupMember,
-    ) -> ::std::result::Result<Self, super::error::ConversionError> {
-        Ok(Self {
-            description: value.description?,
-            id: value.id?,
-            instance_id: value.instance_id?,
-            multicast_group_id: value.multicast_group_id?,
-            multicast_ip: value.multicast_ip?,
-            name: value.name?,
-            source_ips: value.source_ips?,
-            state: value.state?,
-            time_created: value.time_created?,
-            time_modified: value.time_modified?,
-        })
-    }
-}
-
-impl ::std::convert::From<super::MulticastGroupMember> for MulticastGroupMember {
-    fn from(value: super::MulticastGroupMember) -> Self {
-        Self {
-            description: Ok(value.description),
-            id: Ok(value.id),
-            instance_id: Ok(value.instance_id),
-            multicast_group_id: Ok(value.multicast_group_id),
-            multicast_ip: Ok(value.multicast_ip),
-            name: Ok(value.name),
-            source_ips: Ok(value.source_ips),
-            state: Ok(value.state),
-            time_created: Ok(value.time_created),
-            time_modified: Ok(value.time_modified),
         }
     }
 }

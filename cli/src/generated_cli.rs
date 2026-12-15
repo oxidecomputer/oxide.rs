@@ -3436,12 +3436,11 @@ impl<T: CliConfig> Cli<T> {
             )
             .about(
                 "Join multicast group by name, IP address, or UUID\n\nGroups can be referenced by \
-                 name, IP address, or UUID. If the group doesn't exist, it's implicitly created \
-                 with an auto-allocated IP from a multicast pool linked to the caller's silo. \
-                 When referencing by UUID, the group must already exist.\n\nSource IPs are \
-                 optional for ASM addresses but required for SSM addresses (232.0.0.0/8 for IPv4, \
-                 ff3x::/32 for IPv6). Duplicate IPs in the request are automatically \
-                 deduplicated, with a maximum of 64 source IPs allowed.",
+                 name, IP address, or UUID. A missing group referenced by name is created with an \
+                 IP allocated from a multicast pool linked to the caller's silo. A missing group \
+                 referenced by IP is created at that address if a linked pool contains it. A UUID \
+                 must refer to an existing group.\n\nSource IPs are optional for ASM addresses \
+                 but required for SSM addresses (232.0.0.0/8 for IPv4, ff3x::/32 for IPv6).",
             )
     }
 
@@ -14757,7 +14756,7 @@ impl<T: CliConfig> Cli<T> {
         self.config
             .execute_instance_multicast_group_list(matches, &mut request)?;
         self.config
-            .list_start::<types::MulticastGroupMemberResultsPage>();
+            .list_start::<types::InstanceMulticastMemberResultsPage>();
         let mut stream = futures::StreamExt::take(
             request.stream(),
             matches
@@ -14772,7 +14771,7 @@ impl<T: CliConfig> Cli<T> {
                 }
                 Ok(None) => {
                     self.config
-                        .list_end_success::<types::MulticastGroupMemberResultsPage>();
+                        .list_end_success::<types::InstanceMulticastMemberResultsPage>();
                     return Ok(());
                 }
                 Ok(Some(value)) => {
