@@ -4,7 +4,7 @@
 
 // Copyright 2026 Oxide Computer Company
 
-use std::{collections::HashMap, fmt::Display, net::IpAddr};
+use std::{collections::HashMap, net::IpAddr};
 
 use crate::{eprintln_nopipe, println_nopipe, AuthenticatedCmd};
 use anyhow::Result;
@@ -15,14 +15,14 @@ use futures::TryStreamExt;
 use oxide::{
     types::{
         Address, AddressConfig, BgpAnnounceSetCreate, BgpAnnouncementCreate, BgpConfig, BgpPeer,
-        BgpPeerConfig, BgpPeerStatus, ImportExportPolicy, IpNet, LinkConfigCreate, LinkFec,
-        LinkSpeed, LldpLinkConfigCreate, Name, NameOrId, Route, RouteConfig, RouterPeerType,
-        SwitchInterfaceConfigCreate, SwitchPort, SwitchPortApplySettings, SwitchPortConfigCreate,
-        SwitchPortGeometry, SwitchPortRouteConfig, SwitchPortSettingsCreate, SwitchSlot,
+        BgpPeerConfig, BgpPeerStatus, ImportExportPolicy, IpNet, LinkConfigCreate, LinkFault,
+        LinkFec, LinkSpeed, LinkState, LldpLinkConfigCreate, Name, NameOrId, Route, RouteConfig,
+        RouterPeerType, SwitchInterfaceConfigCreate, SwitchPort, SwitchPortApplySettings,
+        SwitchPortConfigCreate, SwitchPortGeometry, SwitchPortRouteConfig,
+        SwitchPortSettingsCreate, SwitchSlot,
     },
-    Client, ClientSystemHardwareExt, ClientSystemNetworkingExt,
+    Client, ClientSystemHardwareExt, ClientSystemNetworkingExt, ResponseValue,
 };
-use serde::{de::Error, Deserialize, Serialize};
 use std::io::Write;
 use tabwriter::TabWriter;
 use uuid::Uuid;
@@ -1589,91 +1589,16 @@ impl AuthenticatedCmd for CmdPortStatus {
     }
 }
 
-#[derive(Serialize, Deserialize, Clone, Debug)]
-pub struct MacAddr {
-    a: [u8; 6],
-}
-
-impl Display for MacAddr {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(
-            f,
-            "{:02x}:{:02x}:{:02x}:{:02x}:{:02x}:{:02x}",
-            self.a[0], self.a[1], self.a[2], self.a[3], self.a[4], self.a[5],
-        )
+fn link_state_string(state: &LinkState) -> String {
+    match state {
+        LinkState::ConfigError(err) => format!("ConfigError({err})"),
+        LinkState::Up => "Up".to_string(),
+        LinkState::Down => "Down".to_string(),
+        LinkState::Faulted(LinkFault::Flap(msg)) => format!("Faulted(Flap({msg}))"),
+        LinkState::Faulted(LinkFault::Autoneg(msg)) => format!("Faulted(Autoneg({msg}))"),
+        LinkState::Faulted(LinkFault::Injected(msg)) => format!("Faulted(Injected({msg}))"),
+        LinkState::Unknown => "Unknown".to_string(),
     }
-}
-
-// We expect the link_state field to be either a simple string or singular
-// key/value.
-#[derive(Clone, Debug)]
-enum LinkStatusState {
-    Value(String),
-    KeyValue(String, String),
-}
-
-impl<'de> Deserialize<'de> for LinkStatusState {
-    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
-    where
-        D: serde::Deserializer<'de>,
-    {
-        let value = serde_json::Value::deserialize(deserializer)?;
-
-        if let Some(s) = value.as_str() {
-            Ok(Self::Value(s.to_string()))
-        } else if let Some(map) = value.as_object() {
-            if map.len() != 1 {
-                return Err(D::Error::custom("too many keys in object"));
-            }
-
-            let (key, value) = map.iter().next().unwrap();
-            let Some(value) = value.as_str() else {
-                return Err(D::Error::custom("value is not a string"));
-            };
-
-            Ok(Self::KeyValue(key.clone(), value.to_string()))
-        } else {
-            Err(D::Error::custom("expected a string or key/value pair"))
-        }
-    }
-}
-
-impl Display for LinkStatusState {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            LinkStatusState::Value(value) => f.write_str(value),
-            LinkStatusState::KeyValue(key, value) => write!(f, "{key}({value})"),
-        }
-    }
-}
-
-#[derive(Deserialize, Clone, Debug)]
-struct LinkStatus {
-    address: MacAddr,
-    enabled: bool,
-    autoneg: bool,
-    fec: Option<String>,
-    link_state: LinkStatusState,
-    fsm_state: String,
-    media: String,
-    speed: String,
-}
-
-#[derive(Serialize, Deserialize, Clone, Debug)]
-#[serde(rename_all = "snake_case")]
-pub enum ReceiverPower {
-    /// The measurement is represents average optical power, in mW.
-    Average(f32),
-
-    /// The measurement represents a peak-to-peak, in mW.
-    PeakToPeak(f32),
-}
-
-#[derive(Serialize, Deserialize, Clone, Debug)]
-struct Monitors {
-    receiver_power: Vec<ReceiverPower>,
-    transmitter_bias_current: Vec<f32>,
-    transmitter_power: Vec<f32>,
 }
 
 impl CmdPortStatus {
@@ -1713,66 +1638,43 @@ impl CmdPortStatus {
                 .send()
                 .await
                 .ok()
-                .map(|x| x.into_inner().0);
+                .map(ResponseValue::into_inner);
 
-            let link = status.as_ref().and_then(|status| {
-                let Some(value) = status.get("link") else {
-                    eprintln_nopipe!("WARN: expected `link` field of LinkStatus");
-                    return None;
-                };
-
-                match LinkStatus::deserialize(value) {
-                    Ok(value) => Some(value),
-                    Err(err) => {
-                        eprintln_nopipe!("WARN: LinkStatus deserialization: {err}");
-                        None
-                    }
-                }
-            });
+            let link = status.as_ref().map(|status| &status.link);
 
             writeln!(
                 &mut ltw,
                 "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
                 *p.port_name,
                 p.port_settings_id.is_some(),
-                link.as_ref()
-                    .map_or_else(|| "-".to_string(), |x| x.enabled.to_string()),
-                link.as_ref()
-                    .map_or_else(|| "-".to_string(), |x| x.address.to_string()),
-                link.as_ref()
-                    .map_or_else(|| "-".to_string(), |x| x.autoneg.to_string()),
-                link.as_ref()
-                    .and_then(|x| x.fec.as_ref())
-                    .map_or_else(|| "-", |x| x.as_str()),
-                link.as_ref().map_or_else(
+                link.map_or_else(|| "-".to_string(), |x| x.enabled.to_string()),
+                link.map_or_else(|| "-".to_string(), |x| x.mac.to_string()),
+                link.map_or_else(|| "-".to_string(), |x| x.autoneg.to_string()),
+                link.and_then(|x| x.fec.as_ref())
+                    .map_or_else(|| "-".to_string(), |x| x.to_string()),
+                link.map_or_else(
                     || "-".to_string(),
-                    |x| format!("{}/{}", x.link_state, x.fsm_state)
+                    |x| format!("{}/{}", link_state_string(&x.link_state), x.fsm_state)
                 ),
-                link.as_ref()
-                    .map_or_else(|| "-".to_string(), |x| x.media.clone()),
-                link.as_ref()
-                    .map_or_else(|| "-".to_string(), |x| x.speed.clone()),
+                link.map_or_else(|| "-".to_string(), |x| x.media.to_string()),
+                link.map_or_else(|| "-".to_string(), |x| x.speed.to_string()),
             )?;
 
-            let monitors = status
-                .as_ref()
-                .and_then(|value| value.get("monitors"))
-                .and_then(|value| Monitors::deserialize(value).ok());
+            let monitors = status.as_ref().and_then(|status| status.monitors.as_ref());
 
             writeln!(
                 &mut mtw,
                 "{}\t{}\t{}\t{}",
                 *p.port_name,
                 monitors
-                    .as_ref()
-                    .map_or_else(|| "-".to_string(), |x| format!("{:?}", x.receiver_power)),
-                monitors.as_ref().map_or_else(
-                    || "-".to_string(),
-                    |x| format!("{:?}", x.transmitter_bias_current)
-                ),
+                    .and_then(|x| x.receiver_power.as_ref())
+                    .map_or_else(|| "-".to_string(), |x| format!("{x:?}")),
                 monitors
-                    .as_ref()
-                    .map_or_else(|| "-".to_string(), |x| format!("{:?}", x.transmitter_power)),
+                    .and_then(|x| x.transmitter_bias_current.as_ref())
+                    .map_or_else(|| "-".to_string(), |x| format!("{x:?}")),
+                monitors
+                    .and_then(|x| x.transmitter_power.as_ref())
+                    .map_or_else(|| "-".to_string(), |x| format!("{x:?}")),
             )?;
         }
 

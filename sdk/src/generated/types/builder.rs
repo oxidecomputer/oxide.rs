@@ -14788,6 +14788,184 @@ impl ::std::convert::From<super::LinkConfigCreate> for LinkConfigCreate {
 }
 
 #[derive(Clone, Debug)]
+pub struct LinkView {
+    autoneg: ::std::result::Result<bool, ::std::string::String>,
+    enabled: ::std::result::Result<bool, ::std::string::String>,
+    fec: ::std::result::Result<::std::option::Option<super::LinkFec>, ::std::string::String>,
+    fsm_state: ::std::result::Result<::std::string::String, ::std::string::String>,
+    kr: ::std::result::Result<bool, ::std::string::String>,
+    link_state: ::std::result::Result<super::LinkState, ::std::string::String>,
+    mac: ::std::result::Result<super::MacAddr, ::std::string::String>,
+    media: ::std::result::Result<super::PortMedia, ::std::string::String>,
+    presence: ::std::result::Result<bool, ::std::string::String>,
+    speed: ::std::result::Result<super::LinkSpeed, ::std::string::String>,
+}
+
+impl ::std::default::Default for LinkView {
+    fn default() -> Self {
+        Self {
+            autoneg: Err("no value supplied for autoneg".to_string()),
+            enabled: Err("no value supplied for enabled".to_string()),
+            fec: Ok(::std::default::Default::default()),
+            fsm_state: Err("no value supplied for fsm_state".to_string()),
+            kr: Err("no value supplied for kr".to_string()),
+            link_state: Err("no value supplied for link_state".to_string()),
+            mac: Err("no value supplied for mac".to_string()),
+            media: Err("no value supplied for media".to_string()),
+            presence: Err("no value supplied for presence".to_string()),
+            speed: Err("no value supplied for speed".to_string()),
+        }
+    }
+}
+
+impl LinkView {
+    pub fn autoneg<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<bool>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.autoneg = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for autoneg: {e}"));
+        self
+    }
+
+    pub fn enabled<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<bool>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.enabled = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for enabled: {e}"));
+        self
+    }
+
+    pub fn fec<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::option::Option<super::LinkFec>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.fec = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for fec: {e}"));
+        self
+    }
+
+    pub fn fsm_state<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::string::String>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.fsm_state = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for fsm_state: {e}"));
+        self
+    }
+
+    pub fn kr<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<bool>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.kr = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for kr: {e}"));
+        self
+    }
+
+    pub fn link_state<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::LinkState>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.link_state = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for link_state: {e}"));
+        self
+    }
+
+    pub fn mac<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::MacAddr>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.mac = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for mac: {e}"));
+        self
+    }
+
+    pub fn media<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::PortMedia>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.media = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for media: {e}"));
+        self
+    }
+
+    pub fn presence<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<bool>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.presence = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for presence: {e}"));
+        self
+    }
+
+    pub fn speed<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::LinkSpeed>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.speed = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for speed: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<LinkView> for super::LinkView {
+    type Error = super::error::ConversionError;
+    fn try_from(value: LinkView) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            autoneg: value.autoneg?,
+            enabled: value.enabled?,
+            fec: value.fec?,
+            fsm_state: value.fsm_state?,
+            kr: value.kr?,
+            link_state: value.link_state?,
+            mac: value.mac?,
+            media: value.media?,
+            presence: value.presence?,
+            speed: value.speed?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::LinkView> for LinkView {
+    fn from(value: super::LinkView) -> Self {
+        Self {
+            autoneg: Ok(value.autoneg),
+            enabled: Ok(value.enabled),
+            fec: Ok(value.fec),
+            fsm_state: Ok(value.fsm_state),
+            kr: Ok(value.kr),
+            link_state: Ok(value.link_state),
+            mac: Ok(value.mac),
+            media: Ok(value.media),
+            presence: Ok(value.presence),
+            speed: Ok(value.speed),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
 pub struct LldpLinkConfig {
     chassis_id:
         ::std::result::Result<::std::option::Option<::std::string::String>, ::std::string::String>,
@@ -15085,6 +15263,81 @@ impl ::std::convert::From<super::LldpLinkConfigCreate> for LldpLinkConfigCreate 
 }
 
 #[derive(Clone, Debug)]
+pub struct LldpManagementAddress {
+    addr: ::std::result::Result<super::LldpNetworkAddress, ::std::string::String>,
+    interface_num: ::std::result::Result<super::LldpInterfaceNum, ::std::string::String>,
+    oid: ::std::result::Result<::std::vec::Vec<u8>, ::std::string::String>,
+}
+
+impl ::std::default::Default for LldpManagementAddress {
+    fn default() -> Self {
+        Self {
+            addr: Err("no value supplied for addr".to_string()),
+            interface_num: Err("no value supplied for interface_num".to_string()),
+            oid: Err("no value supplied for oid".to_string()),
+        }
+    }
+}
+
+impl LldpManagementAddress {
+    pub fn addr<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::LldpNetworkAddress>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.addr = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for addr: {e}"));
+        self
+    }
+
+    pub fn interface_num<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::LldpInterfaceNum>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.interface_num = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for interface_num: {e}"));
+        self
+    }
+
+    pub fn oid<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::vec::Vec<u8>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.oid = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for oid: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<LldpManagementAddress> for super::LldpManagementAddress {
+    type Error = super::error::ConversionError;
+    fn try_from(
+        value: LldpManagementAddress,
+    ) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            addr: value.addr?,
+            interface_num: value.interface_num?,
+            oid: value.oid?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::LldpManagementAddress> for LldpManagementAddress {
+    fn from(value: super::LldpManagementAddress) -> Self {
+        Self {
+            addr: Ok(value.addr),
+            interface_num: Ok(value.interface_num),
+            oid: Ok(value.oid),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
 pub struct LldpNeighbor {
     chassis_id: ::std::result::Result<::std::string::String, ::std::string::String>,
     first_seen:
@@ -15095,8 +15348,8 @@ pub struct LldpNeighbor {
         ::std::result::Result<::std::option::Option<::std::string::String>, ::std::string::String>,
     link_name: ::std::result::Result<::std::string::String, ::std::string::String>,
     local_port: ::std::result::Result<::std::string::String, ::std::string::String>,
-    management_ip:
-        ::std::result::Result<::std::vec::Vec<super::ManagementAddress>, ::std::string::String>,
+    management_addrs:
+        ::std::result::Result<::std::vec::Vec<super::LldpManagementAddress>, ::std::string::String>,
     system_description:
         ::std::result::Result<::std::option::Option<::std::string::String>, ::std::string::String>,
     system_name:
@@ -15112,7 +15365,7 @@ impl ::std::default::Default for LldpNeighbor {
             link_description: Ok(::std::default::Default::default()),
             link_name: Err("no value supplied for link_name".to_string()),
             local_port: Err("no value supplied for local_port".to_string()),
-            management_ip: Err("no value supplied for management_ip".to_string()),
+            management_addrs: Err("no value supplied for management_addrs".to_string()),
             system_description: Ok(::std::default::Default::default()),
             system_name: Ok(::std::default::Default::default()),
         }
@@ -15186,14 +15439,14 @@ impl LldpNeighbor {
         self
     }
 
-    pub fn management_ip<T>(mut self, value: T) -> Self
+    pub fn management_addrs<T>(mut self, value: T) -> Self
     where
-        T: ::std::convert::TryInto<::std::vec::Vec<super::ManagementAddress>>,
+        T: ::std::convert::TryInto<::std::vec::Vec<super::LldpManagementAddress>>,
         T::Error: ::std::fmt::Display,
     {
-        self.management_ip = value
+        self.management_addrs = value
             .try_into()
-            .map_err(|e| format!("error converting supplied value for management_ip: {e}"));
+            .map_err(|e| format!("error converting supplied value for management_addrs: {e}"));
         self
     }
 
@@ -15230,7 +15483,7 @@ impl ::std::convert::TryFrom<LldpNeighbor> for super::LldpNeighbor {
             link_description: value.link_description?,
             link_name: value.link_name?,
             local_port: value.local_port?,
-            management_ip: value.management_ip?,
+            management_addrs: value.management_addrs?,
             system_description: value.system_description?,
             system_name: value.system_name?,
         })
@@ -15246,7 +15499,7 @@ impl ::std::convert::From<super::LldpNeighbor> for LldpNeighbor {
             link_description: Ok(value.link_description),
             link_name: Ok(value.link_name),
             local_port: Ok(value.local_port),
-            management_ip: Ok(value.management_ip),
+            management_addrs: Ok(value.management_addrs),
             system_description: Ok(value.system_description),
             system_name: Ok(value.system_name),
         }
@@ -15596,81 +15849,6 @@ impl ::std::convert::From<super::LoopbackAddressResultsPage> for LoopbackAddress
         Self {
             items: Ok(value.items),
             next_page: Ok(value.next_page),
-        }
-    }
-}
-
-#[derive(Clone, Debug)]
-pub struct ManagementAddress {
-    addr: ::std::result::Result<super::NetworkAddress, ::std::string::String>,
-    interface_num: ::std::result::Result<super::InterfaceNum, ::std::string::String>,
-    oid: ::std::result::Result<::std::option::Option<::std::vec::Vec<u8>>, ::std::string::String>,
-}
-
-impl ::std::default::Default for ManagementAddress {
-    fn default() -> Self {
-        Self {
-            addr: Err("no value supplied for addr".to_string()),
-            interface_num: Err("no value supplied for interface_num".to_string()),
-            oid: Ok(::std::default::Default::default()),
-        }
-    }
-}
-
-impl ManagementAddress {
-    pub fn addr<T>(mut self, value: T) -> Self
-    where
-        T: ::std::convert::TryInto<super::NetworkAddress>,
-        T::Error: ::std::fmt::Display,
-    {
-        self.addr = value
-            .try_into()
-            .map_err(|e| format!("error converting supplied value for addr: {e}"));
-        self
-    }
-
-    pub fn interface_num<T>(mut self, value: T) -> Self
-    where
-        T: ::std::convert::TryInto<super::InterfaceNum>,
-        T::Error: ::std::fmt::Display,
-    {
-        self.interface_num = value
-            .try_into()
-            .map_err(|e| format!("error converting supplied value for interface_num: {e}"));
-        self
-    }
-
-    pub fn oid<T>(mut self, value: T) -> Self
-    where
-        T: ::std::convert::TryInto<::std::option::Option<::std::vec::Vec<u8>>>,
-        T::Error: ::std::fmt::Display,
-    {
-        self.oid = value
-            .try_into()
-            .map_err(|e| format!("error converting supplied value for oid: {e}"));
-        self
-    }
-}
-
-impl ::std::convert::TryFrom<ManagementAddress> for super::ManagementAddress {
-    type Error = super::error::ConversionError;
-    fn try_from(
-        value: ManagementAddress,
-    ) -> ::std::result::Result<Self, super::error::ConversionError> {
-        Ok(Self {
-            addr: value.addr?,
-            interface_num: value.interface_num?,
-            oid: value.oid?,
-        })
-    }
-}
-
-impl ::std::convert::From<super::ManagementAddress> for ManagementAddress {
-    fn from(value: super::ManagementAddress) -> Self {
-        Self {
-            addr: Ok(value.addr),
-            interface_num: Ok(value.interface_num),
-            oid: Ok(value.oid),
         }
     }
 }
@@ -18222,13 +18400,11 @@ pub struct Problem {
     description: ::std::result::Result<::std::string::String, ::std::string::String>,
     id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
     revision: ::std::result::Result<u64, ::std::string::String>,
-    state: ::std::result::Result<super::ProblemState, ::std::string::String>,
+    status: ::std::result::Result<super::ProblemStatus, ::std::string::String>,
     summary: ::std::result::Result<::std::string::String, ::std::string::String>,
     time_created:
         ::std::result::Result<::chrono::DateTime<::chrono::offset::Utc>, ::std::string::String>,
     time_modified:
-        ::std::result::Result<::chrono::DateTime<::chrono::offset::Utc>, ::std::string::String>,
-    time_state_changed:
         ::std::result::Result<::chrono::DateTime<::chrono::offset::Utc>, ::std::string::String>,
 }
 
@@ -18241,11 +18417,10 @@ impl ::std::default::Default for Problem {
             description: Err("no value supplied for description".to_string()),
             id: Err("no value supplied for id".to_string()),
             revision: Err("no value supplied for revision".to_string()),
-            state: Err("no value supplied for state".to_string()),
+            status: Err("no value supplied for status".to_string()),
             summary: Err("no value supplied for summary".to_string()),
             time_created: Err("no value supplied for time_created".to_string()),
             time_modified: Err("no value supplied for time_modified".to_string()),
-            time_state_changed: Err("no value supplied for time_state_changed".to_string()),
         }
     }
 }
@@ -18317,14 +18492,14 @@ impl Problem {
         self
     }
 
-    pub fn state<T>(mut self, value: T) -> Self
+    pub fn status<T>(mut self, value: T) -> Self
     where
-        T: ::std::convert::TryInto<super::ProblemState>,
+        T: ::std::convert::TryInto<super::ProblemStatus>,
         T::Error: ::std::fmt::Display,
     {
-        self.state = value
+        self.status = value
             .try_into()
-            .map_err(|e| format!("error converting supplied value for state: {e}"));
+            .map_err(|e| format!("error converting supplied value for status: {e}"));
         self
     }
 
@@ -18360,17 +18535,6 @@ impl Problem {
             .map_err(|e| format!("error converting supplied value for time_modified: {e}"));
         self
     }
-
-    pub fn time_state_changed<T>(mut self, value: T) -> Self
-    where
-        T: ::std::convert::TryInto<::chrono::DateTime<::chrono::offset::Utc>>,
-        T::Error: ::std::fmt::Display,
-    {
-        self.time_state_changed = value
-            .try_into()
-            .map_err(|e| format!("error converting supplied value for time_state_changed: {e}"));
-        self
-    }
 }
 
 impl ::std::convert::TryFrom<Problem> for super::Problem {
@@ -18383,11 +18547,10 @@ impl ::std::convert::TryFrom<Problem> for super::Problem {
             description: value.description?,
             id: value.id?,
             revision: value.revision?,
-            state: value.state?,
+            status: value.status?,
             summary: value.summary?,
             time_created: value.time_created?,
             time_modified: value.time_modified?,
-            time_state_changed: value.time_state_changed?,
         })
     }
 }
@@ -18401,11 +18564,10 @@ impl ::std::convert::From<super::Problem> for Problem {
             description: Ok(value.description),
             id: Ok(value.id),
             revision: Ok(value.revision),
-            state: Ok(value.state),
+            status: Ok(value.status),
             summary: Ok(value.summary),
             time_created: Ok(value.time_created),
             time_modified: Ok(value.time_modified),
-            time_state_changed: Ok(value.time_state_changed),
         }
     }
 }
@@ -25816,6 +25978,67 @@ impl ::std::convert::From<super::SwitchInterfaceConfigCreate> for SwitchInterfac
 }
 
 #[derive(Clone, Debug)]
+pub struct SwitchLinkState {
+    link: ::std::result::Result<super::LinkView, ::std::string::String>,
+    monitors:
+        ::std::result::Result<::std::option::Option<super::XcvrMonitors>, ::std::string::String>,
+}
+
+impl ::std::default::Default for SwitchLinkState {
+    fn default() -> Self {
+        Self {
+            link: Err("no value supplied for link".to_string()),
+            monitors: Ok(::std::default::Default::default()),
+        }
+    }
+}
+
+impl SwitchLinkState {
+    pub fn link<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<super::LinkView>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.link = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for link: {e}"));
+        self
+    }
+
+    pub fn monitors<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::option::Option<super::XcvrMonitors>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.monitors = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for monitors: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<SwitchLinkState> for super::SwitchLinkState {
+    type Error = super::error::ConversionError;
+    fn try_from(
+        value: SwitchLinkState,
+    ) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            link: value.link?,
+            monitors: value.monitors?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::SwitchLinkState> for SwitchLinkState {
+    fn from(value: super::SwitchLinkState) -> Self {
+        Self {
+            link: Ok(value.link),
+            monitors: Ok(value.monitors),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
 pub struct SwitchPort {
     id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
     port_name: ::std::result::Result<super::Name, ::std::string::String>,
@@ -32372,6 +32595,84 @@ impl ::std::convert::From<super::WicketSshKey> for WicketSshKey {
         Self {
             description: Ok(value.description),
             public_key: Ok(value.public_key),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct XcvrMonitors {
+    receiver_power: ::std::result::Result<
+        ::std::option::Option<::std::vec::Vec<super::ReceiverPower>>,
+        ::std::string::String,
+    >,
+    transmitter_bias_current:
+        ::std::result::Result<::std::option::Option<::std::vec::Vec<f32>>, ::std::string::String>,
+    transmitter_power:
+        ::std::result::Result<::std::option::Option<::std::vec::Vec<f32>>, ::std::string::String>,
+}
+
+impl ::std::default::Default for XcvrMonitors {
+    fn default() -> Self {
+        Self {
+            receiver_power: Ok(::std::default::Default::default()),
+            transmitter_bias_current: Ok(::std::default::Default::default()),
+            transmitter_power: Ok(::std::default::Default::default()),
+        }
+    }
+}
+
+impl XcvrMonitors {
+    pub fn receiver_power<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::option::Option<::std::vec::Vec<super::ReceiverPower>>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.receiver_power = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for receiver_power: {e}"));
+        self
+    }
+
+    pub fn transmitter_bias_current<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::option::Option<::std::vec::Vec<f32>>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.transmitter_bias_current = value.try_into().map_err(|e| {
+            format!("error converting supplied value for transmitter_bias_current: {e}")
+        });
+        self
+    }
+
+    pub fn transmitter_power<T>(mut self, value: T) -> Self
+    where
+        T: ::std::convert::TryInto<::std::option::Option<::std::vec::Vec<f32>>>,
+        T::Error: ::std::fmt::Display,
+    {
+        self.transmitter_power = value
+            .try_into()
+            .map_err(|e| format!("error converting supplied value for transmitter_power: {e}"));
+        self
+    }
+}
+
+impl ::std::convert::TryFrom<XcvrMonitors> for super::XcvrMonitors {
+    type Error = super::error::ConversionError;
+    fn try_from(value: XcvrMonitors) -> ::std::result::Result<Self, super::error::ConversionError> {
+        Ok(Self {
+            receiver_power: value.receiver_power?,
+            transmitter_bias_current: value.transmitter_bias_current?,
+            transmitter_power: value.transmitter_power?,
+        })
+    }
+}
+
+impl ::std::convert::From<super::XcvrMonitors> for XcvrMonitors {
+    fn from(value: super::XcvrMonitors) -> Self {
+        Self {
+            receiver_power: Ok(value.receiver_power),
+            transmitter_bias_current: Ok(value.transmitter_bias_current),
+            transmitter_power: Ok(value.transmitter_power),
         }
     }
 }

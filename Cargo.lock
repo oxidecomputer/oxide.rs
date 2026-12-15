@@ -15,7 +15,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
 dependencies = [
  "cfg-if",
- "getrandom 0.3.4",
  "getrandom 0.4.3",
  "once_cell",
  "serde",
@@ -3112,7 +3111,7 @@ dependencies = [
 [[package]]
 name = "progenitor"
 version = "0.17.1"
-source = "git+https://github.com/oxidecomputer/progenitor#09237d7bde58947a5143c668dec36762b540470b"
+source = "git+https://github.com/oxidecomputer/progenitor#d62b00eeddb71d40808c1a88cfb5738707ad9257"
 dependencies = [
  "progenitor-impl",
 ]
@@ -3135,7 +3134,7 @@ dependencies = [
 [[package]]
 name = "progenitor-impl"
 version = "0.17.1"
-source = "git+https://github.com/oxidecomputer/progenitor#09237d7bde58947a5143c668dec36762b540470b"
+source = "git+https://github.com/oxidecomputer/progenitor#d62b00eeddb71d40808c1a88cfb5738707ad9257"
 dependencies = [
  "codespace",
  "heck",
@@ -4274,7 +4273,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.3",
  "once_cell",
  "rustix 1.1.4",
  "windows-sys 0.52.0",
