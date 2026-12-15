@@ -3111,7 +3111,7 @@ dependencies = [
 [[package]]
 name = "progenitor"
 version = "0.17.1"
-source = "git+https://github.com/oxidecomputer/progenitor#d62b00eeddb71d40808c1a88cfb5738707ad9257"
+source = "git+https://github.com/oxidecomputer/progenitor#7dbb1b57a00b0794e5fef505ab653033480f9573"
 dependencies = [
  "progenitor-impl",
 ]
@@ -3134,7 +3134,7 @@ dependencies = [
 [[package]]
 name = "progenitor-impl"
 version = "0.17.1"
-source = "git+https://github.com/oxidecomputer/progenitor#d62b00eeddb71d40808c1a88cfb5738707ad9257"
+source = "git+https://github.com/oxidecomputer/progenitor#7dbb1b57a00b0794e5fef505ab653033480f9573"
 dependencies = [
  "codespace",
  "heck",
