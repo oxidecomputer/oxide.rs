@@ -21362,7 +21362,8 @@ pub struct WicketSshKey {
     /// not allowed. Supported key algorithms are: `ecdsa-sha2-nistp256`,
     /// `ecdsa-sha2-nistp384`, `ecdsa-sha2-nistp521`,
     /// `sk-ssh-ed25519@openssh.com`, `sk-ecdsa-sha2-nistp256@openssh.com`,
-    /// `ssh-ed25519`, `ssh-rsa`.
+    /// `ssh-ed25519`, `ssh-rsa`. RSA keys must be at least 2048 bits (as
+    /// recommended by NIST SP 800-78-5).
     pub public_key: ::std::string::String,
 }
 
