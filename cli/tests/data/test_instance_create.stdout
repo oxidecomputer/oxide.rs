@@ -1,7 +1,7 @@
 {
+  "auto_restart_cooldown_expiration": "1982-02-20T19:25:52Z",
   "auto_restart_enabled": false,
-  "auto_restart_policy": "never",
-  "cpu_platform": "amd_turin_v2",
+  "auto_restart_policy": "best_effort",
   "description": "description is required for some reason",
   "enable_jumbo_frames": false,
   "hostname": "hostname",
@@ -13,8 +13,8 @@
   "run_state": "creating",
   "stop_timeout_seconds": 3124822615668860702,
   "time_created": "1983-04-19T14:12:03Z",
-  "time_last_auto_restarted": "2014-03-14T23:05:20Z",
+  "time_last_auto_restarted": "2024-01-16T15:14:35Z",
   "time_modified": "1948-10-31T09:57:00Z",
   "time_run_state_updated": "1997-10-23T13:53:14Z",
-  "virtual_platform": "generic_v1_latest"
+  "virtual_platform": "generic_v1_p1"
 }

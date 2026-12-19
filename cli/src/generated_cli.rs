@@ -2841,10 +2841,11 @@ impl<T: CliConfig> Cli<T> {
                     .long("virtual-platform")
                     .value_parser(::clap::builder::TypedValueParser::map(
                         ::clap::builder::PossibleValuesParser::new([
-                            types::InstanceVirtualPlatform::GenericV0P0.to_string(),
                             types::InstanceVirtualPlatform::GenericV0Latest.to_string(),
-                            types::InstanceVirtualPlatform::GenericV1P0.to_string(),
                             types::InstanceVirtualPlatform::GenericV1Latest.to_string(),
+                            types::InstanceVirtualPlatform::GenericV0P0.to_string(),
+                            types::InstanceVirtualPlatform::GenericV1P0.to_string(),
+                            types::InstanceVirtualPlatform::GenericV1P1.to_string(),
                         ]),
                         |s| types::InstanceVirtualPlatform::try_from(s).unwrap(),
                     ))
@@ -3022,10 +3023,11 @@ impl<T: CliConfig> Cli<T> {
                     .long("virtual-platform")
                     .value_parser(::clap::builder::TypedValueParser::map(
                         ::clap::builder::PossibleValuesParser::new([
-                            types::InstanceVirtualPlatform::GenericV0P0.to_string(),
                             types::InstanceVirtualPlatform::GenericV0Latest.to_string(),
-                            types::InstanceVirtualPlatform::GenericV1P0.to_string(),
                             types::InstanceVirtualPlatform::GenericV1Latest.to_string(),
+                            types::InstanceVirtualPlatform::GenericV0P0.to_string(),
+                            types::InstanceVirtualPlatform::GenericV1P0.to_string(),
+                            types::InstanceVirtualPlatform::GenericV1P1.to_string(),
                         ]),
                         |s| types::InstanceVirtualPlatform::try_from(s).unwrap(),
                     ))
