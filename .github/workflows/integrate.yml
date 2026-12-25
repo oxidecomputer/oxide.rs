@@ -215,6 +215,54 @@ jobs:
 
               echo "Generated code against [$schemaLabel]($schemaUrl)" >> body
               echo "" >> body
+
+              # Omicron names each spec file nexus-<version>-<hash>.json where the hash is the
+              # first 6 characters of the file's sha256. Every change to the spec changes that
+              # name and therefore the contents of nexus-latest.json. We compute the name of the
+              # spec on the target branch and list the omicron commits that modified
+              # nexus-latest.json after the commit that set it to that name.
+              oldVersion=$(git show $TARGET_BRANCH:oxide.json | jq -r .info.version)
+              oldHash=$(git show $TARGET_BRANCH:oxide.json | sha256sum | cut -c 1-6)
+              oldSpecFile="nexus-${oldVersion}-${oldHash}.json"
+
+              omicron="https://github.com/oxidecomputer/omicron"
+              omicronRaw="https://raw.githubusercontent.com/oxidecomputer/omicron"
+              omicronApi="https://api.github.com/repos/oxidecomputer/omicron"
+              latest="openapi/nexus/nexus-latest.json"
+
+              # A failure here leaves the list empty and the PR is still created or updated
+              schemaChanges=""
+              found=0
+              while IFS=$'\t' read -r sha headline
+              do
+                specFile=$(curl -sf "${omicronRaw}/${sha}/${latest}" || true)
+                if [ "$specFile" == "$oldSpecFile" ]
+                then
+                  found=1
+                  break
+                fi
+
+                # Squash merges end the headline with the PR number
+                if [[ "$headline" =~ \(#([0-9]+)\)$ ]]
+                then
+                  url="${omicron}/pull/${BASH_REMATCH[1]}"
+                else
+                  url="${omicron}/commit/${sha}"
+                fi
+
+                headline=$(echo "$headline" | sed 's/[][]/\\&/g')
+                schemaChanges+="- [${headline}](${url})"$'\n'
+              done < <(
+                curl -sf "${omicronApi}/commits?path=${latest}&per_page=100" |
+                  jq -r '.[] | [.sha, (.commit.message | split("\n")[0])] | @tsv'
+              )
+
+              if [ $found -eq 1 -a -n "$schemaChanges" ]
+              then
+                echo "Omicron changes to the API since \`$oldSpecFile\`:" >> body
+                echo -n "$schemaChanges" >> body
+                echo "" >> body
+              fi
             fi
 
             if [ ${{ steps.committed.outputs.docs }} ]
